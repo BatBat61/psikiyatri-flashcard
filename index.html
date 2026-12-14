@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Psikiyatri Sözlü 0–40 Simülatörü</title>
+  <title>Psikiyatri Sözlü 0–40 Simülatörü (64 Kart)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Inter Font -->
@@ -34,11 +34,11 @@
       }
     }
     .animate-reveal {
-      animation: slideFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: slideFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     .slot-active {
       transform: scale(1.08);
-      box-shadow: 0 0 0 3px #6366f1, 0 10px 25px -5px rgba(99, 102, 241, 0.5);
+      box-shadow: 0 0 0 3px #6366f1, 0 10px 25px -5px rgba(99, 102, 241, 0.55);
       z-index: 10;
     }
     ::-webkit-scrollbar {
@@ -69,22 +69,25 @@
             Psikiyatri Sözlü 0–40 Simülatörü
           </h1>
           <p class="text-xs text-slate-500 dark:text-slate-400">
-            Klinik Vaka &bull; DSM-5 Kriteri &bull; Teorik Soru
+            24 Konu &bull; 64 Kartlık Master Deste &bull; Kritik Tablolar
           </p>
         </div>
       </div>
 
       <!-- Navigation Tabs & Controls -->
       <div class="flex flex-wrap items-center gap-2">
-        <nav class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl" aria-label="Ana Sekmeler">
+        <nav class="flex flex-wrap bg-slate-100 dark:bg-slate-800 p-1 rounded-xl gap-0.5" aria-label="Ana Sekmeler">
           <button id="tab-board" onclick="setTab('board')" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all">
             0–40 Tahtası
           </button>
           <button id="tab-flashcard" onclick="setTab('flashcard')" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all">
-            Filtreli Flashcard
+            Flashcard (64)
+          </button>
+          <button id="tab-tables" onclick="setTab('tables')" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all">
+            Kritik Tablolar
           </button>
           <button id="tab-archive" onclick="setTab('archive')" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all">
-            Arşiv (41)
+            Arşiv
           </button>
         </nav>
 
@@ -125,15 +128,15 @@
           </span>
           <span class="inline-flex items-center gap-1.5 text-rose-600 dark:text-rose-400 font-medium">
             <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-            Tekrar: <strong id="stat-review">0</strong>
+            Tekrar Et: <strong id="stat-review">0</strong>
           </span>
           <span class="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400 font-medium">
             <span class="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600"></span>
-            Kalan: <strong id="stat-remaining">41</strong>
+            Görülmemiş: <strong id="stat-remaining">64</strong>
           </span>
         </div>
         <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
-          Toplam 41 Soru (0–40)
+          Master Deste: 64 Kart
         </span>
       </div>
       <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden flex">
@@ -146,30 +149,38 @@
     <!-- ================= TAB 1: 0-40 SÖZLÜ TAHTASI ================= -->
     <section id="view-board" class="space-y-4">
       <!-- Board Action Bar -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-4 shadow-sm">
-        <div class="flex flex-wrap items-center gap-3">
-          <button id="btn-draw" onclick="drawRandomNumber()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-semibold text-sm shadow-sm shadow-indigo-500/30 transition-all flex items-center gap-2">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="btn-draw" onclick="drawRandomNumber()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-semibold text-xs sm:text-sm shadow-sm shadow-indigo-500/30 transition-all flex items-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 00-3.7-3.7 48.678 48.678 0 00-7.324 0 4.006 4.006 0 00-3.7 3.7c-.017.22-.032.441-.046.662M19.5 12l3-3m-3 3l-3-3m-12 3c0 1.232.046 2.453.138 3.662a4.006 4.006 0 003.7 3.7 48.656 48.656 0 007.324 0 4.006 4.006 0 003.7-3.7c.017-.22.032-.441.046-.662M4.5 12l3 3m-3-3l-3 3" />
             </svg>
-            Rastgele Sayı Çek (0–40)
+            Rastgele Sayı Çek
             <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-indigo-500/60 rounded">R</kbd>
           </button>
 
+          <button onclick="shuffleBoardSet()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm transition-colors">
+            Yeni 0–40 Seti Karıştır
+          </button>
+
+          <button id="btn-classic-set" onclick="setClassicBoardSet()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium text-xs sm:text-sm transition-colors">
+            Klasik 0–40 Seti
+          </button>
+
           <!-- Surprise Mode Toggle -->
-          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
             <input id="toggle-surprise" type="checkbox" onchange="toggleSurpriseMode()" class="sr-only peer" />
-            <div class="w-9 h-5 bg-slate-300 dark:bg-slate-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all relative peer-checked:bg-indigo-600"></div>
-            <span class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">Sürpriz Mod (Tipi Gizle)</span>
+            <div class="w-8 h-4 bg-slate-300 dark:bg-slate-600 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all relative peer-checked:bg-indigo-600"></div>
+            <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Sürpriz Mod</span>
           </label>
         </div>
 
         <!-- Stopwatch -->
-        <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 px-3.5 py-1.5 rounded-xl">
+        <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-xl">
           <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          <span id="timer-display" class="font-mono font-bold text-base text-slate-900 dark:text-white min-w-[52px]">00:00</span>
+          <span id="timer-display" class="font-mono font-bold text-sm sm:text-base text-slate-900 dark:text-white min-w-[48px]">00:00</span>
           <button id="btn-timer-toggle" onclick="toggleTimer()" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-600 transition-colors">
             Başlat
           </button>
@@ -179,17 +190,23 @@
         </div>
       </div>
 
+      <!-- Active Set Info -->
+      <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
+        <span id="board-set-label">Aktif Set: Klasik 0–40 Seti (İlk 41 Kart)</span>
+        <span>Bir sayıya tıkla veya <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono">R</kbd> ile rastgele çek</span>
+      </div>
+
       <!-- 0-40 Grid -->
       <div id="board-grid" class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-9 gap-2.5"></div>
     </section>
 
-    <!-- ================= TAB 2: FİLTRELİ FLASHCARD ================= -->
+    <!-- ================= TAB 2: FLASHCARD ÇALIŞMA (64 KART) ================= -->
     <section id="view-flashcard" class="hidden space-y-4">
       <!-- Filters -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-3 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div id="filter-types" class="flex flex-wrap gap-1.5"></div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <div id="filter-statuses" class="flex flex-wrap gap-1.5"></div>
             <button id="btn-shuffle" onclick="toggleShuffle()" class="px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
               Karıştır: <span id="shuffle-label">Kapalı</span>
@@ -226,16 +243,207 @@
       </div>
     </section>
 
-    <!-- ================= TAB 3: TÜM SORULAR (ARŞİV) ================= -->
+    <!-- ================= TAB 3: KRİTİK TABLOLAR (HIZLI TEKRAR) ================= -->
+    <section id="view-tables" class="hidden space-y-6">
+      <div class="grid grid-cols-1 gap-6">
+
+        <!-- 1. Demans vs Deliryum vs Depresyon -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800">
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">1. Demans vs Deliryum vs Depresyon (Psödodemans) Ayırıcı Tablosu</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead class="bg-slate-50/70 dark:bg-slate-800/40 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">
+                <tr>
+                  <th class="py-3 px-4 font-semibold">Özellik</th>
+                  <th class="py-3 px-4 font-semibold text-indigo-600 dark:text-indigo-400">Demans</th>
+                  <th class="py-3 px-4 font-semibold text-rose-600 dark:text-rose-400">Deliryum</th>
+                  <th class="py-3 px-4 font-semibold text-emerald-600 dark:text-emerald-400">Depresyon (Psödodemans)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+                <tr><td class="py-2.5 px-4 font-semibold">Başlangıç & Süre</td><td class="py-2.5 px-4">Sinsi, aylar–yıllar</td><td class="py-2.5 px-4">Ani, saatler–günler (genelde &lt;1 hf)</td><td class="py-2.5 px-4">Kısa sürede, stresör sonrası</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold">Gidiş</td><td class="py-2.5 px-4">İlerleyici, stabil</td><td class="py-2.5 px-4">Gün içinde dalgalı, gece kötüleşir</td><td class="py-2.5 px-4">Sabahları daha kötü, tedaviye yanıt iyi</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold">Bilinç & Dikkat</td><td class="py-2.5 px-4">Başlangıçta normal</td><td class="py-2.5 px-4">Bilinç bulanık, dikkat/odaklanma bozuk</td><td class="py-2.5 px-4">Bilinç açık, motivasyon/dikkat azalmış</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold">İçgörü & Tutum</td><td class="py-2.5 px-4">İçgörü yok, boşlukları doldurur, küçük başarıyı abartır</td><td class="py-2.5 px-4">Oryantasyon (kişi/yer/zaman) bozuk</td><td class="py-2.5 px-4">Unutkanlıktan yakınır, başarısını küçümser, testte düşük performans</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold">Psikotik Belirti</td><td class="py-2.5 px-4">Paranoid içerikli sanrılar</td><td class="py-2.5 px-4">Görsel varsanılar, korkutucu hezeyanlar</td><td class="py-2.5 px-4">Suçluluk, günahkarlık, nihilistik sanrılar ("midem çürüdü")</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. Antipsikotik Yan Etki & İlaç Eşleştirme -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800">
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">2. Antipsikotik Yan Etki & Özel İlaç Eşleştirme Tablosu</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead class="bg-slate-50/70 dark:bg-slate-800/40 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">
+                <tr>
+                  <th class="py-3 px-4 font-semibold">Klinik Durum / Yan Etki</th>
+                  <th class="py-3 px-4 font-semibold">Öne Çıkan İlaçlar & Püf Noktalar</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+                <tr><td class="py-2.5 px-4 font-semibold text-rose-600 dark:text-rose-400">QT Aralığını Uzatanlar</td><td class="py-2.5 px-4"><strong>Tiyoridazin</strong> (en çok + &gt;800 mg pigmenter retinopati), <strong>Pimozid</strong>, <strong>Ziprasidon</strong>, <strong>Sertindol</strong> (EKG takibi!), Klorpromazin</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold">Hiperprolaktinemi</td><td class="py-2.5 px-4">1. nesil (Tipik) antipsikotiklerin çoğu + <strong>Risperidon</strong>, <strong>Amisülpirid</strong>, Sülpirid (Klozapin &amp; Ketiyapin artırmaz)</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold">Metabolik Sendrom / Kilo / Tip 2 DM</td><td class="py-2.5 px-4"><strong>Olanzapin</strong>, <strong>Klozapin</strong> (en yüksek risk), Ketiyapin</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold">Epilepsi Eşiğini Düşürenler</td><td class="py-2.5 px-4">Düşük potensliler: <strong>Klorpromazin</strong>, <strong>Klozapin</strong> (doza bağlı nöbet riski)</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold text-amber-600 dark:text-amber-400">Agranülositoz &amp; Dirençli Şizofreni</td><td class="py-2.5 px-4"><strong>Klozapin</strong> (dozdan bağımsız agranülositoz/nötropeni, hipersalivasyon, sedasyon, taşikardi)</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold text-emerald-600 dark:text-emerald-400">Gebelikte Güvenli Tercih</td><td class="py-2.5 px-4">Psikozda <strong>Haloperidol</strong>; Gebede manik epizodda en güvenli yöntem <strong>EKT</strong> (Lityum 1. trimesterde Ebstein anomalisi!)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. Dopamin Yolakları -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800">
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">3. Beyindeki 4 Temel Dopamin Yolağı</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead class="bg-slate-50/70 dark:bg-slate-800/40 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">
+                <tr>
+                  <th class="py-3 px-4 font-semibold">Yolak</th>
+                  <th class="py-3 px-4 font-semibold">Şizofrenide / Blokajda Sonuç</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+                <tr><td class="py-2.5 px-4 font-semibold">Mezolimbik Yolak</td><td class="py-2.5 px-4">Dopamin ↑ &rarr; <strong>Pozitif belirtiler</strong> (sanrı, varsanı) &amp; bağımlılık ödül yolağı. D2 blokajı pozitif belirtileri azaltır.</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold">Mezokortikal Yolak</td><td class="py-2.5 px-4">Dopamin ↓ &rarr; <strong>Negatif belirtiler</strong> (DLPFC: kognitif, VMPFC: afektif). 5-HT2A blokajı dopamini artırarak negatif belirtileri düzeltir.</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold">Tuberoinfundibular Yolak</td><td class="py-2.5 px-4">D2 blokajı &rarr; <strong>Prolaktin artışı</strong> (galaktore, amenore, jinekomasti).</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold">Nigrostriatal Yolak</td><td class="py-2.5 px-4">D2 blokajı &rarr; <strong>EPS</strong> (parkinsonizm, akut distoni, akatizi, tardiv diskinezi).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. Kişilik Bozuklukları A-B-C Kümeleri -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800">
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">4. Kişilik Bozuklukları A–B–C Kümeleri & Tedavi Özeti</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead class="bg-slate-50/70 dark:bg-slate-800/40 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">
+                <tr>
+                  <th class="py-3 px-4 font-semibold">Küme</th>
+                  <th class="py-3 px-4 font-semibold">Bozukluklar & Anahtar Özellikler</th>
+                  <th class="py-3 px-4 font-semibold">Temel Tedavi Yaklaşımı</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+                <tr><td class="py-2.5 px-4 font-semibold text-sky-600 dark:text-sky-400">A Kümesi (Tuhaf/Eksantrik)</td><td class="py-2.5 px-4"><strong>Paranoid</strong> (kuşkuculuk, kin), <strong>Şizoid</strong> (yalnızlık, soğukluk), <strong>Şizotipal</strong> (referans fikir, büyüsel düşünce, acayip görünüm)</td><td class="py-2.5 px-4">Destekleyici psikoterapi + Antipsikotik</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold text-rose-600 dark:text-rose-400">B Kümesi (Dramatik/Dürtüsel)</td><td class="py-2.5 px-4"><strong>Antisosyal</strong> (15 yaş öncesi davranım boz.), <strong>Borderline</strong> (terk edilme, boşluk, kendine zarar), <strong>Histriyonik</strong> (ilgi odağı), <strong>Narsistik</strong> (üstünlük, empati yok)</td><td class="py-2.5 px-4">Dinamik / DDT / BDT-Şema + Duygudurum düzenleyici</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold text-amber-600 dark:text-amber-400">C Kümesi (Kaygılı/Korkulu)</td><td class="py-2.5 px-4"><strong>Çekingen</strong> (eleştiri/dışlanma korkusu), <strong>Bağımlı</strong> (en sık KB, tek kalamama), <strong>OKKB</strong> (mükemmeliyetçilik, katılık, cimrilik — egosintonik)</td><td class="py-2.5 px-4">Dinamik / Bilişsel psikoterapi + SSRI</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5. PEON vs Epileptik Nöbet & 6. Erişkin vs Çocuk -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800">
+              <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">5. PEON vs Epileptik Nöbet Ayrımı</h2>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                <thead class="bg-slate-50/70 dark:bg-slate-800/40 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2.5 px-4 font-semibold">Özellik</th>
+                    <th class="py-2.5 px-4 font-semibold">PEON</th>
+                    <th class="py-2.5 px-4 font-semibold">Epilepsi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+                  <tr><td class="py-2 px-4 font-semibold">Tetikleyici</td><td class="py-2 px-4">Duygusal / çevresel</td><td class="py-2 px-4">Spontan / organik</td></tr>
+                  <tr><td class="py-2 px-4 font-semibold">Klonik Hareket</td><td class="py-2 px-4">Düzensiz, asimetrik, asenkron</td><td class="py-2 px-4">Ritmik, senkron</td></tr>
+                  <tr><td class="py-2 px-4 font-semibold">Gözler &amp; Yaralanma</td><td class="py-2 px-4">Sıkıca kapalı, kendine zarar yok</td><td class="py-2 px-4">Açık olabilir, dil ısırma/düşme</td></tr>
+                  <tr><td class="py-2 px-4 font-semibold">Lab / EEG / İnkontinans</td><td class="py-2 px-4">Normal EEG, idrar kaçırma yok</td><td class="py-2 px-4">EEG bulgusu, idrar kaçırma, postiktal <strong>Prolaktin &amp; Laktat ↑</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800">
+              <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">6. Erişkin vs Çocuk Psikiyatrik Farkları</h2>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                <thead class="bg-slate-50/70 dark:bg-slate-800/40 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2.5 px-4 font-semibold">Bozukluk</th>
+                    <th class="py-2.5 px-4 font-semibold">Erişkin</th>
+                    <th class="py-2.5 px-4 font-semibold">Çocuk / Ergen</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+                  <tr><td class="py-2 px-4 font-semibold">En Sık Anksiyete</td><td class="py-2 px-4">YAB</td><td class="py-2 px-4">Seperasyon (çocuk), Sosyal fobi (ergen)</td></tr>
+                  <tr><td class="py-2 px-4 font-semibold">Seperasyon Süresi</td><td class="py-2 px-4">≥ 6 ay</td><td class="py-2 px-4">≥ 4 hafta (1 ay)</td></tr>
+                  <tr><td class="py-2 px-4 font-semibold">YAB Bedensel Kriter</td><td class="py-2 px-4">≥ 3 / 6 belirti</td><td class="py-2 px-4">≥ 1 / 6 belirti yeterli</td></tr>
+                  <tr><td class="py-2 px-4 font-semibold">Distimi Süresi</td><td class="py-2 px-4">≥ 2 yıl</td><td class="py-2 px-4">≥ 1 yıl (irritabl olabilir)</td></tr>
+                  <tr><td class="py-2 px-4 font-semibold">Depresyon / OKB</td><td class="py-2 px-4">Deprese, OKB K&gt;E</td><td class="py-2 px-4">İrritabl/kilo alamama, OKB E&gt;K &amp; tik ilişkili</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Gelişim Kuramları -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800">
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">7. Gelişim Kuramları Özeti (Freud, Erikson, Piaget, Kohlberg, Mahler)</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+                <tr><td class="py-2.5 px-4 font-semibold w-40">Freud (Psikoseksüel)</td><td class="py-2.5 px-4">Oral (0–18 ay: bağımlı/depresyon) &rarr; Anal (1–3 y: OKB) &rarr; Fallik (3–6 y: Oedipus, histriyonik) &rarr; Latans (6–ergenlik) &rarr; Genital (ergenlik+)</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold">Erikson (Psikososyal)</td><td class="py-2.5 px-4">Temel Güven/Güvensizlik (0–1.5) &rarr; Özerklik/Utanç (1.5–3) &rarr; Girişim/Suçluluk (3–5) &rarr; Üreticilik/Aşağılık (6–12) &rarr; Kimlik/Karmaşa (12–20) &rarr; Yakınlık/Yalnızlık (20–40) &rarr; Üretkenlik/Verimsizlik (40–60) &rarr; Benlik Bütünlüğü/Çökkünlük (60+)</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold">Piaget (Bilişsel)</td><td class="py-2.5 px-4">Duyusal-Motor (0–2 y: nesne sürekliliği) &rarr; İşlem Öncesi (2–7 y: benzerlik/benmerkezcilik) &rarr; Somut İşlemsel (7–12 y: korunum) &rarr; Soyut İşlemsel (&gt;12 y: hipotez/etik)</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold">Kohlberg (Ahlak)</td><td class="py-2.5 px-4">Gelenek Öncesi (4–9 y: ceza/ödül) &rarr; Geleneksel (10–18 y: iyi çocuk/yetke) &rarr; Gelenek Sonrası (&gt;18 y: sosyal anlaşma/evrensel ahlak)</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold">Mahler (Ayrılma)</td><td class="py-2.5 px-4">Normal Otistik (0–4 hf) &rarr; Normal Sembiyotik (4 hf–5 ay) &rarr; Ayrışma-Bireyselleşme (Farklılaşma 5–10 ay, Uygulama 10–16 ay, Yeniden Yaklaşma 16–24 ay, Nesne Sürekliliği 24–36 ay)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 8. Adli Psikiyatri & Etik Maddeleri -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800">
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">8. Adli Psikiyatri & Meslek Etiği Maddeleri</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+                <tr><td class="py-2.5 px-4 font-semibold w-44 text-indigo-600 dark:text-indigo-400">TCK 32. Madde</td><td class="py-2.5 px-4">Akıl hastalığı nedeniyle davranış yönlendirme/sonuç algılama tam bozuksa ceza verilmez (32/1); kısmen azalmışsa ceza indirilir (32/2).</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold text-indigo-600 dark:text-indigo-400">TCK 34. Madde</td><td class="py-2.5 px-4">Geçici neden (deliryum vb.) veya <strong>irade dışı</strong> alkol/madde etkisinde ceza verilmez (34/1); <strong>iradi</strong> alınan alkol/madde cezai sorumluluğu değiştirmez (34/2).</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold text-indigo-600 dark:text-indigo-400">TCK 57. Madde</td><td class="py-2.5 px-4">Akıl hastalarına özgü güvenlik tedbirleri (yüksek güvenlikli sağlık kurumunda koruma/tedavi, kurul raporuyla taburculuk ve savcılık takibi).</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold text-emerald-600 dark:text-emerald-400">TMK 432. Madde</td><td class="py-2.5 px-4">Akıl hastalığı, alkol/madde bağımlılığı vb. nedeniyle <strong>toplum için tehlike</strong> oluşturan erişkinin elverişli kuruma zorunlu yerleştirilmesi (kamu görevlisine bildirim yükümlülüğü).</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold text-emerald-600 dark:text-emerald-400">TMK 404–408 &amp; 175</td><td class="py-2.5 px-4">Kısıtlanma: 404 (velayetsiz çocuk), <strong>405 (akıl hastalığı/zayıflığı)</strong>, 406 (savurganlık/bağımlılık), 407 (&gt;1 yıl hapis), 408 (kendi isteği/yaşlılık). <strong>TMK 175:</strong> Akıl hastası bakım/gözetim ihmali (6 aya kadar hapis/para cezası).</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold text-rose-600 dark:text-rose-400">Tarasoff Kuralı &amp; Etik</td><td class="py-2.5 px-4">Sır saklama (Madde 6) hastanın ölümünden sonra da sürer; ancak <strong>kendine veya başkasına ciddi zarar riski</strong> varsa gizlilik bozulur, <strong>savcılık + olası kurbana</strong> bildirim yapılır.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: ARŞİV & ARAMA ================= -->
     <section id="view-archive" class="hidden space-y-4">
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
         <div class="relative flex-1 min-w-[240px]">
           <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
           </svg>
-          <input id="archive-search" type="text" oninput="renderArchive()" placeholder="Sayı (0-40), hastalık, belirti, DSM-5 veya ilaç ara..." class="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="archive-search" type="text" oninput="renderArchive()" placeholder="Kart no, hastalık, belirti, DSM-5, ilaç veya TCK/TMK ara..." class="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
-        <span id="archive-count" class="text-xs font-medium text-slate-500 dark:text-slate-400">41 soru gösteriliyor</span>
+        <span id="archive-count" class="text-xs font-medium text-slate-500 dark:text-slate-400">64 kart gösteriliyor</span>
       </div>
       <div id="archive-list" class="space-y-2.5"></div>
     </section>
@@ -250,11 +458,9 @@
           &larr; 0–40 Tahtasına Dön
           <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-white/15 rounded">Esc</kbd>
         </button>
-        <div class="flex items-center gap-2">
-          <button onclick="drawRandomNumber()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-semibold transition-colors">
-            Yeni Sayı Çek <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-indigo-500 rounded">R</kbd>
-          </button>
-        </div>
+        <button onclick="drawRandomNumber()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-semibold transition-colors">
+          Yeni Sayı Çek <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-indigo-500 rounded">R</kbd>
+        </button>
       </div>
       <div id="modal-card-host"></div>
     </div>
@@ -265,7 +471,7 @@
     <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-sm w-full p-6 shadow-xl animate-reveal">
       <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">İlerlemeyi Sıfırla</h3>
       <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">
-        0–40 arasındaki tüm kartların puanlaması (Tam Bildim, Eksik, Tekrar Et) temizlenecek. Emin misiniz?
+        64 kartın tamamındaki puanlamalarınız (Tam Bildim, Eksik, Tekrar Et) temizlenecek. Emin misiniz?
       </p>
       <div class="flex items-center justify-end gap-2">
         <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
@@ -278,374 +484,641 @@
     </div>
   </div>
 
-  <!-- ================= DATASET & APPLICATION LOGIC ================= -->
+  <!-- ================= MASTER DECK & APPLICATION LOGIC ================= -->
   <script>
     /**
-     * 41 Psychiatry Oral Exam Cards (0 to 40)
-     * Types: 'Vaka' | 'DSM-5' | 'Teorik'
+     * 64 Comprehensive Psychiatry Oral Exam Cards (24 Topics)
+     * type: 'vaka' | 'dsm' | 'teorik'
      */
     const CARDS = [
       {
-        id: 0,
-        type: "Teorik",
-        category: "Psikotik",
-        stage1: "Sekonder Psikoz (Maddenin/İlacın veya Başka Sağlık Durumunun Yol Açtığı Psikotik Bozukluk) nedir, nedenleri ve ayırıcı özellikleri nelerdir?",
-        stage2: "Sanrı veya varsanılar mevcuttur; ancak belirtiler doğrudan bir maddenin/ilacın fizyolojik etkisine (intoksikasyon veya yoksunluk) ya da başka bir tıbbi duruma (örn. temporal lob epilepsisi, deliryum, demans, tümör, endokrin/metabolik bozukluklar, enfeksiyonlar) bağlıdır.",
-        stage3: "Primer psikotik bozukluklardan (şizofreni vb.) ayrımında zamansal ilişki, atipik başlangıç yaşı, görsel/dokunsal varsanı baskınlığı, fizik muayene ve laboratuvar bulguları yol göstericidir. Tedavide temel yaklaşım altta yatan tıbbi durumun veya madde kullanımının giderilmesi, gerekirse semptomatik kısa süreli antipsikotik destektir."
-      },
-      {
         id: 1,
-        type: "DSM-5",
+        type: "vaka",
         category: "Psikotik",
-        stage1: "Şizofreni DSM-5 Tanı Kriterleri nelerdir?",
-        stage2: "A) 1 ay boyunca (tedaviyle daha kısa) en az 2 belirti, en az biri 1-2-3 olmalı: 1. Sanrılar, 2. Varsanılar, 3. Dezorganize konuşma, 4. İleri derecede dezorganize veya katatonik davranış, 5. Negatif belirtiler (affekt kısıtlılığı, avolüsyon). B) İşlevsellikte belirgin düşüş. C) Süregiden bulgular en az 6 ay sürer. D) Şizoafektif ve duygudurum dışlanır. E) Madde/tıbbi durum dışlanır. F) Otizm öyküsü varsa en az 1 ay belirgin sanrı/varsanı gerekir.",
-        stage3: "Tedavi amaçları alevlenmeleri önlemek, erken tanıyıp ayaktan tedavi etmek ve yeti yitimini azaltmaktır. En iyi sonuç: Antipsikotik ilaç + psikoterapi (BDT, destekleyici, aile/grup terapisi) + psikoeğitim."
+        title: "Şizofreni (Paranoid / Pozitif Belirtiler)",
+        stage1: "23 yaşında erkek hasta, 8 aydır komşularının kendisini dinlediğine ve televizyon spikerinin ona şifreli mesajlar verdiğine inanıyor. Kendisine küfreden ve emir veren sesler duyuyor, konuşması sık sık konudan sapıyor, özbakımı azalmış ve üniversiteyi bırakmış.",
+        stage2: "Tanı: Şizofreni (Toplam süre ≥6 ay, aktif belirtiler ≥1 ay; sanrı + işitsel varsanı + dezorganize konuşma + işlevsellik kaybı). Ayırıcı Tanı: Şizofreniform bozukluk (1–6 ay), kısa psikotik bozukluk (<1 ay), şizoafektif bozukluk, madde/tıbbi duruma bağlı psikoz, psikotik özellikli duygudurum bozukluğu.",
+        stage3: "Tedavi: Antipsikotikler (2. kuşak atipikler ilk tercih; ilaç uyumu bozuksa depo preparatlar [haloperidol, zuklopentiksol, flupentiksol, risperidon, paliperidon]; taşkınlık/ilaç reddinde İM; dirençli şizofrenide klozapin) + psikoterapi (BDT, aile, destekleyici, psikoeğitim). İlk atak sonrası 1–3 yıl, çoklu atakta 3–5 yıl+ idame. EKT endikasyonları: Katatoni, yüksek intihar riski, tedaviye direnç, aşırı dezorganize davranış."
       },
       {
         id: 2,
-        type: "Vaka",
+        type: "dsm",
         category: "Psikotik",
-        stage1: "24 yaşında erkek, 8 aydır takip edildiğini ve televizyondan kendisine mesaj verildiğini söylüyor, sesler duyuyor, konuşması sık sık konudan sapıyor, özbakımı azalmış ve okulu bırakmış.",
-        stage2: "Tanı: Şizofreni (6 aydan uzun süre, sanrı + varsanı + dezorganize konuşma + işlevsellik kaybı). Ayırıcı Tanı: Şizoafektif bozukluk, şizofreniform bozukluk (<6 ay), madde/tıbbi duruma bağlı psikoz, psikotik özellikli duygudurum bozukluğu.",
-        stage3: "2. kuşak atipik antipsikotikler (risperidon, olanzapin, ketiyapin, aripiprazol, paliperidon vb.) veya 1. kuşak tipik antipsikotikler. İlaç uyumu bozuksa depo preparatlar (haloperidol, zuklopentiksol, flupentiksol, risperidon, paliperidon); taşkınlık/ilaç reddi varsa İM antipsikotikler; dirençli olgularda klozapin; psikoeğitim ve psikoterapi."
+        title: "Şizofreni DSM-5 Tanı Kriterleri & Süre Ayrımı",
+        stage1: "Şizofreni DSM-5 tanı kriterleri nelerdir ve diğer primer psikotik bozukluklardan süre açısından nasıl ayrılır?",
+        stage2: "A) 1 ay boyunca (başarıyla tedavi edilmişse daha kısa) ≥2 belirti, en az biri 1-2-3 olmalı: 1. Sanrılar, 2. Varsanılar, 3. Dezorganize konuşma, 4. İleri derecede dezorganize veya katatonik davranış, 5. Negatif belirtiler (affekt küntleşmesi, aloji, avolisyon). B) İşlevsellikte belirgin düşüş. C) Süregiden bulgular en az 6 ay sürer. D) Şizoafektif/duygudurum dışlanır. E) Madde/tıbbi durum dışlanır. F) Otizm öyküsü varsa en az 1 ay belirgin pozitif belirti gerekir.",
+        stage3: "Süre Ayrımı: Kısa Psikotik Bozukluk <1 ay; Şizofreniform Bozukluk 1–6 ay; Şizofreni ≥6 ay. Şizoafektif Bozukluk: Duygudurum epizodu ile eşzamanlı Şizofreni A kriterleri + yaşam boyu duygudurum belirtisiz en az 2 hafta sanrı/varsanı (iki uçlu veya depresyon tipi)."
       },
       {
         id: 3,
-        type: "Teorik",
+        type: "teorik",
         category: "Psikotik",
-        stage1: "Şizofrenide ve Psikiyatride EKT (Elektrokonvülzif Tedavi) endikasyonları nelerdir?",
-        stage2: "Şizofrenide EKT endikasyonları: 1) Katatoni, 2) Yüksek intihar riski, 3) Farmakoterapiye (tedaviye) direnç, 4) Aşırı dezorganize davranış/taşkınlık.",
-        stage3: "Ayrıca ağır majör depresif bozukluk (özellikle psikotik özellikli, intihar riskli veya beslenme reddinde) ve akut manik ataklarda da etkili bir tedavi seçeneğidir."
+        title: "Sekonder Psikoz Nedenleri (Tıbbi & Madde Kaynaklı)",
+        stage1: "Sekonder psikoz (tıbbi duruma veya maddeye bağlı psikoz) nedenleri nelerdir ve primer psikozdan nasıl ayırt edilir?",
+        stage2: "Tıbbi Hastalıklar: Epilepsi (özellikle temporal lob), ensefalit, demans, MS, beyin tümörü, SVO, Wilson hastalığı, SLE, endokrin/metabolik bozukluklar. Maddeler: Kokain, esrar (kannabis/sentetik kannabinoid), metilfenidat/amfetamin, halüsinojenler, alkol/sedatif yoksunluğu.",
+        stage3: "Ayırıcı İpucu: İşitme halüsinasyonu öncelikle psikiyatrik hastalığı düşündürürken; görsel, dokunma (taktil), koku (olfaktör) ve tat (gustatuar) halüsinasyonları öncelikle tıbbi/organik hastalığı düşündürür. Ani başlangıç, ileri yaş, bilişsel gerileme ve nörolojik bulgular organik lehinedir. Tedavide altta yatan neden giderilir, gerekirse kısa süreli düşük doz antipsikotik eklenir."
       },
       {
         id: 4,
-        type: "Teorik",
-        category: "Farmakoloji & Semiyoloji",
-        stage1: "Antipsikotik ilaçların etki mekanizmaları ve temel endikasyonları nelerdir?",
-        stage2: "Dopamin (D2) blokajı yaparlar: Mezolimbik yolda blokaj -> pozitif belirtileri azaltır. Atipiklerde serotonin (5-HT2A) blokajı mezokortikal yolda dopamini düzenleyerek negatif belirtilere etki eder. Tipikler (1. kuşak): Haloperidol, klorpromazin, trifluperazin, zuklopentiksol, flupentiksol, pimozid. Atipikler (2. kuşak): Klozapin, olanzapin, risperidon, paliperidon, ziprasidon, aripiprazol, amisülpirid, ketiyapin, sertindol, asenapin.",
-        stage3: "Endikasyonlar: Şizofreni, şizofreniform, kısa reaktif psikoz, paranoid bozukluk, psikotik affektif bozukluklar, dirençli anksiyete/depresyon, manik atak, tik/Tourette, deliryum/demans/MR, dürtü kontrol bozuklukları, bulantı-kusma-hıçkırık. EPS (distoni, parkinsonizm) gelişirse antikolinerjikler (biperiden, bornaprin); ajitasyonda lorazepam sublingual eklenebilir."
+        type: "teorik",
+        category: "Semiyoloji",
+        title: "Psikiyatrik Semiyoloji: Algı Bozuklukları & Schneider Belirtileri",
+        stage1: "Temel algı bozukluklarını (halüsinasyon türleri, illüzyon, depersonalizasyon/derealizasyon) ve Schneider'in tanımladığı halüsinasyonları açıklayınız.",
+        stage2: "İllüzyon: Gerçek dış uyarının yanlış algılanması. Halüsinasyon: Dış uyarı olmadan algılama. Hipnogojik (uykuya dalarken), Hipnopompik (uyanırken). Ekstrakampin: Duyu alanı dışını algılama (ensesini görme). Otoskopik: Kendi vücudunun yansımasını görme (epilepsi, migren). Senestezik: Bedende acayip duyum (beynim kaşınıyor). Makropsi/Mikropsi (Lilliputyan): Büyük/küçük görme. Depersonalizasyon: Kendine yabancılaşma; Derealizasyon: Dış dünyayı gerçekdışı/tiyatro gibi görme.",
+        stage3: "Schneider 1. Sıra Halüsinasyonları: 1) Birbirleriyle konuşan sesler, 2) Tartışan/kendisine katılmayan sesler, 3) Kendi düşüncelerinin duyulabilirleşmesi, 4) Davranışlarına yorum yapan sesler. Önemli: Tek başına şizofreni tanısı koydurmaz, dissosiyatif bozukluklarda da görülebilir."
       },
       {
         id: 5,
-        type: "Vaka",
-        category: "Psikotik",
-        stage1: "42 yaşında hasta, eşinin kendisini aldattığına kesin olarak inanıyor. Bunun dışında konuşması düzgün, halüsinasyonu yok ve mesleki işlevselliği sanrı alanı dışında büyük ölçüde korunmuş.",
-        stage2: "Tanı: Sanrısal Bozukluk (Kıskançlık tipi). Sadece sanrı vardır; halüsinasyon yoktur (varsa sanrıyla ilişkili ve silik), işlev kaybı sadece sanrıyla ilişkilidir. Alt tipleri: Erotomanik, büyüklük, kıskançlık, perseküsyon, somatik, karma.",
-        stage3: "Antipsikotik farmakoterapi (ilaç uyumu zor olabilir, terapötik ittifak önemlidir) + destekleyici psikoterapi. Sanrıyı doğrudan çatışmacı biçimde çürütmeye çalışmaktan kaçınılır."
+        type: "teorik",
+        category: "Semiyoloji",
+        title: "Düşünce Akışı, İçeriği, Duygulanım ve Davranış Bozuklukları",
+        stage1: "Düşünce akış/içerik bozuklukları ile La belle indifférence, katalepsi ve katapleksi kavramlarını tanımlayınız.",
+        stage2: "Akış: Fikir uçuşması (hızlı geçiş, çağrışım ilişkili — mani), Logore (kontrolsüz çok konuşma), Basınçlı konuşma (>150 kelime/dk, araya girilemez), Blokaj (düşünce kesilmesi — şizofreni), Neolojizm (yeni kelime türetme), Perseverasyon (aynı sözcüğü tekrarlama), Enkoherans/Sözcük salatası (anlamsız birleşme), Sirkumstansiyalite (ayrıntıcı ama hedefe ulaşır), Teğet konuşma (ana konuya ulaşamaz), Klang çağrışım (ses uyumlu kelimeler), Ekolali (papağan gibi), Koprolali (küfretme).",
+        stage3: "İçerik & Davranış: Hezeyan (kanıtla değiştirilemeyen yanlış inanç: bizar, perseküsyon, referans, grandiyöz, erotomanik, somatik). La belle indifférence (güzel aldırmazlık): Kötü durumuna aldırmama (Konversiyon). Katalepsi: Balmumu esnekliği/rijid konum (≥15 sn — katatoni). Katapleksi: Yoğun duyguyla (kahkaha/öfke) ani bilateral kas tonusu kaybı/düşme (Narkolepsi)."
       },
       {
         id: 6,
-        type: "DSM-5",
-        category: "Psikotik",
-        stage1: "Şizoafektif Bozukluk DSM-5 tanı ölçütleri ve alt tipleri nelerdir?",
-        stage2: "1) Duygudurum (manik veya majör depresif) dönemi ile eşzamanlı olarak Şizofreni A tanı kriterlerinin karşılandığı bir hastalık dönemi. 2) Hastalığın yaşam boyu süresinde, duygudurum belirtileri olmaksızın en az 2 hafta boyunca sanrı veya varsanıların (Şizofreni A) bulunması. 3) Duygudurum belirtileri hastalığın toplam süresinin önemli bir bölümünde mevcuttur.",
-        stage3: "Alt tipleri: İki uçlu (bipolar) tür ve Depresyon türü. Tedavide antipsikotikler temeldir; alt tipe göre duygudurum dengeleyiciler (lityum, valproat, karbamazepin) veya antidepresanlar eklenir."
+        type: "teorik",
+        category: "Farmakoloji",
+        title: "Antipsikotik İlaçlar: 1., 2., 3. Nesil ve Dopamin Yolakları",
+        stage1: "Antipsikotik ilaçların 1., 2. ve 3. nesil mekanizmalarını ve beyindeki 4 dopamin yolağı üzerindeki etkilerini açıklayınız.",
+        stage2: "1. Nesil (Tipik): D2 reseptör blokajı (Haloperidol, klorpromazin, trifluoperazin, tiyoridazin, pimozid, flufenazin, flupentiksol, zuklopentiksol). 2. Nesil (Atipik): D2 + 5-HT2A blokajı; düşük EPS, negatif belirtilere daha etkili (Klozapin, ketiyapin, sertindol, olanzapin, risperidon, ziprasidon). 3. Nesil: Parsiyel D2 agonisti (Aripiprazol; ayrıca sülpirid, amisülpirid).",
+        stage3: "4 Dopamin Yolağı: 1) Mezolimbik (D2 blokajı -> pozitif belirtiler ↓), 2) Mezokortikal (5-HT2A blokajı -> negatif/kognitif belirtiler ↓), 3) Tuberoinfundibular (D2 blokajı -> hiperprolaktinemi), 4) Nigrostriatal (D2 blokajı -> EPS: parkinsonizm, distoni, akatizi, tardiv diskinezi)."
       },
       {
         id: 7,
-        type: "Teorik",
-        category: "Psikotik",
-        stage1: "Katatoni nedir, klinik belirtileri nelerdir ve nasıl tedavi edilir?",
-        stage2: "Ruhsal bozukluklarla (şizofreni, duygudurum) veya başka bir sağlık durumuyla birlikte görülebilen psikomotor sendromdur. Belirtileri: Stupor, katalepsi, balmumu esnekliği (flexibilitas cerea), mutizm, negativizm, ekolali, ekopraksi.",
-        stage3: "Akut dönemde benzodiazepinler (özellikle lorazepam) ve yanıt alınamazsa veya yaşamı tehdit eden durumlarda EKT (elektrokonvülzif tedavi) en etkili tedavilerdir."
+        type: "teorik",
+        category: "Farmakoloji",
+        title: "Antipsikotik Yan Etkileri ve Özel İlaç Profilleri",
+        stage1: "Antipsikotiklerin kritik yan etkilerini (QT uzaması, agranülositoz, metabolik sendrom, prolaktin, epilepsi eşiği, gebelik) hangi ilaçlarla ilişkili olduğunu belirterek sayınız.",
+        stage2: "Agranülositoz: Klozapin (dozdan bağımsız, dirençli şizofreni ilacı; hipersalivasyon, sedasyon, taşikardi yapar, prolaktini artırmaz). QT Uzaması: Tiyoridazin (en çok + >800 mg geri dönüşümsüz pigmenter retinopati), Pimozid, Ziprasidon, Sertindol (EKG takibi). Metabolik Sendrom / Tip 2 DM: Olanzapin, Klozapin. Epilepsi Eşiğini Düşürenler: Klorpromazin, Klozapin (düşük potensliler).",
+        stage3: "Hiperprolaktinemi: Tipiklerin çoğu + Risperidon, Amisülpirid, Sülpirid. Ortostatik Hipotansiyon: Klorpromazin, Tiyoridazin, Klozapin, Ketiyapin. MNS (Malign Nöroleptik Sendrom): Tipiklerde daha sık. Gebelikte güvenli: Haloperidol. Zuklopentiksol Acuphase: Hızlı etkili, 72 saat sürer. Depo formlar genelde 15 günde bir."
       },
       {
         id: 8,
-        type: "DSM-5",
-        category: "Duygudurum",
-        stage1: "Majör Depresif Bozukluk (MDB) belirleyicileri ve Melankolik Özellikler kriterleri nelerdir?",
-        stage2: "Belirleyiciler: Kaygılı sıkıntılı, karma, melankolik, atipik, duygudurumla uyumlu/uyumsuz psikotik, katatoni, doğum zamanı başlayan, mevsimsel örüntü. Melankolik özellikler: Epizodun en ağır evresinde her şeyden zevk alamama VEYA zevk verebilecek uyaranlara tepkisiz kalma + şunlardan en az 3'ü: derin umutsuzluk/boşluk, sabahları daha kötü olma, sabah erken uyanma, belirgin psikomotor retardasyon/ajitasyon, belirgin iştah/kilo kaybı, aşırı/uygunsuz suçluluk.",
-        stage3: "Ayırıcı tanıda tıbbi hastalıklar, bipolar bozukluk, madde/ilaç, uyum bozukluğu, yas/üzüntü dışlanmalıdır. Tedavide farmakoterapi (antidepresanlar), psikoterapi ve ağır/dirençli/psikotik olgularda EKT kullanılır."
+        type: "vaka",
+        category: "Farmakoloji",
+        title: "Lityum İntoksikasyonu & Duygudurum Dengeleyiciler",
+        stage1: "Bipolar bozukluk nedeniyle Lityum kullanan hasta ishal ve susuzluk sonrası acile getiriliyor. Konuşması geveleme tarzında, parmak-burun testi bozuk, ataksi ve kaba tremor mevcut; kan Lityum düzeyi 1.9 mEq/L saptanıyor.",
+        stage2: "Tanı: Lityum İntoksikasyonu (>1.2 mEq/L toksik; ilk serebellumu etkiler: ataksi, dizartri, tremor -> ilerlerse bilinç bulanıklığı, fasikülasyon, miyoklonus, DTR artışı, nöbet, koma ve ölüm). Diğer Lityum yan etkileri: Na ile karıştığı için nefrojenik diabetes insipidus/böbrek hasarı; iyot ile karıştığı için diffüz guatr/hipotiroidi; gebelik ilk 3 ayda Ebstein anomalisi.",
+        stage3: "Acil Tedavi: Lityumu derhal kes, hızla İV NaCl (sıvı-elektrolit replasmanı) başla, durum ağırsa/düzey çok yüksekse hemodiyaliz. Diğer Duygudurum Dengeleyiciler: Valproat (lityum kullanılamayanlarda; fatal hepatit, kilo, tremor), Karbamazepin (lökopeni/kemik iliği baskılanması, ilaç etkileşimi çok), Lamotrijin (depresif epizod baskın bipolarda; Stevens-Johnson sendromu — düşük doz başla). Gebede manide en güvenli: EKT."
       },
       {
         id: 9,
-        type: "Vaka",
-        category: "Duygudurum",
-        stage1: "29 yaşında kadın hasta; keyifli bir haber aldığında kısa süreliğine neşelenebiliyor ancak gün içinde aşırı uyuyor, son 2 ayda 6 kg almış, kol ve bacaklarında kurşun gibi ağırlık hissediyor ve eleştiri/reddedilmeye aşırı hassas.",
-        stage2: "Tanı: Atipik Özellikler Gösteren Majör Depresif Bozukluk. Temel özellik: Duygudurumda tepkisellik (reaktivite) + en az 2'si (belirgin kilo alımı/iştah artışı, hipersomni, kurşun paralizisi, uzun süreli reddedilme duyarlılığı). Melankoli ve katatoni ölçütleri karşılanmaz.",
-        stage3: "Farmakoterapi (SSRI ilk tercihler arasında; geleneksel olarak MAOİ'lere de iyi yanıt bilinir) + Bilişsel Davranışçı Terapi (negatif benlik/çevre/gelecek algısına yönelik)."
+        type: "teorik",
+        category: "Farmakoloji",
+        title: "Antidepresan Sınıflaması, Etki Mekanizması ve Özel İlaçlar",
+        stage1: "Antidepresanların etki mekanizmasını, sınıflamasını ve öne çıkan özel ilaç profillerini (TSA, MAOİ, SSRI, SNRI, Bupropion, Agomelatin, Mirtazapin, Trazodon) özetleyiniz.",
+        stage2: "Mekanizma: Sinaptik aralıkta monoamin ↑ -> postsinaptik reseptör downregülasyonu, BDNF ↑, hipokampüste nörogenez ↑, CRH ↓. Klinik etki 2–3 haftada başlar; semptomlar düzelince 6 ay–1 yıl devam edilir, azaltılarak kesilir. TSA (Klomipramin OKB'de en etkili, İmipramin, Amitriptilin): Antikolinerjik, dar açılı glokom/demans dikkat, aşırı dozda 3–4 gün YBÜ (aritmi!). MAOİ (Moklobemid): Tiraminli gıdalarla hipertansif kriz.",
+        stage3: "SSRI (yaşlı/kalp/epilepside ilk tercih; yan etki: libido ↓, GİS, QT): Fluoksetin (en uzun yarı ömür), Paroksetin (en kısa yarı ömür), Fluvoksamin (en sedatif), Esitalopram (en az yan etki). Venlafaksin (SNRI): Doza bağlı (düşük 5-HT, orta +NA, yüksek +DA; HT dikkat). Reboksetin (SNRI-NA): Retarde depresyon. Bupropion (NDRI): Sigara bırakma/depresyon, yüksek dozda nöbet! Agomelatin (melatonin agonisti): KCFT takibi. Mirtazapin: Sedasyon + iştah açıcı. Trazodon: Sedasyon + priapizm."
       },
       {
         id: 10,
-        type: "Vaka",
-        category: "Duygudurum",
-        stage1: "66 yaşında hasta öne eğik duruyor, hareketleri ve konuşma hızı çok yavaşlamış, \"midem çürüdü, bağırsaklarım tıkandı, çok günahkarım\" diyor ve kendisine suçlu olduğunu söyleyen sesler duyuyor.",
-        stage2: "Tanı: Duygudurumla Uyumlu Psikotik Özellikler Gösteren Ağır Majör Depresyon (Nihilistik / Cotard benzeri ve suçluluk sanrıları + duygudurumla uyumlu varsanılar). Ayırıcı Tanı: Demans ve primer psikotik bozukluklar.",
-        stage3: "Antidepresan + Antipsikotik kombinasyonu veya yüksek intihar/beslenme reddi riski varsa doğrudan EKT (Elektrokonvülzif Tedavi) + yakın takip/yatış."
+        type: "vaka",
+        category: "Farmakoloji",
+        title: "Serotonerjik Sendrom",
+        stage1: "Majör depresyon nedeniyle yüksek doz SSRI kullanan hastaya dış merkezde MAO inhibitörü/Lityum eklenmesinden 2 gün sonra aşırı ajitasyon, bol terleme, diyare, tremor, ataksi, miyoklonus, hiperaktif refleksler ve oryantasyon bozukluğu gelişiyor.",
+        stage2: "Tanı: Serotonerjik Sendrom (Serotoninin toksik seviyelere yükselmesi; tipik olarak SSRI + MAOİ veya Lityum/başka serotonerjik ilaç kombinasyonu). Ayırıcı Tanı: Malign nöroleptik sendrom (kurşun boru rijiditesi ve hiporefleksi ön planda), antikolinerjik toksisite.",
+        stage3: "Tedavi: Sorumlu serotonerjik ilaçların derhal kesilmesi, destekleyici bakım (sıvı, soğutma, vital takip), ajitasyon ve miyoklonus için benzodiazepinler, ağır olgularda serotonin antagonisti (siproheptadin) ve yoğun bakım izlemi."
       },
       {
         id: 11,
-        type: "Teorik",
-        category: "Duygudurum",
-        stage1: "Depresyon (Psödodemans) ile Demans arasındaki klinik ve nörobilişsel ayırıcı tanı farkları nelerdir?",
-        stage2: "Psikotik belirtiler: Depresyonda duygudurumla uyumlu suçluluk, günahkarlık ve bedenle ilgili nihilistik sanrılar (\"midem çürüdü\") görülür; demansta paranoid içerikli sanrılar ön plandadır. Nörobilişsel işlevler: Depresyonda genel yavaşlama ve dikkat azalması vardır, motivasyon düşüktür.",
-        stage3: "Depresyon hastalarının test performansları günlük işlevselliklerinden daha kötüdür ve test hakkında olumsuz geri bildirim aldıklarında performansları daha da düşer. Demansta ise hasta çaba gösterir, küçük başarılarını dahi abartarak anlatır ve önemser, kolay motive olur."
+        type: "teorik",
+        category: "Farmakoloji",
+        title: "Anksiyolitikler: Benzodiazepinler, Buspiron ve Diğerleri",
+        stage1: "Benzodiazepinlerin etki mekanizması, endikasyonları, yan etkileri/yoksunluğu ile Buspiron ve diğer anksiyolitik seçenekler nelerdir?",
+        stage2: "Benzodiazepinler: GABA-A klorür kompleksine bağlanarak GABA'nın inhibitör etkisini artırır (anksiyolitik, sedatif-hipnotik, antikonvülzan, kas gevşetici, anterograd amnezi). Orta etkililer: Alprazolam, Lorazepam; Uzun etkililer: Diazepam, Klonazepam. Kısa etkililer akut anksiyete/uykuda (bağımlılık riski yüksek), uzun etkililer ajitasyon/yoksunlukta. Zehirlenme antidotu: Flumazenil. Alkol intoksikasyonunda KESİNLİKLE verilmez (aynı yolak, solunum depresyonu!).",
+        stage3: "Yoksunluk: İnsomnia, anksiyete, tremor, tinnitus, miyoklonus, deliryum, epileptik nöbet -> en düşük doz, en kısa süre, azaltılarak kesilir. Buspiron: 5-HT1A kısmi agonisti, bağımlılık/sedasyon yapmaz, akut kullanılmaz (etkisi 2–3 haftada başlar). Diğerleri: Pregabalin/Gabapentin (Ca kanalı, hızlı), Propranolol (otonomik belirtiler), Hidroksizin/Difenhidramin (antihistaminik)."
       },
       {
         id: 12,
-        type: "DSM-5",
-        category: "Duygudurum",
-        stage1: "Bipolar Bozukluk Manik Epizod DSM-5 tanı kriterleri nelerdir?",
-        stage2: "Olağandışı kabarmış, taşkın veya irritabl duygudurum ve enerji artışına eşlik eden şu belirtilerden en az 3'ü (duygudurum sadece irritabl ise 4'ü): 1) Benlik saygısında artış/büyüklük, 2) Uyku gereksiniminde azalma, 3) Her zamankinden konuşkan olma, 4) Düşünce uçuşması, 5) Dikkatin çelinebilirliği, 6) Amaca yönelik etkinlikte artma, 7) Kötü sonuç doğurabilecek riskli etkinliklere aşırı katılma.",
-        stage3: "İşlevselliği önemli ölçüde bozar, hastaneye yatış gerektirecek düzeydedir veya psikotik belirtiler vardır. Madde/tıbbi duruma bağlı değildir. Tek bir manik atak sonrası hastaların %90'ında başka atak görülür ve her atak sonrası ataklar arası süre kısalır."
+        type: "vaka",
+        category: "Psikotik",
+        title: "Katatoni",
+        stage1: "30 yaşında hasta acile hiç konuşmadan (mutizm) ve kıpırdamadan (stupor) getiriliyor. Muayenede kolunu kaldırdığınızda o pozisyonda dakikalarca tutuyor (balmumu esnekliği), söyleneni papağan gibi tekrarlıyor (ekolali) ve pasif hareketlere direnç gösteriyor (negativizm).",
+        stage2: "Tanı: Katatoni (Şizofreni, duygudurum bozuklukları veya başka bir tıbbi duruma eşlik edebilen psikomotor sendrom). Belirtiler: Stupor, katalepsi, balmumu esnekliği, mutizm, negativizm, ekolali, ekopraksi.",
+        stage3: "Tedavi: Benzodiazepinlere (özellikle Lorazepam) yanıtı çok iyidir (ilk tercih). Benzodiazepine yanıt alınamazsa veya malign/yaşamı tehdit eden katatoni varsa en etkili tedavi EKT (Elektrokonvülzif Tedavi) + altta yatan nedenin tedavisi."
       },
       {
         id: 13,
-        type: "Vaka",
-        category: "Duygudurum",
-        stage1: "26 yaşında erkek, 10 gündür günde sadece 2 saat uyuyor ama kendini çok enerjik hissediyor, durmadan hızlı konuşuyor, büyük şirket kuracağını söyleyip tüm birikimini harcamış ve kredi çekmiş.",
-        stage2: "Tanı: Bipolar I Bozukluk - Akut Manik Dönem. Ayırıcı Tanı: Madde/stimülan kullanımı, hipertiroidi gibi tıbbi durumlar, şizoafektif bozukluk, şizofreni.",
-        stage3: "Akut ve koruyucu tedavi planlanır. Duygudurum dengeleyiciler (Lityum, Valproik asit, Karbamazepin) + Antipsikotikler + akut ajitasyon/uykusuzluk için kısa süreli Benzodiazepinler. Dirençli/ağır olgularda EKT; idamede psikoterapi ve psikoeğitim."
+        type: "vaka",
+        category: "Nörokognitif",
+        title: "Deliryum (Organik Beyin Sendromu)",
+        stage1: "82 yaşında kalça kırığı ameliyatı sonrası 2. günde olan hasta aniden nerede olduğunu şaşırıyor, gündüz uyuklarken gece çok ajite oluyor, odada böcekler gördüğünü söylüyor, dikkatini toplayamıyor ve konuşması alakasızlaşıyor.",
+        stage2: "Tanı: Deliryum (Hiperaktif/Miks tip). Saatler–günler içinde ani başlangıç, dalgalı seyir, bilinç/dikkat/oryantasyon bozukluğu, görsel varsanılar. Risk faktörleri: >80 yaş, çoklu ilaç, dehidratasyon, enfeksiyon, ameliyat/kontrolsüz ağrı, elektrolit bozukluğu. Ayırıcı Tanı: Demans, psikoz, depresyon.",
+        stage3: "3 Adımlı Yaklaşım: 1) Altta yatan tıbbi nedeni bul ve tedavi et, 2) Hastanın güvenliğini sağla, 3) Belirtileri tedavi et. Farmakoterapi (dezorganize düşünce/ajitasyon için düşük doz yüksek potensli AP): Haloperidol 0.5–1 mg oral, Risperidon 0.5–1 mg, Olanzapin 5–10 mg (demansta mortalite riski!), Ketiyapin 25–150 mg. Ağır ajitasyonda Lorazepam 0.5–3 mg (alkol dışı deliryumda rutin ilk tercih değil). Belirtiler geçince 1 hafta sonra kesilebilir."
       },
       {
         id: 14,
-        type: "Teorik",
-        category: "Duygudurum",
-        stage1: "İntihar riski olan hastada davranış değişiklikleri (uyarı işaretleri) ve klinik yaklaşım nasıl olmalıdır?",
-        stage2: "Uyarı işaretleri: Kendini öldürme hakkında konuşma (\"ölmem herkes için iyi olur\" -> mutlaka ciddiye al!), yeme ve uyku düzeninde bozulma, davranışlarda ani ve aşırı değişimler, arkadaş ve sosyal etkinliklerden çekilme, izole yaşam.",
-        stage3: "İntihar düşüncesi aktif/pasif olarak sorgulanmalıdır. Hastadan yeterli bilgi alınamazsa yakınlarından mutlaka bilgi alınmalıdır. Koruyucu faktörler (bedensel sağlığın iyi olması, güçlü kültürel/sosyal bağlar) değerlendirilmeli; yüksek riskte yatış ve gerekirse EKT planlanmalıdır."
+        type: "dsm",
+        category: "Nörokognitif",
+        title: "Major Nörokognitif Bozukluk (Demans) & Alt Tipleri",
+        stage1: "Major Nörokognitif Bozukluk (Demans) DSM-5 tanı kriterleri ile Lewy Cisimcikli Demans ve Frontotemporal Demans (Pick) özellikleri nelerdir?",
+        stage2: "DSM-5: A) Bir/den çok bilişsel alanda (dikkat, yürütücü işlev, öğrenme/bellek, dil, algısal-motor, sosyal biliş) önceki düzeye göre belirgin gerileme (kişi/yakını bildirmesi + nöropsikolojik test). B) Günlük yaşam etkinliklerini bağımsız sürdürmede güçlük. C) Sadece deliryuma bağlı değil. D) Başka ruhsal bozuklukla açıklanamaz.",
+        stage3: "Alt Tipler: Alzheimer (en sık; yakın bellek kaybı, afazi/apraksi/agnozi; AChE inh + memantin). Lewy Cisimcikli Demans: İnişli-çıkışlı bilişsel yıkım + tekrarlayan görsel varsanılar + parkinsonizm. Frontotemporal Demans (Pick): Erken başlangıçlı, davranış/kişilik/yeme bozukluğu, apati, empati yokluğu veya dil bozukluğu -> AChE inhibitörleri FAYDASIZDIR; davranış kontrolü için SSRI ve antipsikotikler kullanılır."
       },
       {
         id: 15,
-        type: "DSM-5",
-        category: "Anksiyete & OKB",
-        stage1: "DSM-5'e göre Anksiyete Bozuklukları başlığı altında hangi bozukluklar yer alır?",
-        stage2: "1) Ayrılma kaygısı bozukluğu, 2) Seçici konuşmazlık (mutizm), 3) Özgül fobi, 4) Toplumsal kaygı bozukluğu (sosyal fobi), 5) Panik bozukluğu, 6) Agorafobi, 7) Yaygın kaygı (anksiyete) bozukluğu, 8) Maddenin/ilacın yol açtığı kaygı bozukluğu, 9) Başka bir sağlık durumuna bağlı kaygı bozukluğu.",
-        stage3: "Tüm anksiyete bozukluklarında önce tıbbi nedenler (örn. hipertiroidi, kardiyak nedenler) ve alkol/madde/ilaç kullanımı dışlanmalı, eşlik eden depresyon araştırılmalıdır."
+        type: "teorik",
+        category: "Nörokognitif",
+        title: "Demans vs Depresyon (Psödodemans) Ayırıcı Tanısı",
+        stage1: "Yaşlı bir hastada Demans ile Depresyon (Psödodemans) klinik ve nörobilişsel olarak nasıl ayırt edilir?",
+        stage2: "Demans: Sinsi ve uzun sürede gelişir; bellek kaybına içgörü yoktur (doktora yakınları getirir), boşlukları doldurarak anlatır, küçük başarılarını dahi abartır, kolay motive olur ve çaba gösterir; günlük işlevlerde belirgin kayıp vardır; paranoid içerikli sanrılar görülür.",
+        stage3: "Depresyon: Kısa sürede ve genelde stresör sonrası başlar; hasta unutkanlığından yakınır, başarılarını küçümser, motive olmakta zorlanır; test performansları günlük işlevselliklerinden daha kötüdür ve olumsuz geri bildirimde performansları düşer; duygudurumla uyumlu suçluluk, günahkarlık ve nihilistik sanrılar görülür; tedaviye yanıtı yüksektir."
       },
       {
         id: 16,
-        type: "Vaka",
-        category: "Anksiyete & OKB",
-        stage1: "32 yaşında hasta, son 3 aydır aniden başlayan çarpıntı, nefes darlığı, terleme ve \"kalp krizi geçirip öleceğim\" korkusuyla acile başvuruyor; tetkikleri normal. Tekrar atak gelecek diye yalnız dışarı çıkamıyor.",
-        stage2: "Tanı: Panik Bozukluğu (+/- Agorafobi). Ayırıcı Tanı: Kardiyak/tiroid hastalıkları, feokromositoma, madde/kafein/ilaç kullanımı, diğer anksiyete bozuklukları ve depresyon.",
-        stage3: "1) BDT: Yanlış inanışların yeniden yapılandırılması, psikoeğitim (atak başladıktan sonra anında yok eden ilaç olmadığı, kısa vadede belirtiyi döndürme, uzun vadede relapsı önleme), iç-dış uyaranlara duyarsızlaştırma. 2) Farmakoterapi: İlk tercih SSRI (veya TSA). Başlangıçta anksiyete artışı olabileceğinden düşük dozla başlanıp yavaş artırılır; 6-8 haftada yanıt alınır, tedavi ~1 yıl sürer ve yavaş azaltılarak kesilir. Benzodiazepinler kesinlikle ilk tercih değildir."
+        type: "vaka",
+        category: "Duygudurum",
+        title: "Majör Depresif Bozukluk (Psikotik / Melankolik Özellikli)",
+        stage1: "64 yaşında hasta öne eğik duruyor, hareketleri ve konuşması çok yavaşlamış, sabahları çok erken uyanıyor ve kendini sabah daha kötü hissediyor. \"Midem çürüdü, bağırsaklarım tıkandı, çok günahkarım\" diyor ve kendisine suçlu olduğunu söyleyen sesler duyuyor.",
+        stage2: "Tanı: Duygudurumla Uyumlu Psikotik ve Melankolik Özellikler Gösteren Ağır Majör Depresif Bozukluk (Nihilistik ve suçluluk sanrıları + duygudurumla uyumlu varsanılar). Ayırıcı Tanı: Demans, şizoafektif bozukluk, tıbbi duruma bağlı depresyon, bipolar depresyon.",
+        stage3: "Tedavi: Antidepresan + Antipsikotik kombinasyonu; yüksek intihar riski, beslenme/sıvı reddi veya ağır psikotik melankoli varsa en hızlı ve etkili seçenek EKT (Elektrokonvülzif Tedavi) + hastaneye yatış."
       },
       {
         id: 17,
-        type: "Teorik",
-        category: "Anksiyete & OKB",
-        stage1: "Panik Bozukluğunda Benzodiazepinler neden ilk tercih olmamalıdır?",
-        stage2: "1) Belirtilerin tam kontrolü için yüksek doz gereklidir. 2) Sedasyon ve diğer yan etkileri fazladır. 3) Tolerans gelişimi ve bağımlılık yapma riski yüksektir. 4) Sadece kullanıldıkları sürece etkilidirler, bırakıldığında nüks sıktır.",
-        stage3: "İlk tercih SSRI veya TSA'dır. Yanıt alınamazsa başka bir antidepresana geçilir veya eklenir."
+        type: "dsm",
+        category: "Duygudurum",
+        title: "Majör Depresif Bozukluk & Melankolik / Atipik Belirleyiciler",
+        stage1: "Majör Depresif Bozukluk DSM-5 tanı kriterleri ile Melankolik ve Atipik özellik belirleyicileri nelerdir?",
+        stage2: "MDB: En az 2 hafta boyunca ≥5 belirti (en az biri depresif duygudurum VEYA ilgi/zevk kaybı [anhedoni] olmalı): kilo/iştah değişikliği, uyku bozukluğu, psikomotor ajitasyon/retardasyon, yorgunluk, değersizlik/suçluluk, konsantrasyon güçlüğü, yineleyici ölüm/intihar düşünceleri. Hiçbir zaman manik/hipomanik dönem olmamıştır.",
+        stage3: "Melankolik: En ağır evrede tam anhedoni/tepkisizlik + ≥3'ü (derin umutsuzluk, sabah kötüleşme, erken uyanma, psikomotor retardasyon, iştah/kilo kaybı, aşırı suçluluk). Atipik: Duygudurumda tepkisellik (iyi olayla neşelenebilme) + ≥2'si (kilo alımı/iştah artışı, hipersomni, kurşun paralizisi, uzun süreli reddedilme duyarlılığı). Tedavi: Antidepresan (SSRI/SNRI) + BDT."
       },
       {
         id: 18,
-        type: "Vaka",
-        category: "Anksiyete & OKB",
-        stage1: "40 yaşında hasta, 1 yıldır iş, aile sağlığı ve ekonomi hakkında kontrol edemediği sürekli bir endişe yaşıyor; buna odaklanma güçlüğü, kolay kızma, boyun-omuzda kas gerginliği ve dinlendirmeyen uyku eşlik ediyor.",
-        stage2: "Tanı: Yaygın Kaygı (Anksiyete) Bozukluğu (YAB). Belirtiler klinik açıdan belirgin sıkıntı/işlev kaybı yaratır. Ayırıcı Tanı: Hipertiroidi gibi tıbbi durumlar, madde kullanımı, majör depresyon, panik bozukluğu, OKB.",
-        stage3: "YAB depresyonla sık birliktelik gösterdiğinden SSRI ve TSA'lar antidepresan dozlarında kullanılır. Benzodiazepinler hızlı etkilidir ancak sedatif yan etkileri ve bağımlılık potansiyeli nedeniyle sınırlı kullanım alanına sahiptir. BDT ve gevşeme teknikleri eklenir."
+        type: "dsm",
+        category: "Duygudurum",
+        title: "Distimi (Persistan Depresif Bozukluk) & Çifte Depresyon",
+        stage1: "Distimik Bozukluk (Persistan Depresif Bozukluk) DSM-5 tanı kriterleri ve Çifte Depresyon kavramı nedir?",
+        stage2: "A) Erişkinlerde en az 2 yıl (çocuk/ergenlerde 1 yıl) boyunca günün çoğunda bulunan depresif (çocukta irritabl) duygudurum. B) ≥2 belirti: iştah azlığı/aşırı yeme, uykusuzluk/aşırı uyuma, enerji azlığı, düşük özsaygı, konsantrasyon/karar verme güçlüğü, umutsuzluk. C) Belirtisiz dönemler 2 aydan uzun sürmez. E) Manik/hipomanik dönem yok.",
+        stage3: "Çifte Depresyon: Distimi zemininde Majör Depresif Epizod ölçütlerinin de karşılanması durumudur. Tedavide antidepresan farmakoterapi (SSRI/SNRI) + psikoterapi (BDT, psikodinamik) kombine edilir."
       },
       {
         id: 19,
-        type: "Vaka",
-        category: "Anksiyete & OKB",
-        stage1: "22 yaşında hasta, kapalı asansörlere binmekten aşırı korkuyor, binmek zorunda kalırsa yoğun kaygı yaşıyor ve merdiven kullanmak için her gün 8 kat çıkıyor.",
-        stage2: "Tanı: Özgül Fobi (Durumsal tip). Ayırıcı Tanı: Agorafobi, panik bozukluğu, sosyal fobi, TSSB.",
-        stage3: "Fobik uyaranla ilgili hatalı kognisyonların düzeltilmesi; kaçınma yerine uyarana tekrar tekrar maruz bırakma (exposure) ile duyarsızlaştırma temeldir. Gevşeme egzersizleri uygulanabilir. Karşılaşmada panik ataklar varsa veya komorbid depresyon eşlik ediyorsa ilaç tedavisi eklenir."
+        type: "vaka",
+        category: "Duygudurum",
+        title: "Bipolar I Bozukluğu – Akut Manik Epizod",
+        stage1: "25 yaşında erkek, 10 gündür günde sadece 2 saat uyuyor ama kendini aşırı enerjik hissediyor. Durmadan yüksek sesle ve araya girilemeyecek hızda konuşuyor, büyük bir teknoloji şirketi kuracağını söyleyip tüm birikimini harcamış ve kredi çekmiş.",
+        stage2: "Tanı: Bipolar I Bozukluğu – Akut Manik Epizod (≥1 hafta coşkulu/irritabl duygudurum + enerji artışı + ≥3 belirti [irritabl ise ≥4]: grandiyözite, uyku gereksiniminde azalma, basınçlı konuşma, fikir uçuşması, dikkat çelinebilirliği, amaca yönelik etkinlik artışı, riskli etkinlikler + işlevsellik kaybı/yatış gereksinimi). Ayırıcı Tanı: Madde/stimülan kullanımı, hipertiroidi, şizoafektif bozukluk, deliryum.",
+        stage3: "Tedavi: Akut dönemde Duygudurum Dengeleyiciler (Lityum, Valproik asit, Karbamazepin) + Antipsikotikler + akut ajitasyon/uykusuzluk için kısa süreli Benzodiazepinler; dirençli/ağır/gebe manisinde EKT. Koruyucu idame tedavide duygudurum dengeleyici + psikoterapi/psikoeğitim. Tek manik atak sonrası %90 yeni atak gelişir."
       },
       {
         id: 20,
-        type: "Teorik",
-        category: "Anksiyete & OKB",
-        stage1: "OKB'de (Obsesif Kompulsif Bozukluk) ayırıcı tanı, gidiş-prognoz ve tedavi yaklaşımları nelerdir?",
-        stage2: "Ayırıcı tanı: Majör depresyon (ölüm/intihara ilişkin obsesif ruminasyonlar), Psikotik bozukluklar (komorbid psikoz mu yoksa içgörüsü az OKB mi ayrımı prognoz ve ek tedavi için kritiktir), Şizofreni (gençlikte başlayan şizofrenide OK belirtiler sıktır). Prognoz: Çoğu hastada kronik gidişlidir; yalnızca ~%2 oranında epizodik ve remisyonlarla seyreder.",
-        stage3: "Bilişsel Psikoterapi (hatalı risk değerlendirmesi ve abartılı sorumluluk duygularına odaklanma, temel/ara inançları yüzleştirip sağlıklı düşüncelerle değiştirme) + İlaç Tedavisi (SSRI'lar ilk tercih, SNRI'lar, TCA [klomipramin], dirençte antipsikotik güçlendirme, gerekirse kısa süreli benzodiazepinler)."
+        type: "dsm",
+        category: "Duygudurum",
+        title: "Mani, Hipomani, Bipolar I, Bipolar II ve Siklotimi Farkları",
+        stage1: "Mani ile Hipomani arasındaki temel farklar ve Bipolar I, Bipolar II, Siklotimik Bozukluk ile Hızlı Döngülü Bipolar tanımları nelerdir?",
+        stage2: "Mani: En az 1 hafta sürer, işlevselliği belirgin bozar, hastaneye yatış gerektirebilir veya psikotik belirtiler eşlik edebilir. Hipomani: En az 4 gün sürer, işlevsellikte belirgin yıkım yapmaz, hastaneye yatış gerektirmez ve psikotik belirti yoktur.",
+        stage3: "Bipolar I: En az bir Manik epizod (+/- depresif epizod). Bipolar II: Hipomanik epizod + Majör Depresif epizod (hiç manik epizod yok). Siklotimik Bozukluk: En az 2 yıl süren hipomanik ve hafif depresif dalgalanmalar. Hızlı Döngülü: 1 yıl içinde en az 4 duygudurum epizodu (notlarda 1 yıl/dönem içinde ≥4 epizod; karbamazepin/valproat tercih edilebilir)."
       },
       {
         id: 21,
-        type: "Vaka",
-        category: "Anksiyete & OKB",
-        stage1: "21 yaşında üniversite öğrencisi, burnunun çok büyük ve cildinin kusurlu olduğunu düşünerek günde saatlerce aynaya bakıyor, kendini başkalarıyla kıyaslıyor, sosyal ortamlardan kaçıyor ve 3 kez estetik cerraha başvurmuş; çevresindekiler belirgin bir kusur görmüyor.",
-        stage2: "Tanı: Beden Algısı Bozukluğu (Vücut Dismorfik Bozukluğu - VDB). Türk hastalarda en sık cilt, saç, genital bölge ve vücut hacmi yakınmaları görülür. Ayırıcı Tanı: Yeme bozuklukları (vücut yağı/ağırlığı kaygısı ile daha iyi açıklanmamalı), OKB, sanrısal bozukluk (somatik tip), sosyal fobi.",
-        stage3: "SSRI grubu antidepresanlar + Bilişsel Davranışçı Terapi (ayna kontrolü ve güvence arayışı gibi yinelemeli davranışları azaltma). Gereksiz estetik cerrahi girişimlerden kaçınılması konusunda yönlendirme."
+        type: "teorik",
+        category: "Duygudurum",
+        title: "İntihar Risk Değerlendirmesi ve Acil Yatış Endikasyonları",
+        stage1: "İntihar risk faktörleri, davranışsal uyarı işaretleri ve hastaneye acil yatış gerektiren durumlar nelerdir?",
+        stage2: "Risk Faktörleri: Kadınlarda girişim fazla, erkeklerde tamamlanmış intihar fazla; yaş >45 (kadın), >55 (erkek); bekar/yalnız olma, aile/kişisel girişim öyküsü, işsizlik, silaha erişim/sağlık çalışanı, depresyon (en sık) + alkol bağımlılığı; <30 yaş antisosyal/borderline/madde, >30 yaş duygudurum/kognitif. Uyarılar: Ölüm hakkında konuşma (mutlaka ciddiye al!), vasiyet/eşya dağıtma, sosyal çekilme, uyku/yeme bozulması, alkol/madde artışı.",
+        stage3: "Acil Yatış Endikasyonları: Psikotik hasta, ölümcül yöntem, planlanmış girişim, kurtulmamak için önlem almış olması, aile/sosyal destek yokluğu, ağır depresyon/ajitasyon/uykusuzluk, akut ağır kayıplar. En iyi değerlendirme yolu doğrudan sormaktır; yetersiz bilgide yakınlarından bilgi alınır."
       },
       {
         id: 22,
-        type: "DSM-5",
-        category: "Travma & Stres",
-        stage1: "Akut Stres Bozukluğu DSM-5 tanı kriterleri ve süresi nedir?",
-        stage2: "Travmatik olaydan sonra başlayan/kötüleşen, 5 kümeden (1. İstençdışı anılar/rüyalar/flashback/uyarana yoğun tepki, 2. Olumsuz duygudurum, 3. Disosiyasyon [gerçeklik değişikliği, olayı anımsayamama], 4. Kaçınma, 5. Uyarılma [uyku bozukluğu, irritabilite, tetikte olma, konsantrasyon güçlüğü, abartılı irkilme]) toplam en az 9 belirtinin varlığı. Süre: Travmadan sonra 3 gün ile 1 ay arasındadır.",
-        stage3: "İşlevsellikte bozulma yapar; madde/tıbbi durum veya kısa psikotik bozuklukla açıklanamaz. 1 ayı aşarsa Travma Sonrası Stres Bozukluğu (TSSB) düşünülür."
+        type: "vaka",
+        category: "Anksiyete & OKB",
+        title: "Panik Bozukluğu ve Panik Atak",
+        stage1: "31 yaşında hasta son 3 aydır aniden başlayan, dakikalar içinde doruğa ulaşan çarpıntı, terleme, titreme, nefes darlığı, göğüs ağrısı ve \"kalp krizi geçirip öleceğim\" korkusuyla acile başvuruyor; EKG ve troponin normal. Yeni atak gelecek diye yalnız dışarı çıkamıyor.",
+        stage2: "Tanı: Panik Bozukluğu (+/- Agorafobi). Yineleyen beklenmedik panik atakları (≥4/13 otonomik/bilişsel belirti) + en az 1 ay boyunca yeni atak beklenti anksiyetesi veya uyum bozucu kaçınma davranışı. Ayırıcı Tanı: Kardiyak hastalıklar, hipertiroidi, feokromositoma, kafein/madde, diğer anksiyete bozuklukları ve depresyon.",
+        stage3: "Tedavi: 1) BDT: Yanlış bedensel inanışların yeniden yapılandırılması, psikoeğitim (atak başladıktan sonra anında yok eden ilaç olmadığı), duyarsızlaştırma. 2) Farmakoterapi: İlk tercih SSRI (veya TSA). Başlangıçta anksiyete artışı olabileceğinden düşük dozla başlanıp yavaş artırılır; 6–8 haftada yanıt alınır, tedavi ~1 yıl sürer ve yavaş kesilir. Benzodiazepinler tolerans/bağımlılık/yüksek doz gereksinimi nedeniyle KESİNLİKLE ilk tercih değildir."
       },
       {
         id: 23,
-        type: "Vaka",
-        category: "Travma & Stres",
-        stage1: "35 yaşında hasta, 2 ay önce geçirdiği ciddi trafik kazasından beri kazayı tekrar yaşıyormuş gibi hissediyor, kabuslar görüyor, arabaya binmekten kaçınıyor, sürekli tetikte ve en ufak seste irkiliyor.",
-        stage2: "Tanı: Travma Sonrası Stres Bozukluğu (TSSB) (Süre > 1 ay). Ayırıcı Tanı: Akut stres bozukluğu (3 gün-1 ay), uyum bozukluğu, YAB, panik bozukluğu, depresyon, dissosiyatif bozukluklar, yapay bozukluk, simülasyon.",
-        stage3: "Travma odaklı BDT (+/- Farmakoterapi: SSRI/SNRI, gerekirse düşük doz antipsikotik), EMDR (Göz hareketleri ile duyarsızlaştırma ve yeniden işleme), Prolonged Exposure Therapy (Uzun süreli alıştırma: 1. Psikoeğitim, 2. Nefes egzersizi, 3. Kaçınılan uyaranlarla tekrarlayıcı yüzleştirme, 4. Travmayı yüksek sesle tekrarlayarak anlattırma) ve destekleyici psikoterapi."
+        type: "dsm",
+        category: "Anksiyete & OKB",
+        title: "Yaygın Anksiyete Bozukluğu (YAB) DSM-5 Kriterleri ve Tedavisi",
+        stage1: "Yaygın Anksiyete Bozukluğu (YAB) DSM-5 tanı ölçütleri ve tedavi yaklaşımı nelerdir?",
+        stage2: "A) En az 6 ay boyunca birçok gün, birçok olay/etkinlik hakkında aşırı anksiyete ve kuruntu. B) Kuruntuları kontrol etmekte güçlük. C) ≥3/6 belirti (çocuklarda 1 yeterli): 1. Huzursuzluk/diken üstünde olma, 2. Kolay yorulma, 3. Konsantrasyon güçlüğü/zihin boşalması, 4. İrritabilite, 5. Kas gerginliği, 6. Uyku bozukluğu. D) İşlevsellik kaybı. E) Hipertiroidi/madde dışlanır.",
+        stage3: "Tedavi: YAB depresyonla sık birliktelik gösterdiğinden SSRI, SNRI ve TSA'lar antidepresan dozlarında kullanılır. Buspiron (etkisi 2–3 haftada başlar) ve pregabalin seçenekler arasındadır. Benzodiazepinler sedasyon/bağımlılık nedeniyle sınırlı/kısa süreli kullanılır. BDT ve gevşeme egzersizleri eklenir."
       },
       {
         id: 24,
-        type: "DSM-5",
-        category: "Travma & Stres",
-        stage1: "Uyum Bozukluğu DSM-5 tanı kriterleri ve alt tipleri nelerdir?",
-        stage2: "1) Tanımlanabilir stresörün ortaya çıkmasından sonraki 3 ay içinde duygusal/davranışsal belirtilerin gelişmesi. 2) Stresörün yoğunluğuyla orantısız belirgin sıkıntı VE/VEYA işlevsellikte ileri derecede düşme. 3) Başka bir ruhsal bozukluğun ölçütlerini karşılamaz. 4) Olağan yası göstermez. 5) Stresör veya sonuçları kalktıktan sonra belirtiler 6 aydan uzun sürmez.",
-        stage3: "Alt tipler: Depresif duygudurum ile giden, anksiyete ile giden, anksiyete+depresyon karışımı, davranım bozukluğu ile giden, duygu+davranım karışımı, tanımlanmamış. Tedavide destekleyici psikoterapi ve stresörle başa çıkma ön plandadır."
+        type: "vaka",
+        category: "Anksiyete & OKB",
+        title: "Agorafobi ve Özgül Fobi",
+        stage1: "34 yaşında kadın hasta toplu taşıma araçlarına binmekten, kalabalık sırada beklemekten ve evden tek başına çıkmaktan yoğun korku duyuyor; \"bayılırsam veya panik yaşarsam kaçamam, yardım alamam\" diyerek 1 yıldır yanında biri olmadan dışarı çıkmıyor.",
+        stage2: "Tanı: Agorafobi (5 durumdan ≥2'sinde ≥6 ay korku/kaçınma: 1. Toplu taşıma, 2. Açık yerler, 3. Kapalı yerler, 4. Sırada bekleme/kalabalık, 5. Tek başına ev dışında olma; kaçmanın güç olacağı/yardım alamayacağı düşüncesi). Özgül Fobi: Tek bir özgül nesne/durumdan ≥6 ay orantısız korku (5 tip: hayvan, doğal çevre, kan-enjeksiyon-yara, durumsal, diğer).",
+        stage3: "Tedavi: BDT (hatalı kognisyonların düzeltilmesi, kaçınma yerine dereceli maruz bırakma [exposure] ile duyarsızlaştırma, gevşeme egzersizleri). Panik ataklar veya komorbid depresyon eşlik ediyorsa SSRI farmakoterapi eklenir."
       },
       {
         id: 25,
-        type: "Vaka",
-        category: "Bedensel & Dissosiyatif",
-        stage1: "28 yaşında kadın hasta, ailesiyle yaşadığı şiddetli bir tartışma sonrası aniden konuşamama ve sağ kolda güçsüzlük şikayetiyle acile getiriliyor. Nörolojik muayene ve beyin MR tamamen normal, hasta belirtileriyle ilgili görece sakin görünüyor.",
-        stage2: "Tanı: Konversiyon Bozukluğu (Fonksiyonel Nörolojik Belirti Bozukluğu). Genelde stresör sonrası, sözel iletişim becerisi kısıtlı olup beden dilini kullanan kişilerde ortaya çıkar. Tanı öncesi mutlaka nörolojik ve tıbbi hastalıklar dışlanmalıdır.",
-        stage3: "İlgili, destekleyici, empatik ve güvence verici yaklaşım; telkine yatkınlıktan yararlanarak akut belirtiyi giderme. Belirtilerin gerçek olmadığını söylemek kesinlikle yasaktır (şiddeti artırır!). İkincil kazançları engelleme (hastaneye yatma ikincil kazanca dönüşmemeli), gerekirse çevreden izolasyon, yoğun anksiyete varsa benzodiazepin, eşlik eden depresyonda antidepresan, psikoterapi ve aile/çevre görüşmeleri."
+        type: "dsm",
+        category: "Anksiyete & OKB",
+        title: "Sosyal Fobi, Seperasyon Anksiyetesi & Selektif Mutizm",
+        stage1: "Toplumsal Kaygı Bozukluğu (Sosyal Fobi), Ayrılma Kaygısı (Seperasyon) Bozukluğu ve Seçici Konuşmazlık (Selektif Mutizm) tanı süreleri ve temel kriterleri nelerdir?",
+        stage2: "Sosyal Fobi: Başkalarınca olumsuz değerlendirilme/küçük düşme korkusuyla toplumsal durumlardan kaçınma, süre ≥6 ay (sadece performans tipi olabilir). Seperasyon Anksiyetesi: Bağlandığı kişilerden ayrılma korkusu (≥3/8 kriter: okula gitmeme, tek uyuyamama, kabus, karın/baş ağrısı); süre çocuk/ergende ≥4 hafta, erişkinde ≥6 ay.",
+        stage3: "Selektif Mutizm: Başka durumlarda konuşabildiği halde konuşmasının beklendiği özgül durumlarda (örn. okulda) en az 1 ay süreyle sürekli konuşamama (dili bilmeme veya otizm/psikozla açıklanmaz). Tedavide BDT/davranışçı teknikler, aile-okul işbirliği ve gerektiğinde SSRI (sosyal fobide performans için propranolol) kullanılır."
       },
       {
         id: 26,
-        type: "Teorik",
-        category: "Bedensel & Dissosiyatif",
-        stage1: "Konversiyon Bozukluğu yönetiminde \"Ne Yapmamalı\" ve temel psikoterapötik ilkeler nelerdir?",
-        stage2: "Yapılmaması gerekenler: Hastaya yakınmalarının gerçek olmadığını/rol yaptığını söylemek (belirti şiddetini artırır), belirtileri sürekli ön plana çıkarmak, hastaneye yatışın veya çevrenin aşırı ilgisinin ikincil kazanca dönüşmesine izin vermek.",
-        stage3: "Yapılması gerekenler: Tıbbi dışlama sonrası psikososyal sorunla belirti bağlantısını anlatmak, özel telkin yöntemleri, davranışçı tekniklerle ikincil kazançları ortadan kaldırmak, duygularını bedensel değil sözel ifade etmeyi öğretmek, otonomi kazandırmak ve yalnızca hastayı değil ailesini/sosyal çevresini de tedaviye katmak."
+        type: "vaka",
+        category: "Anksiyete & OKB",
+        title: "Obsesif-Kompulsif Bozukluk (OKB)",
+        stage1: "27 yaşında hasta ellerine kir bulaştığı yönünde istemsiz, sıkıntı veren düşünceler nedeniyle günde 3 saat el yıkıyor ve kapı/ocağı 15 kez kontrol etmeden evden çıkamıyor; bunun mantıksız olduğunu biliyor ama engel olamıyor.",
+        stage2: "Tanı: Obsesif-Kompulsif Bozukluk (OKB). Obsesyonlar (egodistonik, istemsiz düşünceler) + Kompulsiyonlar (sıkıntıyı azaltmaya yönelik yineleyici davranış/zihinsel eylemler). Savunma mekanizmaları: İzolasyon, reaksiyon formasyon, yap-boz (iptal), regresyon, kısmi represyon. Ayırıcı Tanı: Majör depresyon (ruminasyonlar), psikotik bozukluklar (içgörüsü az OKB ayrımı), şizofreni, OKKB (egosintonik).",
+        stage3: "Gidiş & Tedavi: Çoğunlukla kroniktir (~%2 epizodik). İlaç Tedavisi: Yüksek doz SSRI'lar ilk tercih, TSA (Klomipramin en serotonin selektif/OKB'de çok etkili), SNRI, dirençte antipsikotik güçlendirme. Psikoterapi: Bilişsel Davranışçı Terapi (hatalı risk değerlendirmesi ve abartılı sorumluluk inançlarının çalışılması + maruz bırakma ve tepki önleme [ERP])."
       },
       {
         id: 27,
-        type: "DSM-5",
-        category: "Bedensel & Dissosiyatif",
-        stage1: "Bedensel Belirti Bozukluğu genel özellikleri ve DSM-5 tanı kriterleri nelerdir?",
-        stage2: "Tıbbi incelemelerle yeterince açıklanamayan, bilinçdışı ortaya çıkan, yineleyici bedensel belirtiler. Kriterler: 1) Sıkıntı veren bir veya daha fazla bedensel belirti. 2) Belirtilerle orantısız süregiden düşünceler, sürekli yüksek sağlık kaygısı veya bu belirtilere aşırı zaman/içsel güç harcama. 3) En az 6 ay süre (belirtiler sürekli aynı olmayabilir).",
-        stage3: "1. basamak ve dahiliye polikliniklerinde sıktır, psikiyatriye başvurmazlar; çoklu doktor başvurusu, gereksiz tetkik ve yatış görülür. Belirleyiciler: Ağrının baskın olduğu, süregiden; şiddet: hafif (B'den 1), orta (B'den 2+), ağır (+çoğul yakınma). 6 aydan kısa ve stresör sonrasıysa \"Tanımlanmış Diğer Bedensel Belirti Bozukluğu\" düşünülür."
+        type: "vaka",
+        category: "Anksiyete & OKB",
+        title: "Beden Dismorfik Bozukluğu (VDB)",
+        stage1: "21 yaşında üniversite öğrencisi, burnunun çok büyük ve cildinin kusurlu olduğu düşüncesiyle günde saatlerce aynaya bakıyor, kendini başkalarıyla kıyaslıyor, sosyal ortamlardan kaçıyor ve 3 kez estetik cerraha başvurmuş; çevresi belirgin bir kusur görmüyor.",
+        stage2: "Tanı: Beden Dismorfik Bozukluğu (Beden Algısı Bozukluğu). Başkalarınca gözlenmeyen/önemsenmeyen kusurlarla aşırı uğraş + yineleyici davranışlar (ayna kontrolü, güvence arayışı, aşırı makyaj, kıyaslama). Türk hastalarda en sık cilt, saç, genital bölge ve vücut hacmi yakınmaları. Ayırıcı Tanı: Yeme bozuklukları (vücut ağırlığı kaygısı), OKB, somatik sanrısal bozukluk, sosyal fobi.",
+        stage3: "Tedavi: SSRI grubu antidepresanlar + Bilişsel Davranışçı Terapi (ayna kontrolü ve güvence arayışının azaltılması). Gereksiz estetik/cerrahi işlemlerin yakınmaları gidermeyeceği konusunda psikoeğitim."
       },
       {
         id: 28,
-        type: "Vaka",
-        category: "Bedensel & Dissosiyatif",
-        stage1: "30 yaşında hasta, çocukluk çağı ağır travma öyküsüne sahip; zaman zaman günlük olaylarda açıklayamadığı bellek boşlukları yaşıyor, çevresindekiler ses tonunun, el yazısının ve davranışlarının tamamen farklı bir kişiye dönüştüğünü söylüyor.",
-        stage2: "Tanı: Kimlik Çözülmesi Bozukluğu (Dissosiyatif Kimlik Bozukluğu). Ayırıcı Tanı: Şizofreni, depresif bozukluk, borderline kişilik bozukluğu, temporal lob epilepsisi, TSSB, panik bozukluk, OKB.",
-        stage3: "Temel tedavi Psikoterapidir (kişilik durumlarını tanıyıp kabullenen, travma üzerine çalışan terapi). Evrelendirilmiş tedavi modeli (3 evre: 1. Stabilizasyon, 2. Travmatik yaşantıların ele alınması, 3. Entegrasyon / kimliklerin füzyonu). Krizde hastane tedavisi; orta vadeli ayaktan tedavide alterlerle temas ve birleştirme. İlaç tedavisi ancak eşlik eden semptomlar için yardımcıdır."
+        type: "dsm",
+        category: "Anksiyete & OKB",
+        title: "Biriktiricilik, Trikotillomani ve Deri Yolma Bozukluğu",
+        stage1: "OKB spektrumunda yer alan Biriktiricilik Bozukluğu, Trikotillomani ve Deri Yolma Bozukluğu temel DSM-5 tanı kriterleri nelerdir?",
+        stage2: "Biriktiricilik Bozukluğu: Gerçek değeri ne olursa olsun eşyaları elden çıkarmada sürekli güçlük (saklama gerekliliği algısı ve atmanın yarattığı sıkıntı) -> yaşam alanlarını yığınlar kaplar ve kullanım amacından uzaklaşır. Trikotillomani: Kıl yitimi ile sonuçlanan yineleyici kıl yolma + azaltma/durdurma girişimleri.",
+        stage3: "Deri Yolma Bozukluğu: Deride lezyonla sonuçlanan yineleyici deri yolma + durdurma girişimleri. Hepsinde klinik sıkıntı/işlev kaybı vardır ve başka tıbbi/ruhsal bozuklukla açıklanamaz. Tedavide BDT (alışkanlığı tersine çevirme) ve gerektiğinde SSRI kullanılır."
       },
       {
         id: 29,
-        type: "Teorik",
-        category: "Farmakoloji & Semiyoloji",
-        stage1: "Depersonalizasyon nedir, hangi durumlarda görülür ve psikozdan temel farkı nedir?",
-        stage2: "Kişinin kendi vücudundan ayrılmış gibi hissettiği, kendi bedenine ya da zihinsel süreçlerine dışarıdan bir gözlemciymiş gibi baktığı (\"sanki rüyadaymış gibi\", benliğine/kimliğine yabancılaşma) bir algı bozukluğudur.",
-        stage3: "En kritik fark: Bu yaşantılar sırasında GERÇEĞİ DEĞERLENDİRME BOZULMAMIŞTIR (hasta bunun bir his olduğunu bilir, sanrı değildir). Depresyon, dissosiyatif durumlar, şizoid kişilik bozukluğu, şizofreni, toksik psikozlar, temporal lob epilepsisi ve aşırı yorgunlukta görülebilir."
+        type: "vaka",
+        category: "Travma & Stres",
+        title: "Travma Sonrası Stres Bozukluğu (TSSB / PTSD)",
+        stage1: "36 yaşında hasta, 3 ay önce geçirdiği ciddi trafik kazasından beri kazayı tekrar yaşıyormuş gibi flashback'ler ve kabuslar görüyor, arabaya binmekten kaçınıyor, sürekli tetikte, en ufak seste irkiliyor ve kendini suçluyor.",
+        stage2: "Tanı: Travma Sonrası Stres Bozukluğu (TSSB / PTSD). Travma sonrası >1 ay süren 4 belirti kümesi: 1) İstençdışı belirtiler (anılar, rüyalar, flashback, uyarana tepki — ≥1), 2) Kaçınma (≥1), 3) Olumsuz biliş ve duygudurum (≥2), 4) Aşırı uyarılma/tepki (≥2). Gecikmeli dışavurum: >6 ay sonra başlarsa. Ayırıcı Tanı: Akut stres bozukluğu (3 gün–1 ay), uyum bozukluğu, YAB, depresyon, dissosiyatif bozukluklar, simülasyon.",
+        stage3: "Tedavi: 1) Travma odaklı BDT (+/- SSRI/SNRI, gerekirse düşük doz AP), 2) EMDR (Göz hareketleri ile duyarsızlaştırma ve yeniden işleme), 3) Prolonged Exposure (Uzun süreli alıştırma: psikoeğitim, nefes egzersizi, kaçınılan uyaranla yüzleştirme, travmayı yüksek sesle tekrar anlattırma), 4) Destekleyici psikoterapi."
       },
       {
         id: 30,
-        type: "DSM-5",
-        category: "Kişilik & Yeme",
-        stage1: "Şizotipal Kişilik Bozukluğu tanı kriterleri (belirtileri) nelerdir?",
-        stage2: "Aşağıdakilerden en az 5'inin (N≥5) varlığı: 1) Referans fikirler, 2) Kültürüyle uyumlu olmayan acayip inanışlar, büyüsel düşünceler, 3) Olağandışı algısal yaşantılar, bedensel yanılsamalar, 4) Acayip düşünüş ve konuşma biçimi, 5) Kuşkuculuk ya da paranoid düşünce, 6) Uygunsuz ya da kısıtlı duygulanım, 7) Acayip, kendine özgü davranış/görünüm, 8) Yakın arkadaş ve sırdaşların olmaması, 9) Azalmayan aşırı toplumsal anksiyete ve paranoid korkular.",
-        stage3: "A kümesi kişilik bozukluğudur. Tedavide psikoterapi (destekleyici, BDT/Şema, DDT) ve gerekirse hedef belirtilere (referans/paranoid düşünceler, anksiyete) yönelik farmakoterapi uygulanır."
+        type: "dsm",
+        category: "Travma & Stres",
+        title: "Akut Stres Bozukluğu ve Uyum Bozukluğu Ayrımı",
+        stage1: "Akut Stres Bozukluğu ile Uyum Bozukluğu DSM-5 tanı kriterleri ve süre farkları nelerdir?",
+        stage2: "Akut Stres Bozukluğu: Travmatik olaydan sonra 3 gün ile 1 ay arasında süren; 5 kümeden (istençdışı, olumsuz duygudurum, dissosiyasyon, kaçınma, uyarılma) toplam ≥9 belirtinin varlığı (1 ayı geçerse TSSB). Uyum Bozukluğu: Tanımlanabilir stresörün ortaya çıkmasından sonraki ilk 3 ay içinde gelişen, stresörle orantısız sıkıntı veya işlevsellikte düşme.",
+        stage3: "Uyum Bozukluğu ek kriterleri: Başka ruhsal bozukluk ölçütünü karşılamaz, olağan yası göstermez ve stresör/sonuçları kalktıktan sonra 6 aydan uzun sürmez (alt tipler: depresif, anksiyete, karışık, davranım). Tedavide destekleyici psikoterapi ve stresle başa çıkma ön plandadır."
       },
       {
         id: 31,
-        type: "Vaka",
-        category: "Kişilik & Yeme",
-        stage1: "23 yaşında erkek, 15 yaşından beri başkalarının haklarını hiçe sayma, sık sık kavgaya karışma, yalan söyleme, maddi sorumluluklarını yerine getirmeme ve verdiği zararlardan pişmanlık duymama örüntüsü gösteriyor.",
-        stage2: "Tanı: Antisosyal Kişilik Bozukluğu (B Kümesi). 15 yaşından beri süregelen başkalarının haklarını saymama ve saldırma örüntüsü (tanı için erişkin yaş ve öncesinde davranım bozukluğu öyküsü aranır).",
-        stage3: "Kişilik bozukluklarında genel yaklaşım: Psikoterapi (DDT, BDT-Şema terapisi) ve eşlik eden dürtüsellik, öfke, depresyon veya anksiyete gibi hedef belirtilere yönelik farmakoterapi."
+        type: "vaka",
+        category: "Bedensel & Dissosiyatif",
+        title: "Konversiyon (Dönüştürme) Bozukluğu",
+        stage1: "26 yaşında kadın hasta, eşiyle şiddetli tartışma sonrası aniden konuşamama (afoni) ve sağ kolda güçsüzlük ile acile getiriliyor. Nörolojik muayene ve beyin MR tamamen normal; hasta felçli görünmesine rağmen oldukça sakin ve kaygısız (La belle indifférence).",
+        stage2: "Tanı: Dönüştürme (Konversiyon) Bozukluğu (Fonksiyonel Nörolojik Belirti Bozukluğu). Motor/duysal işlev değişikliği bilinen nörolojik/tıbbi hastalıklarla uyuşmaz. Genelde stresör sonrası, sözel iletişim becerisi yetersiz olup beden dilini kullananlarda görülür. Tanı öncesi mutlaka nörolojik/tıbbi dışlama şarttır.",
+        stage3: "Tedavi & Ne Yapmamalı: Belirtilerin \"gerçek olmadığını\" söylemek KESİNLİKLE yasaktır (şiddeti artırır!). Empatik, güvence verici yaklaşım, telkin ile akut belirtiyi giderme, ikincil kazançları engelleme (yatış ikincil kazanca dönüşmemeli), gerekirse çevreden izolasyon, yoğun anksiyete/çatışmada benzodiazepin, eşlik eden depresyonda antidepresan, psikoterapi ve aile/çevre görüşmeleri."
       },
       {
         id: 32,
-        type: "Teorik",
-        category: "Kişilik & Yeme",
-        stage1: "Yeme Bozukluklarında (Anoreksiya Nervoza) Zorunlu Yatış Koşulları ve ayırıcı tanısı nelerdir?",
-        stage2: "Zorunlu Yatış Koşulları: 1) BKİ < 12 olması, 2) Tıbbi komplikasyonların ileri boyutta olması, 3) Kısa sürede hızlı kilo kaybı, 4) Durdurulamayan kusmalar.",
-        stage3: "Ayırıcı tanı: Hipertiroidizm, tüberküloz, maligniteler ve AIDS, Majör depresyon (%50 komorbidite/ayırıcı), OKB, sosyal fobi, şizofreni."
+        type: "dsm",
+        category: "Bedensel & Dissosiyatif",
+        title: "Bedensel Belirti Bozukluğu vs Hastalık Kaygısı Bozukluğu",
+        stage1: "Bedensel Belirti Bozukluğu (Somatizasyon) ile Hastalık Kaygısı Bozukluğu (Hipokondriazis) arasındaki temel DSM-5 farkları nelerdir?",
+        stage2: "Bedensel Belirti Bozukluğu: Günlük yaşamı kısıtlayan ≥1 belirgin bedensel belirti + belirtilerle orantısız düşünceler/yüksek sağlık kaygısı/aşırı zaman harcama + ≥6 ay (en sık 20–30 yaş, E=K; 1. basamak ve dahiliyede sık). Hastalık Kaygısı Bozukluğu (Hipokondriazis): Bedensel belirti YOKTUR veya çok hafiftir; ancak ağır bir hastalığı olduğu/olacağı yönünde ≥6 ay süren yüksek kaygı ve sağlık davranışlarında aşırılık/kaçınma vardır.",
+        stage3: "Hipokondriazis alt tipleri: Bakım arayan (sürekli doktora gitme) ve Bakımdan kaçınan (hasta çıkmaktan korkup gitmeme). Süre <6 aysa \"Tanımlanmış Diğer Bedensel Belirti Bozukluğu\" (kısa bedensel belirti, kısa hastalık kaygısı, psödosiyezis) düşünülür. Tedavide düzenli tek hekim takibi, gereksiz tetkikten kaçınma, BDT ve komorbid anksiyete/depresyon için SSRI."
       },
       {
         id: 33,
-        type: "Teorik",
-        category: "Kişilik & Yeme",
-        stage1: "Yeme Bozukluklarında başlangıç aşamasındaki en büyük zorluk nedir ve hastaya nasıl yaklaşılmalıdır?",
-        stage2: "Başlangıç aşamasındaki en büyük zorluk \"motivasyon eksikliği ve tedavi reddi\"dir.",
-        stage3: "Yapılması gerekenler: 1) Hastalıkla ilgili kapsamlı bilgilendirme, 2) Özellikle tıbbi komplikasyonların açıkça anlatılması, 3) Tedavinin amacının yalnızca \"kilo aldırmak\" olmadığını vurgulamak, 4) Tedavi sorumluluğunun hastaya verilmesi için hazırlık görüşmeleri yapmak."
+        type: "vaka",
+        category: "Bedensel & Dissosiyatif",
+        title: "Yapay Bozukluk (Kendine/Başkasına Yüklenen) & Simülasyon",
+        stage1: "29 yaşında sağlık çalışanı tekrarlayan açıklanamayan hipoglisemi ve hematüri ataklarıyla sık sık hastaneye yatıyor; yapılan incelemede kendine gizlice insülin yaptığı ve idrarına kan karıştırdığı saptanıyor. Maddi tazminat veya işten kaçma gibi dış bir kazancı yok.",
+        stage2: "Tanı: Kendine Yüklenen Yapay Bozukluk (Münchausen Sendromu). Açık dış ödüller olmaksızın hasta rolünü benimsemek için bilinçli olarak belirti/hastalık üretme. Başkasına Yüklenen Yapay Bozukluk (Münchausen by Proxy): En sık kendi çocuğunu hasta eden annelerde görülür (çocuk istismarı — erken tanı ve bildirim kritik!).",
+        stage3: "Simülasyon Ayrımı: Simülasyonda (temaruz) belirti üretmenin arkasında maddi tazminat, askerlikten/cezadan kaçma, ilaç temini gibi AÇIK BİR DIŞ ÖDÜL vardır (ruhsal bozukluk değildir). Yapay bozuklukta ise dış ödül yoktur, amaç hasta rolüdür. Tedavide yargılamadan yüzleştirme, gereksiz girişimleri önleme ve psikoterapi."
       },
       {
         id: 34,
-        type: "Vaka",
-        category: "Çocuk Psikiyatrisi",
-        stage1: "3.5 yaşında erkek çocuk, ismiyle seslenilince bakmıyor, göz teması kurmuyor, yaşıtlarıyla oyun oynamıyor, konuşması gecikmiş ve el çırpma gibi tekrarlayıcı hareketleri ile araba tekerleklerini döndürmeye aşırı ilgisi var.",
-        stage2: "Tanı: Otistik Spektrum Bozukluğu (OSB). Değerlendirme 4 basamaklıdır: 1) Gözlem (sosyal etkileşim, iletişim, zihinsel işlev), 2) DSM-5 öykü alma, 3) Gelişim ve zeka testleri, 4) Konsültasyon (işitme, görme, nörolojik değerlendirme EEG/MRI, kromozom analizi).",
-        stage3: "1) Aile Danışmanlığı (bilgilendirme, eğitim planı), 2) Eğitim (özel eğitim, kreş-anaokulu), 3) Hedef belirtiye yönelik İlaç Tedavisi: Hiperaktivite -> Stimülanlar/Antipsikotikler; Stereotipiler ve öfke nöbetleri -> Antipsikotikler; Takıntılar -> SSRI."
+        type: "vaka",
+        category: "Bedensel & Dissosiyatif",
+        title: "Dissosiyatif Kimlik Bozukluğu (Kimlik Çözülmesi)",
+        stage1: "28 yaşında kadın hasta, çocukluk çağı ağır istismar öyküsüne sahip; günlük olaylarda sıradan unutkanlıkla açıklanamayan bellek boşlukları yaşıyor. Yakınları zaman zaman ses tonunun, el yazısının ve davranışlarının tamamen farklı bir kişiye (çocuksu veya öfkeli) dönüştüğünü ve geçişlerde baş ağrısı çektiğini bildiriyor.",
+        stage2: "Tanı: Kimlik Çözülmesi Bozukluğu (Dissosiyatif Kimlik Bozukluğu). ≥2 ayrı kişilik durumu (alter kişilikler) + otobiyografik bellek boşlukları + işlevsellik kaybı (%75–90 kadın; cin çarpması/trans benzeri tarifler olabilir, hasta saklama eğilimindedir). Ayırıcı Tanı: Şizofreni, borderline KB, temporal lob epilepsisi, TSSB, depresyon, OKB.",
+        stage3: "Tedavi: Temel tedavi Psikoterapidir. Evrelendirilmiş 3 aşamalı model: 1) Stabilizasyon (kriz/güvenlik), 2) Travmatik yaşantıların ele alınması, 3) Entegrasyon (alterlerle temas ve kimliklerin füzyonu/birleştirilmesi). Krizde hastane yatışı; ilaç tedavisi yalnızca eşlik eden depresyon/anksiyete/uyku için yardımcıdır."
       },
       {
         id: 35,
-        type: "Teorik",
-        category: "Çocuk Psikiyatrisi",
-        stage1: "Dikkat Eksikliği Hiperaktivite Bozukluğu (DEHB) farmakolojik ve psikososyal tedavi yaklaşımları nelerdir?",
-        stage2: "Farmakoterapi: Stimülanlar (ilk basamak), Atomoksetin, Antidepresanlar, Antihipertansifler (alfa-2 agonistler). Psikososyal tedaviler: Psikoeğitim, BDT, Aile terapileri, Ebeveyn ve öğretmen eğitimleri, Düzenli fiziksel egzersiz.",
-        stage3: "BDT kapsamı: Davranış düzenlenmesi, problem çözme becerileri, sosyal beceri eğitimi, zaman yönetimi ve motivasyon stratejileri."
+        type: "dsm",
+        category: "Bedensel & Dissosiyatif",
+        title: "Dissosiyatif Amnezi, Füg ve Depersonalizasyon/Derealizasyon",
+        stage1: "Dissosiyatif Amnezi (ve tipleri), Dissosiyatif Füg ve Depersonalizasyon/Derealizasyon Bozukluğu tanı özellikleri nelerdir?",
+        stage2: "Dissosiyatif Amnezi: Travmatik nitelikte önemli otobiyografik bilgileri sıradan unutkanlıkla açıklanamayacak şekilde anımsayamama (5 tip: lokalize/sınırlı, seçici, sistematik, genelleşmiş, sürekli). Dissosiyatif Füg: Kişisel kimliğini unutup yaşadığı yerden amaçlı gibi görünen seyahat/dolaşma.",
+        stage3: "Depersonalizasyon/Derealizasyon Bozukluğu: Sürekli/tekrarlayıcı kendine yabancılaşma (dışarıdan gözlemci gibi) ve/veya dış dünyayı gerçekdışı görme. EN KRİTİK KRİTER: Bu yaşantılar sırasında GERÇEĞİ DEĞERLENDİRME BOZULMAMIŞTIR! Tedavide psikoterapi esastır."
       },
       {
         id: 36,
-        type: "Teorik",
-        category: "Farmakoloji & Semiyoloji",
-        stage1: "Şizofreni tedavisinde özel klinik durumlara göre (dirençli vaka, taşkınlık/ilaç reddi, ilaç uyumsuzluğu, EPS) ilaç seçimi nasıl yapılır?",
-        stage2: "1) Dirençli şizofreni -> Klozapin. 2) Taşkınlık, ilaç reddi -> Kas içi (İM) uygulanan antipsikotikler (haloperidol, klorpromazin, zuklopentiksol, olanzapin, ziprasidon). 3) İlaç uyumu bozukluğu veya hasta tercihi -> Depo preparatlar (haloperidol, zuklopentiksol, flupentiksol, risperidon, paliperidon).",
-        stage3: "4) Akut anksiyete/ajitasyon -> Benzodiazepinler (lorazepam sublingual). 5) Distoni, parkinsonizm (EPS) -> Antikolinerjikler (biperiden, bornaprin). Antipsikotik seçiminde hedef belirti, hastanın kilosu/metabolik durumu, tıbbi hastalıklar, yan etkiler ve ekonomik durum gözetilir."
+        type: "teorik",
+        category: "Kişilik",
+        title: "Kişilik Bozuklukları Genel Kavramlar & A Kümesi",
+        stage1: "Kişilik bozukluklarında egosintonik/alloplastik kavramları ile A Kümesi kişilik bozukluklarının (Paranoid, Şizoid, Şizotipal) temel özellikleri ve tedavisi nelerdir?",
+        stage2: "Kişilik bozuklukları çocukluktan/ergenlikten süregelen, katı örüntülerdir; genellikle EGOSİNTONİK (benlikle uyumlu) ve ALLOPLASTİK (çevrenin kendine uymasını bekler) yapıdadır. A Kümesi: Paranoid (≥4: kuşkuculuk, kin besleme, sadakatsizlik şüphesi), Şizoid (≥4: yakın ilişkiden kaçınma, yalnız etkinlik, duygusal soğukluk, övgü/eleştiriye ilgisizlik), Şizotipal (≥4/5: referans fikirler, büyüsel düşünce, acayip konuşma/görünüm, paranoid korkular).",
+        stage3: "A Kümesi Tedavisi: Destekleyici psikoterapi + hedef belirtilere (referans/paranoid düşünceler, algısal çarpıklıklar) yönelik düşük doz Antipsikotikler."
       },
       {
         id: 37,
-        type: "Vaka",
-        category: "Duygudurum",
-        stage1: "31 yaşında kadın hasta, her adet öncesi dönemde belirgin duygusal labilite, irritabilite, depresif duygudurum, kaygı, odaklanma güçlüğü, kolay yorulma, iştah/uyku değişikliği ve göğüslerde duyarlılık yaşıyor; adet başlayınca belirtiler düzeliyor ve bu durum iş hayatını bozuyor.",
-        stage2: "Tanı: Premenstrüel Disforik Bozukluk (PMDB). Tanı ileriye dönük en az iki döngü boyunca doğrulanmalıdır; başka bir ruhsal bozukluk, tıbbi hastalık veya madde ile açıklanmamalıdır.",
-        stage3: "Farmakoterapi (SSRI'lar ilk tercih), yaşam tarzı düzenlemeleri ve psikoterapi."
+        type: "vaka",
+        category: "Kişilik",
+        title: "Borderline (Sınırda) Kişilik Bozukluğu",
+        stage1: "24 yaşında kadın hasta, terk edilmemek için çılgınca çabalar gösteriyor; partnerini bir gün göklere çıkarırken ertesi gün yerin dibine sokuyor. Kronik boşluk hissi, kimlik karmaşası, öfke patlamaları, dürtüsel harcama ve tekrarlayan kendine zarar verme/intihar girişimleri mevcut.",
+        stage2: "Tanı: Borderline Kişilik Bozukluğu (B Kümesi, ≥5/9 kriter; stresle geçici paranoid düşünce veya dissosiyatif belirtiler görülebilir; %10 tamamlanmış intihar riski). Risk: Çocukluk çağı istismar/travma, ebeveyn kaybı. Ayırıcı Tanı: Bipolar bozukluk, depresyon, TSSB, dissosiyatif kimlik bozukluğu, histriyonik KB.",
+        stage3: "Tedavi: Psikoterapi temeldir — Diyalektik Davranışçı Terapi (DDT), BDT-Şema terapisi, dinamik psikoterapi + duygudurum düzenleyiciler (labilite/dürtüsellik için) ve gerektiğinde düşük doz AP/SSRI."
       },
       {
         id: 38,
-        type: "Teorik",
-        category: "Duygudurum",
-        stage1: "Depresyonda Beck'in Bilişsel Üçlüsü ve Ruhsal Durum Muayenesi (RDM) bulguları nelerdir?",
-        stage2: "Bilişsel Üçlü: 1) Benlikle ilgili negatif benlik algısı, 2) Çevreyle ilgili dünyayı saldırgan ve talepkar algılama, 3) Gelecekle ilgili acı çekme ve başarısızlık beklentisi. Kişilik etkeni olarak tek özellik yoktur ancak OKKB, histriyonik ve borderline daha risklidir.",
-        stage3: "RDM: Genel görünümde psikomotor retardasyon/ajitasyon, öne eğik duruş, spontan hareket yokluğu, üzgün/dalgın bakış; duygudurum depresif; konuşma hızı ve tonu azalmış; düşünce içeriğinde olumsuz inanışlar, suçluluk/günahkarlık sanrıları ve intihar düşünceleri."
+        type: "dsm",
+        category: "Kişilik",
+        title: "B Kümesi Diğer Kişilik Bozuklukları (Antisosyal, Narsistik, Histriyonik)",
+        stage1: "Antisosyal, Narsistik ve Histriyonik Kişilik Bozukluklarının temel DSM-5 tanı kriterleri nelerdir?",
+        stage2: "Antisosyal KB: 15 yaşından beri başkalarının haklarını saymama/saldırma (≥3/7: yasalara uymama, yalancılık, dürtüsellik, saldırganlık, sorumsuzluk, vicdan azabı duymama) + 15 yaş öncesi davranım bozukluğu kanıtı (erkeklerde sık). Narsistik KB (≥5/9): Üstünlük duygusu, beğenilme gereksinimi, hak kazandığı duygusu, başkalarını kullanma, empati yapamama, küstahlık.",
+        stage3: "Histriyonik KB (≥5/8, kadınlarda sık): İlgi odağı olmayınca rahatsızlık, cinsel yönden ayartıcı davranış, hızlı değişen yüzeyel duygular, fiziksel görünümü ilgi için kullanma, gösteriş/abartılı duygu, telkine yatkınlık. B Kümesi Tedavi: Dinamik/BDT-Şema psikoterapi + gerektiğinde duygudurum düzenleyici/semptomatik farmakoterapi."
       },
       {
         id: 39,
-        type: "Vaka",
-        category: "Travma & Stres",
-        stage1: "27 yaşında erkek, işten çıkarıldıktan 3 hafta sonra yoğun moral bozukluğu, kaygı ve uykusuzluk yaşamaya başlıyor, günlük işlevselliği düşüyor; ancak majör depresyon veya YAB tanı ölçütlerini tam karşılamıyor. Yeni bir işe girdikten 2 ay sonra tamamen düzeliyor.",
-        stage2: "Tanı: Uyum Bozukluğu (Anksiyete ve depresif duygudurum karışımı ile giden). Stresör sonrası 3 ay içinde başlamış, stresör kalkınca 6 aydan uzun sürmemiştir.",
-        stage3: "Destekleyici psikoterapi, stresle başa çıkma ve problem çözme becerilerinin güçlendirilmesi; gerekirse kısa süreli semptomatik farmakoterapi."
+        type: "dsm",
+        category: "Kişilik",
+        title: "C Kümesi Kişilik Bozuklukları (Çekingen, Bağımlı, OKKB) ve Tedavisi",
+        stage1: "C Kümesi kişilik bozukluklarının (Çekingen, Bağımlı, Obsesif-Kompulsif KB) temel özellikleri ve OKB ile OKKB farkı nedir?",
+        stage2: "Çekingen KB (≥4/7): Eleştirilme/dışlanma korkusuyla sosyal ketlenme, yetersizlik duygusu (sosyal fobiyle sık komorbid). Bağımlı KB (≥4/8, en sık KB tipi): Gündelik kararlar için öğüt/destek ihtiyacı, tek kalınca çaresizlik, ilişki bitince hemen yenisini arama. OKKB (≥4/8, erkeklerde sık, anal fiksasyon): Ayrıntıcılık, mükemmeliyetçilik, işe aşırı adanma, katılık, cimrilik, görev dağılımı yapamama.",
+        stage3: "OKB vs OKKB: OKB'de obsesyon/kompulsiyonlar EGODİSTONİKTİR (kişiyi rahatsız eder); OKKB'de mükemmeliyetçilik ve düzenlilik EGOSİNTONİKTİR (kişi kendini haklı ve doğru görür). C Kümesi Tedavi: Dinamik ve bilişsel psikoterapi + SSRI."
       },
       {
         id: 40,
-        type: "Teorik",
+        type: "vaka",
+        category: "Yeme & Uyku",
+        title: "Anoreksiya Nervoza & Zorunlu Yatış Kriterleri",
+        stage1: "17 yaşında kız hasta son 6 ayda 14 kg vermiş, BKİ 11.8 kg/m², amenoresi var. Aynaya baktığında kendini hala şişman gördüğünü söylüyor, kilo almaktan aşırı korkuyor ve tedavi olmayı reddediyor.",
+        stage2: "Tanı: Anoreksiya Nervoza (Aşırı şiddetli; BKİ ≥17 hafif, 16–17 orta, 15–16 ağır, <15 aşırı; kısıtlayıcı veya tıkınma/çıkarma tipi). Ayırıcı Tanı: Hipertiroidizm, tüberküloz, malignite, AIDS, majör depresyon (%50), OKB, sosyal fobi, şizofreni.",
+        stage3: "Zorunlu Yatış Koşulları: 1) BKİ < 12, 2) İleri tıbbi komplikasyonlar, 3) Kısa sürede hızlı kilo kaybı, 4) Durdurulamayan kusmalar. Başlangıçta en büyük zorluk: Motivasyon eksikliği ve tedavi reddi -> kapsamlı bilgilendirme, tıbbi komplikasyonları açıklama, amacın sadece \"kilo aldırmak\" olmadığını vurgulama, BDT, diyet düzenleme; eşlik eden depresyonda SSRI/Mirtazapin/TSA, dirençte Olanzapin/Risperidon."
+      },
+      {
+        id: 41,
+        type: "dsm",
+        category: "Yeme & Uyku",
+        title: "Bulimiya Nervoza ve Yeme Bozuklukları Lab Bulguları",
+        stage1: "Bulimiya Nervoza DSM-5 tanı kriterleri, yeme bozukluklarında laboratuvar bulguları ve tedavisi nelerdir?",
+        stage2: "Bulimiya Nervoza: A) Yineleyen tıkanırcasına yeme epizodları (kontrol kaybı duyumu ile). B) Kilo almamak için uygunsuz telafi davranışları (kusma, laksatif, diüretik, lavman, aşırı egzersiz, aç kalma). C) En az 3 ay boyunca haftada ≥1 kez (notlarda ≥2/hf veya DSM-5 ≥1/hf; şiddet: 1-3 hafif, 4-7 orta, 8-13 ağır, ≥14 aşırı). D) Özdeğerlendirme vücut biçimi/kilosundan aşırı etkilenir. E) Sadece anoreksiya dönemlerinde değil.",
+        stage3: "Laboratuvar Bulguları: Lökopeni, anemi, hipokalemi (K↓), hipokloremi (Cl↓), BUN↑, kortizol↑, kolesterol↑, östrojen↓, T3/T4↓, kortikal sulkus ve ventriküllerde genişleme. Bulimiya Tedavi: BDT + Antidepresan (Fluoksetin ilk tercih) + Antikonvülzan (Topiramat)."
+      },
+      {
+        id: 42,
+        type: "teorik",
+        category: "Yeme & Uyku",
+        title: "Uyku Fizyolojisi, İnsomnia, Hipersomnia ve Huzursuz Bacak",
+        stage1: "Normal uyku fizyolojisi (Non-REM/REM, merkez), İnsomnia tanı kriterleri/uyku hijyeni ve Huzursuz Bacak Sendromu tedavisi nelerdir?",
+        stage2: "Uyku Fizyolojisi: Toplam 7–8 saat, her siklus 90 dk. %75 Non-REM (Evre 1: %15; Evre 2: %50 uyku iğcikleri/K kompleksi; Evre 3–4 Delta/derin uyku: %15–20 dinlenmeyi sağlar), %25 REM (hızlı göz hareketi, rüya). Uyku merkezi: Hipotalamus ventrolateral preoptik alan (VLPO). İnsomnia: Uykuyu başlatma/sürdürme güçlüğü veya sabah erken uyanma; haftada ≥3 gece, ≥3 ay, işlevselliği bozar.",
+        stage3: "Uyku Hijyeni: Belli saatte yatıp sabah aynı saatte kalkma, yatağı sadece uyku için kullanma, gündüz şekerlemeden kaçınma, hafif egzersiz, yatmadan ağır yemek/alkol/sigara/kafeinden kaçınma. Huzursuz Bacak Sendromu: Uykuya dalarken bacakları hareket ettirme ihtiyacı (≥3/hf, ≥3 ay; gezinmek azaltır; sekonder: anemi, gebelik, BY) -> Tedavi: Benzodiazepin, dopaminerjikler."
+      },
+      {
+        id: 43,
+        type: "dsm",
+        category: "Alkol & Madde",
+        title: "Madde Kullanım Bozukluğu DSM-5 Kriterleri & Temel Kavramlar",
+        stage1: "Madde Kullanım Bozukluğu DSM-5 kriterleri, çapraz tolerans/nöroadaptasyon ve intoksikasyonu-yoksunluğu-bağımlılığı tanımlanmayan maddeler nelerdir?",
+        stage2: "DSM-5: 12 aylık sürede ≥2/11 kriter (4 grup: 1. Kontrol kaybı [1-4], 2. Sosyal sorunlar [5-7], 3. Riskli kullanım [8-9], 4. Farmakolojik kriterler: Tolerans [10] ve Yoksunluk [11]). Ödül yolağı: Mezolimbik dopamin yolağı. Çapraz tolerans: Aynı reseptör üzerinden etki eden ilaç (alkol-GABA -> benzodiazepin). Nöroadaptasyon: Kronik kullanımda reseptör değişimi (alkolde GABA↓, glutamat↑).",
+        stage3: "Sözlü Püf Noktaları: İntoksikasyonu tanımlanamayan -> SİGARA (tütün). Yoksunluğu tanımlanamayan -> HALÜSİNOJENLER. Bağımlılığı tanımlanamayan -> KAFEİN. Tek seferlik kullanımda bağımlılık ihtimali: Esrar %3, Opioid %50. İdrarda tespit: Alkol 7–12 sa, Kokain 6–8 sa, BZD 3 gün, Esrar 3 gün–4 hafta."
+      },
+      {
+        id: 44,
+        type: "vaka",
+        category: "Alkol & Madde",
+        title: "Alkol Yoksunluğu ve Deliryum Tremens",
+        stage1: "50 yaşında kronik alkol kullanıcısı, 3 gün önce alkolü kestikten sonra şiddetli el titremesi, terleme, taşikardi, uykusuzluk, ajitasyon, görsel halüsinasyonlar ve bilinç/oryantasyon bozukluğu ile acile getiriliyor.",
+        stage2: "Tanı: Deliryum Tremens (Alkol yoksunluğunda gelişen deliryum; tedavi edilmezse %20–30 MORTAL!). Patofizyoloji: Kronik alkolde GABA-A duyarlılığı azalır, NMDA (glutamat) artar -> kesilince aşırı eksitatör nörotransmisyon (otonom hiperaktivite, tremor, nöbet, halüsinasyon).",
+        stage3: "Tedavi: Yoğun bakım ünitesi, loş ve sessiz ortam (MSS uyarımını azalt), 3–5 L/gün oral/İV sıvı, Wernicke-Korsakoff'u önlemek için 5 gün 100 mg/gün İM Tiamin (Vit B1). Normal deliryumdan farklı olarak burada BENZODİAZEPİN temel tedavidir: Diazepam 40–120 mg/gün (KC fonksiyon bozukluğu varsa Lorazepam) 5–7 gün azaltılarak verilir."
+      },
+      {
+        id: 45,
+        type: "vaka",
+        category: "Alkol & Madde",
+        title: "Wernicke-Korsakoff Sendromu",
+        stage1: "Kronik alkolizm öyküsü olan hasta yürüme bozukluğu (ataksi), göz hareketlerinde kısıtlılık/nistagmus (okülomotor disfonksiyon) ve konfüzyon/ensefalopati tablosuyla başvuruyor.",
+        stage2: "Tanı: Wernicke Ensefalopatisi (Tiamin / Vit B1 eksikliği; akut ve GERİ DÖNÜŞÜMLÜ). Klasik Triad: Ensefalopati + Okülomotor disfonksiyon + Ataksi. Tedavi edilmezse kronik ve GERİ DÖNÜŞÜMSÜZ Korsakoff Psikozuna ilerler (anterograd/retrograd amnezi + konfabulasyon + yönelim bozukluğu + polinörit; MR'da bilateral mamiller cisim atrofisi).",
+        stage3: "Acil Tedavi: ÖNCE yüksek doz İV/İM Tiamin (ilk 2 gün 500 mg, sonra 5 gün 250 mg), SONRA glikozlu sıvı verilir! (Tiamin verilmeden glikoz verilirse Wernicke tablosu ağırlaşır)."
+      },
+      {
+        id: 46,
+        type: "teorik",
+        category: "Alkol & Madde",
+        title: "Alkol Kullanım Bozukluğunda Relaps Önleme İlaçları",
+        stage1: "Alkol kullanım bozukluğunda nüksü (relapsı) önlemek için kullanılan ilaçlar, etki mekanizmaları ve kontrendikasyonları nelerdir?",
+        stage2: "1) Akamprosat: Glutamat ve GABA sistemlerini düzenler; en sık kullanılan ilaçtır (böbrek yetmezliğinde ve anksiyetede dikkat). 2) Naltrekson: Opioid reseptör blokajı ile alkolün ödül etkisini azaltır (akut hepatit/KC yetmezliğinde kontrendike; opioid kullanımı mutlaka sorgulanmalı).",
+        stage3: "3) Disülfiram: Asetaldehit dehidrogenaz inhibisyonu ile alkol alınınca asetaldehit birikimi ve zehirlenme belirtileri (flushing, hipotansiyon, taşikardi, bulantı-kusma) oluşturur; güvenli bir yöntem değildir. 4) Nalmefen: Çok etkili değil."
+      },
+      {
+        id: 47,
+        type: "vaka",
+        category: "Alkol & Madde",
+        title: "Opioid İntoksikasyonu ve Yoksunluğu",
+        stage1: "26 yaşında hasta acile bilinç kapalı (koma), solunum sayısı 6/dk ve göz bebekleri toplu iğne başı kadar daralmış (miyozis) halde getiriliyor. Ertesi gün serviste göz bebekleri büyümüş (midriyazis), piloereksiyon, burun/göz akıntısı, ishal, esneme ve yaygın kas ağrıları başlıyor.",
+        stage2: "Tanı: 1. Tablo: Opioid İntoksikasyonu (Miyozis + solunum depresyonu/koma + geveleme). 2. Tablo: Opioid Yoksunluğu (Disfori, bulantı-kusma, kas ağrısı, lakrimasyon/rinore, midriyazis, piloereksiyon, terleme, ishal, esneme, ateş, uykusuzluk).",
+        stage3: "Tedavi: İntoksikasyonda hava yolu açılır, mekanik solunum desteği ve İV Opioid Antagonisti: NALOKSON (veya Nalmefen). Yoksunlukta yerine koyma (idame) tedavisi: Buprenorfin + Nalokson (opioid parsiyel agonisti) veya Metadon (TR'de yok) + semptomatik tedavi."
+      },
+      {
+        id: 48,
+        type: "dsm",
+        category: "Alkol & Madde",
+        title: "Kannabinoid (Esrar) İntoksikasyonu ve Tütün Yoksunluğu Tedavisi",
+        stage1: "Kannabinoid (esrar/sentetik kannabinoid) intoksikasyon bulguları ile Tütün Yoksunluğu tedavisi nelerdir?",
+        stage2: "Kannabinoid İntoksikasyonu: Ana bileşen THC (CB1-2 reseptörleri; beyin sapında olmadığı için solunum/kardiyak etkisi düşük). Bulgular (≥2/4): Konjonktival hiperemi (gözde kızarıklık), iştah artışı, ağız kuruluğu, taşikardi + öfori/zaman yavaşlaması. Sentetik kannabinoidler normal esrarın 100 katı THC içerir -> ciddi psikotik bulgular, ajitasyon, HT, konfüzyon (çapraz tolerans maddesi yok, semptomatik tedavi).",
+        stage3: "Tütün Yoksunluğu: Bırakmadan 24 saat içinde ≥4 bulgu (öfke, bunaltı, odaklanma güçlüğü, iştah artışı, huzursuzluk, çökkünlük, uykusuzluk). Tedavi: 1) Nikotin Replasman Tedavisi (6–12 hf idame + 6–12 hf kademeli kesme), 2) Vareniklin (nikotinik ACh parsiyel agonisti; psikiyatrik/kalp hastalarında dikkat), 3) Bupropion (NDRI)."
+      },
+      {
+        id: 49,
+        type: "vaka",
+        category: "Acil Psikiyatri",
+        title: "Psikiyatrik Aciller: Akut Distoni ve Akatizi",
+        stage1: "Haloperidol başlandıktan 1 gün sonra hastada gözlerin yukarı kayması (okülojirik kriz) ve boyunda şiddetli istemsiz kasılma (tortikollis) gelişiyor. Başka bir hastada ise antipsikotik sonrası yerinde duramama, sürekli bacak sallama ve yoğun içsel huzursuzluk ortaya çıkıyor.",
+        stage2: "Tanı: 1. Hasta: Akut Distoni (Alt-üst ekstremite, boyun, çene, göz, dil kaslarında şiddetli spazm; larinks kasları tutulursa solunumu bozup MORTAL olabilir!). 2. Hasta: Akatizi (Ajitasyon, kas rahatsızlığı, öznel huzursuzluk).",
+        stage3: "Tedavi: Akut Distoni -> Antipsikotik dozu düşürülür + İM Biperiden (Akineton), Benztropin veya Difenhidramin verilir. Akatizi -> Antipsikotik dozu düşürülür/değiştirilir + Beta-bloker (Propranolol), Benzodiazepin veya Difenhidramin eklenir."
+      },
+      {
+        id: 50,
+        type: "vaka",
+        category: "Acil Psikiyatri",
+        title: "Ajite Hasta Yönetimi ve Organik Neden İşaretleri",
+        stage1: "Acil servise aşırı ajite, etrafa tehditler savuran ve saldırgan davranışlar gösteren bir hasta getiriliyor. Organik-psikiyatrik ayrımı nasıl yapılır ve yaklaşım/ilaç tedavisi nedir?",
+        stage2: "Organik Hastalık Lehine Bulgular: Ani başlangıç, ilk atak, geriatrik yaş, mevcut tıbbi hastalık, madde kullanımı, işitsel olmayan halüsinasyonlar (görsel/taktil/koku), nörolojik belirtiler, bilişsel gerileme. Şiddetle ilişkili psikiyatrik durumlar: Paranoid şizofreni, mani, antisosyal KB, alkol-madde intoksikasyonu/yoksunluğu, demans, TSSB.",
+        stage3: "Yaklaşım: Kişisel alana saygı, provokasyondan kaçınma, basit-anlaşılır ve yargılamayan dil, sınırları netleştirme, tüm tehditleri ciddiye alma. Gerekirse fiziksel ve kimyasal kısıtlama: Acilde Haloperidol 5 mg İV/İM, Lorazepam, Risperidon veya Olanzapin (oral/İM)."
+      },
+      {
+        id: 51,
+        type: "teorik",
+        category: "Acil Psikiyatri",
+        title: "Psikojenik Epileptik Olmayan Nöbet (PEON) vs Epilepsi Ayrımı",
+        stage1: "Psikojenik Epileptik Olmayan Nöbet (PEON) nedir ve gerçek Epileptik Nöbetten hangi klinik ve laboratuvar bulgularıyla ayrılır?",
+        stage2: "PEON: Davranışsal olarak epileptik nöbete benzeyen ancak nöronal deşarjların olmadığı ataklardır (depresyon, anksiyete, dissosiyatif, somatik belirti, TSSB, KB'de görülebilir). Özellikleri: Duygusal/çevresel tetikleyici vardır, nöbet sırasında kendine zarar verme olmaz, klonik hareketler düzensiz-asimetrik-asenkrondur, gözler sıkıca kapalı tutulur.",
+        stage3: "Epileptik Nöbet Lehine Bulgular: Anormal EEG bulguları, idrar kaçırma (inkontinans), nöbet sonrası (postiktal) serum PROLAKTİN ve LAKTAT yüksekliği, dil ısırma/ciddi yaralanma, ritmik ve senkron kasılmalar."
+      },
+      {
+        id: 52,
+        type: "teorik",
+        category: "Çocuk Psikiyatrisi",
+        title: "Çocuk ve Erişkin Psikiyatrik Bozukluk Farkları & Farmakokinetik",
+        stage1: "Çocuk-ergen ile erişkin psikiyatrik bozuklukları arasındaki temel klinik farklar ve çocuklarda ilaç farmakokinetiği nasıldır?",
+        stage2: "Klinik Farklar: Anksiyetede erişkinde en sık YAB iken çocukta Seperasyon (süre 4 hf vs 6 ay) ve ergende Sosyal fobi. YAB'da çocukta 1/6 bedensel belirti yeterli. Depresyonda çocukta irritabilite/kilo alamama ön planda; Distimi çocukta 1 yıl (erişkinde 2 yıl). OKB çocukta erkeklerde sık ve tikle ilişkili. Tüm nörogelişimsel hastalıklar erkeklerde sık; erken başlangıç kötü prognozdur.",
+        stage3: "Çocukta Farmakokinetik: Hepatik enzim aktivitesi ve renal sekresyon hızlı olduğu için kiloya oranla yüksek doza ihtiyaç duyarlar. Vücut suyu fazla/yağ az -> emilim hızlı, pik doza çabuk ulaşır -> yan etkiler daha sık. Plazma proteinine bağlanma az -> serbest aktif ilaç fazla, kesilince yoksunluk belirtileri daha abartılıdır. Düşük dozla başlanır, azaltılarak kesilir. Bilgi hem çocuktan hem bakımverenden alınır (üçgenleştirme)."
+      },
+      {
+        id: 53,
+        type: "teorik",
+        category: "Çocuk Psikiyatrisi",
+        title: "Gelişim Kuramları: Freud, Erikson, Piaget, Kohlberg ve Mahler",
+        stage1: "Freud (psikoseksüel), Erikson (psikososyal), Piaget (bilişsel), Kohlberg (ahlak) ve Mahler (ayrılma-bireyselleşme) kuramlarının temel evrelerini özetleyiniz.",
+        stage2: "Freud: Oral (0–18 ay -> bağımlı/depresyon), Anal (1–3 y -> OKB), Fallik (3–6 y -> Oedipus, histriyonik), Latans (6–ergenlik), Genital (ergenlik+). Erikson: Güven/Güvensizlik, Özerklik/Utanç, Girişim/Suçluluk, Üreticilik/Aşağılık, Kimlik/Karmaşa (12–20), Yakınlık/Yalnızlık, Üretkenlik/Verimsizlik, Benlik Bütünlüğü/Çökkünlük.",
+        stage3: "Piaget: Duyusal-Motor (0–2 y, nesne sürekliliği), İşlem Öncesi (2–7 y), Somut İşlemsel (7–12 y, korunum), Soyut İşlemsel (>12 y). Kohlberg: Gelenek öncesi (ceza/ödül), Geleneksel (iyi çocuk/yetke), Gelenek sonrası (sosyal anlaşma/evrensel ahlak). Mahler: Normal otistik (0–4 hf) -> Sembiyotik (4 hf–5 ay) -> Ayrışma-Bireyselleşme (Farklılaşma, Uygulama, Yeniden Yaklaşma, Nesne Sürekliliği 24–36 ay)."
+      },
+      {
+        id: 54,
+        type: "vaka",
+        category: "Çocuk Psikiyatrisi",
+        title: "Dikkat Eksikliği ve Hiperaktivite Bozukluğu (DEHB)",
+        stage1: "8 yaşında erkek çocuk, 2 yıldır hem okulda hem evde ders sırasında sırasında oturamıyor, sürekli koşuşturuyor, soru bitmeden yanıt veriyor, sırasını bekleyemiyor, ödevlerini bitiremiyor ve eşyalarını sık sık kaybediyor.",
+        stage2: "Tanı: Dikkat Eksikliği ve Hiperaktivite Bozukluğu (DEHB – Kombine tip). DSM-5: ≥6 dikkatsizlik ve/veya ≥6 hiperaktivite-dürtüsellik belirtisi, <12 yaş başlangıç, ≥6 ay süre, ≥2 ortamda (ev+okul) bozulma (%80 genetik). Ayırıcı Tanı: Görme/işitme sorunu, tiroid, demir eksikliği anemisi, uyku bozukluğu, öğrenme güçlüğü, otizm, kaygı/duygudurum.",
+        stage3: "Tedavi: Okul öncesi -> psikososyal tedavi; Okul dönemi -> psikososyal + ilaç. Stimülanlar (ilk basamak, %80 yanıt, kırmızı reçete): Metilfenidat (Ritalin 4 sa, Medikinet 8 sa, Concerta 12 sa; yan etki: iştah↓, uykusuzluk). Stimülan dışı: Atomoksetin (SNRI, 24 sa, etki 2 hf), İmipramin/Bupropion, Klonidin/Guanfasin. Psikososyal: BDT, ebeveyn-öğretmen eğitimi (ön sıra, ödevleri bölme, ek süre), düzenli egzersiz."
+      },
+      {
+        id: 55,
+        type: "vaka",
+        category: "Çocuk Psikiyatrisi",
+        title: "Otizm Spektrum Bozukluğu (OSB)",
+        stage1: "3 yaşında erkek çocuk, ismiyle seslenilince bakmıyor, göz teması kurmuyor, yaşıtlarıyla oyun oynamıyor, konuşması gecikmiş, parmak ucunda yürüyor ve araba tekerleklerini saatlerce döndürüyor.",
+        stage2: "Tanı: Otizm Spektrum Bozukluğu (OSB) (Erkeklerde 4 kat sık, biyolojik temelli). DSM-5: A) Sosyal-iletişimsel yetersizlik (3/3: karşılıklılık, sözel olmayan iletişim, ilişki kurma) + B) Tekrarlayıcı davranış/ilgi (≥2/4: stereotipi/ekolali, rutin ısrarı, sınırlı yoğun ilgi, duyusal hipo/hipersensitivite). Kırmızı bayraklar: 12 ay heceleme/işaret yok, 16 ay kelime yok, 24 ay cümle yok. Ayırıcı Tanı: İşitme kaybı, MR, tepkisel bağlanma, dil bozukluğu, selektif mutizm.",
+        stage3: "Değerlendirme: Gözlem, DSM-5 öykü, gelişim/zeka testi, işitme/görme/nörolojik (EEG/MRI)/kromozom analizi. Tedavi: 1) Aile danışmanlığı, 2) Özel eğitim ve kreş, 3) Hedef belirtiye yönelik İlaç: Stereotipi ve öfke nöbetleri -> Antipsikotikler (Risperidon, Aripiprazol — ilaçtan fayda gören temel grup), Hiperaktivite -> Stimülan/AP, Takıntılar -> SSRI. İyi prognoz: <5 yaş konuşma, zeka geriliği olmaması, erken müdahale."
+      },
+      {
+        id: 56,
+        type: "vaka",
+        category: "Çocuk Psikiyatrisi",
+        title: "Enürezis ve Enkoprezis",
+        stage1: "7 yaşında erkek çocuk, kardeşi doğduktan sonra son 4 aydır haftada 3–4 gece yatağını ıslatmaya başlıyor; gündüz idrar kaçırması yok ve idrar tahlili ile üriner USG normal.",
+        stage2: "Tanı: Sekonder Enürezis Nokturna (>5 yaş, ≥3 ay, haftada ≥2 kez idrar kaçırma; primer hiç kontinans kazanılmamış olmasıdır ve %80 primerdir). Psikolojik tipler: İntikam enürezisi (en sık, katı ebeveyn tutumuna karşı), Regresif enürezis (kardeş doğumu gibi tehdit algısı), travma, eğitim yetersizliği. Enkoprezis: >4 yaş tekrarlayıcı kaka kaçırma.",
+        stage3: "Tedavi: 1) Davranışçı (temel): Yatmadan 3–4 saat önce sıvı kısıtlama, yatmadan mesaneyi boşaltma, ıslak-kuru takvimi, ödüllendirme (cezadan kaçın!), kabızlığı çözme, ALARM CİHAZI (şartlı refleks). 2) İlaç: Desmopressin (ADH eksikliğinde, yatmadan 1 sa önce, semptomatik), İmipramin (>6 yaş, EKG/tam kan takibi), Antikolinerjik/Oksibutinin (gündüz işeme disfonksiyonunda)."
+      },
+      {
+        id: 57,
+        type: "vaka",
+        category: "Çocuk Psikiyatrisi",
+        title: "Tourette Sendromu ve PANDAS",
+        stage1: "11 yaşında erkek çocukta 1.5 yıldır göz kırpma, omuz silkme gibi ani istemsiz motor hareketler ile boğaz temizleme ve bazen istemsiz küfürlü kelimeler (koprolali) söyleme atakları mevcut.",
+        stage2: "Tanı: Tourette Sendromu (<18 yaş başlangıç, >1 yıl süren hem motor hem vokal tikler; bazal gangliada kortiko-striato-talamo-kortikal döngü bozukluğu). Komorbidite: DEHB %50, OKB %30. PANDAS: Grup A Beta-hemolitik streptokok enfeksiyonları sonrası gelişen akut başlangıçlı tik ve OKB ile giden otoimmün nöropsikiyatrik sendrom.",
+        stage3: "Tedavi: Davranış terapisi + Antipsikotikler (Haloperidol, Pimozid, Risperidon, Aripiprazol) ve komorbid DEHB/OKB'nin yönetimi."
+      },
+      {
+        id: 58,
+        type: "teorik",
+        category: "Çocuk Psikiyatrisi",
+        title: "Mental Retardasyon, Öğrenme Bozuklukları ve Genetik Sendromlar",
+        stage1: "Mental Retardasyon (Zihinsel Yetersizlik) IQ sınıflaması, Özgül Öğrenme Bozuklukları ve sık görülen genetik sendromlar nelerdir?",
+        stage2: "MR Sınıflaması (%2.5–3): Hafif (IQ 55–70, %85, eğitilebilir/6. sınıf), Orta (IQ 40–55, %10, öğretilebilir/2. sınıf), Ağır (IQ 25–40, tek kelimelik konuşma), İleri derecede ağır (IQ <25, bakıma muhtaç). Öğrenme Bozuklukları (yapısal sorun, %30 DEHB komorbid): Disleksi (okuma %4), Diskalkuli (matematik %1), Disgrafi (yazılı anlatım %4).",
+        stage3: "Genetik Sendromlar: Down (Trizomi 21, IQ ~50, tipik yüz), Frajil X (uzun yüz, büyük kulak, büyük testis), Klinefelter (47,XXY; uzun boy, küçük testis, jinekomasti, öğrenme sorunu), Turner (45,X; kısa boy, perdeli boyun, amenore), Fetal Alkol Sendromu (büyüme/zeka geriliği, tipik yüz). Konuşma: Kekemelik >4 yaş tanı alır."
+      },
+      {
+        id: 59,
+        type: "teorik",
+        category: "Adli & Etik",
+        title: "Psikiyatri Meslek Etiği: Sır Saklama, Tarasoff Kuralı ve Hasta Hakları",
+        stage1: "Psikiyatri meslek etiğinde sır saklama yükümlülüğü, Tarasoff kuralı ve temel etik maddeleri (6, 7, 25, 30) nelerdir?",
+        stage2: "Madde 6 (Sır Saklama): Bilgi yalnızca hastanın yararı ve izniyle paylaşılır; hastanın ölümünden sonra da sürer. Psikiyatr mahkemede bilirkişilik yapmak zorunda değildir. TARASOFF KURALI: Gizlilik ancak hastanın kendisine veya başkasına bedensel/ruhsal/ekonomik ciddi zarar verme olasılığı varsa bozulabilir -> Savcılık + olası kurbana bildirim yapılır (koşullar uygunsa önce hasta uyarılır).",
+        stage3: "Diğer Maddeler: Madde 7 (Kitle iletişim araçlarında muayene etmediği kişi hakkında yorum/tanı/öneri yasağı), Madde 10 (Tıp dışı uygulama yasağı), Madde 13 (Endüstri ile çıkar ilişkisi yasağı), Madde 25 (Hasta-hekim sınırı: cinsel yakınlaşma/maddi çıkar kesin yasak), Madde 30 (En az kısıtlayıcı yöntem). Hasta hakları: Bilgilendirilmiş onam, sağaltımı reddetme (bilinç kaybına kadar), istemsiz yatış (kendine/çevreye zarar riskinde)."
+      },
+      {
+        id: 60,
+        type: "teorik",
+        category: "Adli & Etik",
+        title: "Adli Psikiyatri: TCK 32, TCK 34, TCK 57 ve TMK 432 / 404–408",
+        stage1: "Adli psikiyatride ceza sorumluluğu (TCK 32, 34), güvenlik tedbirleri (TCK 57, TMK 432) ve kısıtlanma nedenleri (TMK 404–408, 175) nelerdir?",
+        stage2: "TCK 32: Akıl hastalığı nedeniyle davranış yönlendirme/sonuç algılama tam bozuksa ceza verilmez (32/1); kısmen azalmışsa ceza indirilir (32/2). TCK 34: Geçici neden (deliryum vb.) veya irade dışı alkol/madde etkisinde ceza verilmez (34/1); İRADİ alınan alkol/madde ceza sorumluluğunu değiştirmez (34/2). TCK 57: Akıl hastalarına özgü güvenlik tedbiri (yüksek güvenlikli sağlık kurumunda koruma/tedavi).",
+        stage3: "TMK 432: Akıl hastalığı, alkol/madde bağımlılığı vb. nedeniyle toplum için tehlike oluşturan erişkinin zorunlu kuruma yerleştirilmesi (kamu görevlisine bildirim zorunlu). TMK Kısıtlanma: 404 (velayetsiz çocuk), 405 (akıl hastalığı/zayıflığı: MR, mani, şizofreni alevlenme), 406 (savurganlık/bağımlılık), 407 (>1 yıl hapis), 408 (kendi isteği). TMK 175: Akıl hastası bakım/gözetim ihmali (6 aya kadar hapis/para cezası)."
+      },
+      {
+        id: 61,
+        type: "teorik",
+        category: "Duygudurum",
+        title: "Depresyon Etiyolojisi: Nörobiyoloji ve Psikososyal Kuramlar",
+        stage1: "Depresyon etiyolojisindeki temel nörobiyolojik bulgular ve psikososyal kuramlar (Seligman, Freud, Beck) nelerdir?",
+        stage2: "Nörobiyoloji: Monoamin hipotezi -> Serotonin↓ (BOS'ta 5-HIAA↓, 5-HT2↑, MAO-A↑), Noradrenalin↓, Dopamin↓. Görüntüleme: MR'da hipokampüs hacminde azalma, amigdala/ön singulat aktivite artışı. Epigenetik: Çocukluk çağı istismarında hipokampüs glukokortikoid reseptör gen promotorunda DNA metilasyonu (geni sessizleştirir).",
+        stage3: "Psikososyal Kuramlar: 1) Davranışçı (Seligman): Öğrenilmiş çaresizlik modeli. 2) Psikoanalitik (Freud): Katı/cezalandırıcı üstbenlik, dışa vurulamayan saldırgan dürtülerin kendine yönelmesi. 3) Bilişsel (Beck): Bilişsel üçlü — benliğe (negatif benlik), çevreye (saldırgan/talepkar dünya) ve geleceğe (acı/başarısızlık) dair olumsuz şemalar. Kişilik riski: OKKB, histriyonik, borderline."
+      },
+      {
+        id: 62,
+        type: "teorik",
         category: "Psikotik",
-        stage1: "Şizofrenide ilaçların tek başına etkili olmadığı alanlar nelerdir ve Psikoterapinin amaçları nedir?",
-        stage2: "İlaçların etkili olmadığı alanlar: Kişiler arası ilişkilerde beceri eksikliği, çekingenlik, reddedilme korkusu, evden çıkamama, başkalarının yanında anksiyete hissetme, günlük sorunları çözmede yetersizlik.",
-        stage3: "Kullanılan yöntemler: Destekleyici psikoterapi, BDT, aile terapisi, grup terapisi, psikoeğitim. Amaçlar: Başa çıkma kapasitesini geliştirmek, önemli kişilerle (aile, eş, patron) yaşanan güçlüklere çözüm aramak, hastayı dekompanse edebilecek stres etkenlerini tanıyıp azaltmak."
+        title: "Şizofreni Etiyolojisi ve İyi / Kötü Prognoz Kriterleri",
+        stage1: "Şizofreni etiyolojisindeki temel kuramlar (nörogelişimsel, nörodejeneratif, aile varsayımları) ile iyi ve kötü prognoz kriterleri nelerdir?",
+        stage2: "Etiyoloji: Genetik %70 (tek yumurta %52); risk faktörleri: kışın doğum, prenatal enfeksiyon/açlık, ileri baba yaşı, göç, kentsel yaşam, esrar (kannabis) kullanımı. Nörogelişimsel kuram (fetal beyin matürasyon bozukluğu) vs Nörodejeneratif kuram (tedavisiz süre uzadıkça yıkım). Aile kuramları: Lidz (ailede yarılma — baskın/edilgen ebeveyn), Bateson (ikili çıkmaz — karşıt mesajlar).",
+        stage3: "İyi Prognoz: Kadın cinsiyet, geç ve ani başlangıç, pozitif belirti baskınlığı, evli olma, yüksek zeka, paranoid/katatonik tip, kırsal yaşam, erken ve düzenli tedavi, iyi aile/sosyal destek. Kötü Prognoz: Erken ve sinsi başlangıç, negatif belirti baskınlığı, şizoid/şizotipal zemin, dezorganize konuşma/davranış, sık yatış, ailede yüksek duygu dışavurumu."
+      },
+      {
+        id: 63,
+        type: "vaka",
+        category: "Psikotik",
+        title: "Sanrısal Bozukluk",
+        stage1: "45 yaşında erkek hasta, ünlü bir haber spikerinin ekrandan kendisine aşık olduğunu ve gizli işaretler verdiğini iddia ediyor. Bunun dışında konuşması tamamen düzenli, belirgin halüsinasyonu yok ve iş/günlük yaşam işlevselliği sanrı alanı dışında korunmuş.",
+        stage2: "Tanı: Sanrısal Bozukluk (Erotomanik tip). Temel özellik: Sadece sanrı vardır; halüsinasyon yoktur (varsa sanrıyla ilişkili ve siliktir); işlevsellik kaybı yalnızca sanrının doğrudan etkisiyle sınırlıdır. Alt tipler: Erotomanik, büyüklük, kıskançlık, perseküsyon, somatik, karma.",
+        stage3: "Tedavi: Antipsikotik farmakoterapi (patolojik kıskançlıkta pimozid klasik notlarda geçer; güncel pratikte atipikler) + destekleyici psikoterapi. Sanrıyı doğrudan çatışmacı biçimde çürütmeye çalışmadan terapötik ittifak kurmak esastır."
+      },
+      {
+        id: 64,
+        type: "teorik",
+        category: "Adli & Etik",
+        title: "Cinsel Kimlik, Cinsel İşlev Bozuklukları ve Parafililer (Pedofili)",
+        stage1: "Cinsel kimlik/yönelim kavramları, temel cinsel işlev bozuklukları ve Pedofili DSM-5 tanı kriterleri ile hekimin yasal yükümlülüğü nedir?",
+        stage2: "Kavramlar: Biyolojik cinsiyet (kromozom), Cinsel kimlik (ait hissettiği cinsiyet), Cinsel rol (feminen/maskülen dışavurum), Cinsel yönelim (cinsel haz nesnesi). İşlev Bozuklukları: Erektil disfonksiyon, Prematür ejakülasyon (vajinaya girdikten <1 dk içinde, ≥6 ay, ilişkilerin ≥%75'inde; tedavide SSRI/dapoksetin), SSRI'ya bağlı istek azlığı, Vajinismus (vajene giriş kaslarında istemsiz kasılma/korku).",
+        stage3: "Pedofili (Parafili) DSM-5: A) ≥6 ay boyunca <13 yaş (ergenlik öncesi) çocuklara yönelik cinsel düşlem/dürtü/davranış. B) Davranışa dökme veya belirgin sıkıntı. C) Kişi ≥16 yaşında ve mağdurdan en az 5 yaş büyüktür. KRİTİK YASAL KURAL: Davranış gerçekleşmişse doktor İHBARLA YÜKÜMLÜDÜR!"
       }
     ];
 
-    const TYPES = ["Tümü", "Vaka", "DSM-5", "Teorik"];
+    const TYPES = [
+      { id: "all", label: "Tüm Tipler" },
+      { id: "vaka", label: "Klinik Vaka" },
+      { id: "dsm", label: "DSM-5 Kriteri" },
+      { id: "teorik", label: "Teorik & Farmako & Adli" }
+    ];
+
     const CATEGORIES = [
       "Tümü",
       "Psikotik",
+      "Semiyoloji",
+      "Farmakoloji",
+      "Nörokognitif",
       "Duygudurum",
       "Anksiyete & OKB",
       "Travma & Stres",
       "Bedensel & Dissosiyatif",
-      "Kişilik & Yeme",
+      "Kişilik",
+      "Yeme & Uyku",
+      "Alkol & Madde",
+      "Acil Psikiyatri",
       "Çocuk Psikiyatrisi",
-      "Farmakoloji & Semiyoloji"
+      "Adli & Etik"
     ];
+
     const STATUSES = [
       { id: "all", label: "Tümü" },
-      { id: "unsolved", label: "Çözülmemiş" },
-      { id: "review", label: "Tekrar Et" }
+      { id: "unseen", label: "Görülmemiş" },
+      { id: "review", label: "Tekrar Et" },
+      { id: "partial", label: "Eksik" },
+      { id: "mastered", label: "Tam Bildim" }
     ];
 
-    const STORAGE_KEY = "psikiyatri_sozlu_0_40_v1";
-    const THEME_KEY = "psikiyatri_sozlu_0_40_theme";
+    const STORAGE_KEY = "psikiyatri_sozlu_64_v2";
+    const THEME_KEY = "psikiyatri_sozlu_64_theme";
 
     let state = {
-      tab: "board", // 'board' | 'flashcard' | 'archive'
+      tab: "board", // 'board' | 'flashcard' | 'tables' | 'archive'
       surpriseMode: false,
       ratings: loadRatings(),
+      // Board 0-40 mapping (array of 41 card IDs)
+      boardCardIds: CARDS.slice(0, 41).map((c) => c.id),
+      isClassicSet: true,
       // Board modal card state
+      modalSlotIndex: null, // 0..40
       modalCardId: null,
       modalStage: 1,
       isDrawing: false,
       // Filtered flashcard state
-      filterType: "Tümü",
+      filterType: "all",
       filterCategory: "Tümü",
       filterStatus: "all",
       shuffle: false,
@@ -692,35 +1165,42 @@
     }
 
     // ================= HELPERS =================
+    function getCardById(id) {
+      return CARDS.find((c) => c.id === id);
+    }
+
     function getTypeMeta(type) {
-      if (type === "Vaka") {
+      if (type === "vaka") {
         return {
           badge: "bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300",
+          short: "VAKA",
           label: "Klinik Vaka",
           s1Title: "Klinik Vaka & Belirtiler",
           s2Title: "Tanı & Ayırıcı Tanı",
-          s3Title: "Tedavi & Yönetim",
-          btn1: "Tanıyı Göster",
-          btn2: "Tedaviyi Göster"
+          s3Title: "Tedavi & Yönetim (Farmakoterapi / Psikoterapi / Acil)",
+          btn1: "Tanı & Ayırıcı Tanıyı Göster",
+          btn2: "Tedavi & Yönetimi Göster"
         };
       }
-      if (type === "DSM-5") {
+      if (type === "dsm") {
         return {
           badge: "bg-violet-100 text-violet-700 dark:bg-violet-900/50 dark:text-violet-300",
+          short: "DSM-5",
           label: "DSM-5 Kriteri",
           s1Title: "DSM-5 Tanı Kriteri Sorusu",
-          s2Title: "Tam Kriterler, Süre & Sayı Şartı",
-          s3Title: "Belirleyiciler / Ayırıcı Tanı / Püf Nokta",
-          btn1: "Kriterleri Göster",
-          btn2: "Klinik Detayları Göster"
+          s2Title: "DSM-5 Kriterleri, Süre & Sayı Şartı",
+          s3Title: "Belirleyiciler, Klinik İpucu & Tedavi Özeti",
+          btn1: "DSM-5 Kriterlerini Göster",
+          btn2: "Klinik İpucu & Tedaviyi Göster"
         };
       }
       return {
-        badge: "bg-teal-100 text-teal-700 dark:bg-teal-900/50 dark:text-teal-300",
-        label: "Teorik Soru",
-        s1Title: "Teorik / Kavramsal Soru",
-        s2Title: "Temel Cevap Maddeleri",
-        s3Title: "Klinik Detay, İlaçlar & Dikkat Edilecekler",
+        badge: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300",
+        short: "TEORİK",
+        label: "Teorik & Farmako & Adli",
+        s1Title: "Teorik / Farmakoloji / Adli Soru",
+        s2Title: "Temel Cevap & Mekanizma / Sınıflama",
+        s3Title: "Klinik Detaylar, Yan Etkiler & Püf Noktalar",
         btn1: "Temel Cevabı Göster",
         btn2: "Klinik Detayları Göster"
       };
@@ -738,7 +1218,7 @@
       state.tab = tab;
       closeCardModal();
 
-      ["board", "flashcard", "archive"].forEach((t) => {
+      ["board", "flashcard", "tables", "archive"].forEach((t) => {
         const btn = document.getElementById(`tab-${t}`);
         const view = document.getElementById(`view-${t}`);
         if (t === tab) {
@@ -783,9 +1263,25 @@
       renderBoard();
     }
 
+    function shuffleBoardSet() {
+      const shuffled = [...CARDS].sort(() => Math.random() - 0.5).slice(0, 41);
+      state.boardCardIds = shuffled.map((c) => c.id);
+      state.isClassicSet = false;
+      document.getElementById("board-set-label").textContent = "Aktif Set: Karışık 0–40 Seti (64 Karttan Rastgele 41 Kart)";
+      renderBoard();
+    }
+
+    function setClassicBoardSet() {
+      state.boardCardIds = CARDS.slice(0, 41).map((c) => c.id);
+      state.isClassicSet = true;
+      document.getElementById("board-set-label").textContent = "Aktif Set: Klasik 0–40 Seti (İlk 41 Kart)";
+      renderBoard();
+    }
+
     function renderBoard() {
       const grid = document.getElementById("board-grid");
-      grid.innerHTML = CARDS.map((c) => {
+      grid.innerHTML = state.boardCardIds.map((cardId, slotNum) => {
+        const c = getCardById(cardId);
         const r = state.ratings[c.id];
         const meta = getTypeMeta(c.type);
 
@@ -804,11 +1300,11 @@
 
         const typePill = state.surpriseMode
           ? ""
-          : `<span class="mt-1 px-1.5 py-0.5 rounded text-[10px] font-semibold leading-none ${meta.badge}">${c.type}</span>`;
+          : `<span class="mt-1 px-1.5 py-0.5 rounded text-[10px] font-bold leading-none ${meta.badge}">${meta.short}</span>`;
 
         return `
-          <button id="tile-${c.id}" onclick="openCardModal(${c.id})" class="relative flex flex-col items-center justify-center py-3.5 px-2 rounded-2xl border transition-all duration-150 cursor-pointer shadow-sm ${tileStyle}">
-            <span class="text-xl sm:text-2xl font-extrabold tracking-tight ${numColor}">${c.id}</span>
+          <button id="tile-${slotNum}" onclick="openCardModal(${slotNum})" class="relative flex flex-col items-center justify-center py-3.5 px-2 rounded-2xl border transition-all duration-150 cursor-pointer shadow-sm ${tileStyle}">
+            <span class="text-xl sm:text-2xl font-extrabold tracking-tight ${numColor}">${slotNum}</span>
             ${typePill}
           </button>
         `;
@@ -820,26 +1316,29 @@
       closeCardModal();
       if (state.tab !== "board") setTab("board");
 
-      // Prefer unsolved cards; if all solved, pick from all 41
-      const unsolved = CARDS.filter((c) => !state.ratings[c.id]);
-      const pool = unsolved.length > 0 ? unsolved : CARDS;
-      const target = pool[Math.floor(Math.random() * pool.length)];
+      // Prefer unseen slots on current 0-40 board; fallback to all 41
+      const unseenSlots = [];
+      state.boardCardIds.forEach((cid, idx) => {
+        if (!state.ratings[cid]) unseenSlots.push(idx);
+      });
+      const pool = unseenSlots.length > 0 ? unseenSlots : Array.from({ length: 41 }, (_, i) => i);
+      const targetSlot = pool[Math.floor(Math.random() * pool.length)];
 
       state.isDrawing = true;
       let steps = 0;
       const totalSteps = 14;
-      let prevId = null;
+      let prevSlot = null;
 
       const interval = setInterval(() => {
-        if (prevId !== null) {
-          const prevEl = document.getElementById(`tile-${prevId}`);
+        if (prevSlot !== null) {
+          const prevEl = document.getElementById(`tile-${prevSlot}`);
           if (prevEl) prevEl.classList.remove("slot-active");
         }
 
-        const pick = steps === totalSteps ? target : CARDS[Math.floor(Math.random() * CARDS.length)];
-        const el = document.getElementById(`tile-${pick.id}`);
+        const pickSlot = steps === totalSteps ? targetSlot : Math.floor(Math.random() * 41);
+        const el = document.getElementById(`tile-${pickSlot}`);
         if (el) el.classList.add("slot-active");
-        prevId = pick.id;
+        prevSlot = pickSlot;
 
         steps++;
         if (steps > totalSteps) {
@@ -847,14 +1346,14 @@
           setTimeout(() => {
             if (el) el.classList.remove("slot-active");
             state.isDrawing = false;
-            openCardModal(target.id);
-          }, 260);
+            openCardModal(targetSlot);
+          }, 240);
         }
-      }, 65);
+      }, 60);
     }
 
     // ================= CARD RENDERER (SHARED FOR MODAL & FLASHCARD) =================
-    function buildCardHTML(card, stage, context, counterText) {
+    function buildCardHTML(card, stage, context, badgeNumber, counterText) {
       const meta = getTypeMeta(card.type);
       const rBadge = getRatingBadge(state.ratings[card.id]);
       const advanceFn = context === "modal" ? "advanceModalStage()" : "advanceFcStage()";
@@ -865,10 +1364,10 @@
           <!-- Card Header -->
           <div class="px-5 sm:px-7 py-4 bg-slate-50/80 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shadow-sm">
-                ${card.id}
+              <span class="min-w-[2rem] h-8 px-2 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shadow-sm">
+                ${badgeNumber}
               </span>
-              <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${meta.badge}">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${meta.badge}">
                 ${meta.label}
               </span>
               <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
@@ -924,7 +1423,7 @@
           <div class="px-5 sm:px-7 py-4 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-100 dark:border-slate-800">
             ${stage < 3 ? `
               <div class="flex justify-center">
-                <button onclick="${advanceFn}" class="w-full sm:w-auto min-w-[240px] px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold text-sm sm:text-base shadow-sm shadow-indigo-500/25 transition-all flex items-center justify-center gap-2">
+                <button onclick="${advanceFn}" class="w-full sm:w-auto min-w-[260px] px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold text-sm sm:text-base shadow-sm shadow-indigo-500/25 transition-all flex items-center justify-center gap-2">
                   <span>${stage === 1 ? meta.btn1 : meta.btn2}</span>
                   <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-indigo-500/60 rounded text-indigo-100">Space</kbd>
                 </button>
@@ -954,23 +1453,31 @@
     }
 
     // ================= BOARD MODAL LOGIC =================
-    function openCardModal(cardId) {
-      state.modalCardId = cardId;
+    function openCardModal(slotIndex) {
+      state.modalSlotIndex = slotIndex;
+      state.modalCardId = state.boardCardIds[slotIndex];
       state.modalStage = 1;
       document.getElementById("card-modal").classList.remove("hidden");
       renderModalCard();
     }
 
     function closeCardModal() {
+      state.modalSlotIndex = null;
       state.modalCardId = null;
       document.getElementById("card-modal").classList.add("hidden");
     }
 
     function renderModalCard() {
       if (state.modalCardId === null) return;
-      const card = CARDS.find((c) => c.id === state.modalCardId);
+      const card = getCardById(state.modalCardId);
       if (!card) return;
-      document.getElementById("modal-card-host").innerHTML = buildCardHTML(card, state.modalStage, "modal", `Soru #${card.id}`);
+      document.getElementById("modal-card-host").innerHTML = buildCardHTML(
+        card,
+        state.modalStage,
+        "modal",
+        state.modalSlotIndex,
+        `Tahta #${state.modalSlotIndex} (Kart ${card.id})`
+      );
     }
 
     function advanceModalStage() {
@@ -992,11 +1499,11 @@
     // ================= FILTERED FLASHCARD LOGIC =================
     function renderFilterControls() {
       document.getElementById("filter-types").innerHTML = TYPES.map((t) => {
-        const active = state.filterType === t;
+        const active = state.filterType === t.id;
         const cls = active
           ? "bg-indigo-600 text-white"
           : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700";
-        return `<button onclick="setFilterType('${t}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${cls}">${t === "Tümü" ? "Tüm Tipler" : t}</button>`;
+        return `<button onclick="setFilterType('${t.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${cls}">${t.label}</button>`;
       }).join("");
 
       document.getElementById("filter-statuses").innerHTML = STATUSES.map((s) => {
@@ -1018,11 +1525,13 @@
 
     function rebuildFilteredDeck(resetIdx = true) {
       let list = CARDS.filter((c) => {
-        if (state.filterType !== "Tümü" && c.type !== state.filterType) return false;
+        if (state.filterType !== "all" && c.type !== state.filterType) return false;
         if (state.filterCategory !== "Tümü" && c.category !== state.filterCategory) return false;
         const r = state.ratings[c.id];
-        if (state.filterStatus === "unsolved" && r) return false;
-        if (state.filterStatus === "review" && r !== "review" && r !== "partial") return false;
+        if (state.filterStatus === "unseen" && r) return false;
+        if (state.filterStatus === "review" && r !== "review") return false;
+        if (state.filterStatus === "partial" && r !== "partial") return false;
+        if (state.filterStatus === "mastered" && r !== "mastered") return false;
         return true;
       });
       if (state.shuffle) list = [...list].sort(() => Math.random() - 0.5);
@@ -1051,14 +1560,14 @@
       empty.classList.add("hidden");
       nav.classList.remove("hidden");
       const card = state.filteredDeck[state.fcIndex];
-      host.innerHTML = buildCardHTML(card, state.fcStage, "fc", `${state.fcIndex + 1} / ${state.filteredDeck.length}`);
+      host.innerHTML = buildCardHTML(card, state.fcStage, "fc", `#${card.id}`, `${state.fcIndex + 1} / ${state.filteredDeck.length}`);
     }
 
     function setFilterType(t) { state.filterType = t; rebuildFilteredDeck(true); }
     function setFilterCategory(c) { state.filterCategory = c; rebuildFilteredDeck(true); }
     function setFilterStatus(s) { state.filterStatus = s; rebuildFilteredDeck(true); }
     function resetFilters() {
-      state.filterType = "Tümü";
+      state.filterType = "all";
       state.filterCategory = "Tümü";
       state.filterStatus = "all";
       rebuildFilteredDeck(true);
@@ -1113,6 +1622,7 @@
         if (!q) return true;
         return (
           String(c.id) === q ||
+          c.title.toLowerCase().includes(q) ||
           c.type.toLowerCase().includes(q) ||
           c.category.toLowerCase().includes(q) ||
           c.stage1.toLowerCase().includes(q) ||
@@ -1121,11 +1631,11 @@
         );
       });
 
-      document.getElementById("archive-count").textContent = `${items.length} soru gösteriliyor`;
+      document.getElementById("archive-count").textContent = `${items.length} kart gösteriliyor`;
       const container = document.getElementById("archive-list");
 
       if (!items.length) {
-        container.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500">Aramanıza uygun soru bulunamadı.</div>`;
+        container.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500">Aramanıza uygun kart bulunamadı.</div>`;
         return;
       }
 
@@ -1137,10 +1647,11 @@
             <summary class="cursor-pointer list-none px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
               <div class="flex items-center gap-2.5 flex-1 min-w-0">
                 <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center shrink-0">${c.id}</span>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold shrink-0 ${meta.badge}">${c.type}</span>
-                <span class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 truncate">${c.stage1}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${meta.badge}">${meta.short}</span>
+                <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">${c.title}</span>
               </div>
               <div class="flex items-center gap-2 shrink-0">
+                <span class="hidden sm:inline text-[11px] text-slate-400">${c.category}</span>
                 ${rBadge ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${rBadge.cls}">${rBadge.text}</span>` : ""}
                 <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
