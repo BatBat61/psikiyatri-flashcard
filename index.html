@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Psikiyatri Sözlü 0–40 Simülatörü (64 Kart)</title>
+  <title>Psikiyatri Sözlü 0–40 Simülatörü & Flashcard Portalı</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Inter Font -->
@@ -69,7 +69,7 @@
             Psikiyatri Sözlü 0–40 Simülatörü
           </h1>
           <p class="text-xs text-slate-500 dark:text-slate-400">
-            24 Konu &bull; 64 Kartlık Master Deste &bull; Kritik Tablolar
+            Set 1 (64) &bull; Set 2 (32) &bull; Çıkmışlar (39) &bull; 10 Kritik Tablo
           </p>
         </div>
       </div>
@@ -77,16 +77,19 @@
       <!-- Navigation Tabs & Controls -->
       <div class="flex flex-wrap items-center gap-2">
         <nav class="flex flex-wrap bg-slate-100 dark:bg-slate-800 p-1 rounded-xl gap-0.5" aria-label="Ana Sekmeler">
-          <button id="tab-board" onclick="setTab('board')" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all">
+          <button id="tab-board" onclick="setTab('board')" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all">
             0–40 Tahtası
           </button>
-          <button id="tab-flashcard" onclick="setTab('flashcard')" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all">
-            Flashcard (64)
+          <button id="tab-flashcard" onclick="setTab('flashcard')" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all">
+            Flashcard Çalış
           </button>
-          <button id="tab-tables" onclick="setTab('tables')" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all">
+          <button id="tab-past" onclick="setTab('past')" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all">
+            Çıkmış Sorular (39)
+          </button>
+          <button id="tab-tables" onclick="setTab('tables')" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all">
             Kritik Tablolar
           </button>
-          <button id="tab-archive" onclick="setTab('archive')" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all">
+          <button id="tab-archive" onclick="setTab('archive')" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all">
             Arşiv
           </button>
         </nav>
@@ -132,11 +135,11 @@
           </span>
           <span class="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400 font-medium">
             <span class="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600"></span>
-            Görülmemiş: <strong id="stat-remaining">64</strong>
+            Görülmemiş: <strong id="stat-remaining">135</strong>
           </span>
         </div>
-        <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
-          Master Deste: 64 Kart
+        <span id="stat-scope-label" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+          Toplam Havuz: 135 Kart
         </span>
       </div>
       <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden flex">
@@ -148,6 +151,17 @@
 
     <!-- ================= TAB 1: 0-40 SÖZLÜ TAHTASI ================= -->
     <section id="view-board" class="space-y-4">
+      <!-- Board Source Set Selector -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-1">Tahta Kaynak Seti:</span>
+        <div id="board-source-pills" class="flex flex-wrap gap-1.5">
+          <button onclick="setBoardSource('set1')" id="bsrc-set1" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-all">Set 1: 64'lü Master</button>
+          <button onclick="setBoardSource('set2')" id="bsrc-set2" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-all">Set 2: Sözlü Odaklı (32)</button>
+          <button onclick="setBoardSource('past')" id="bsrc-past" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-all">Çıkmış Sorular (39)</button>
+          <button onclick="setBoardSource('all')" id="bsrc-all" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-all">Tüm Setler Karışık</button>
+        </div>
+      </div>
+
       <!-- Board Action Bar -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
         <div class="flex flex-wrap items-center gap-2.5">
@@ -191,17 +205,32 @@
       </div>
 
       <!-- Active Set Info -->
-      <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
-        <span id="board-set-label">Aktif Set: Klasik 0–40 Seti (İlk 41 Kart)</span>
-        <span>Bir sayıya tıkla veya <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono">R</kbd> ile rastgele çek</span>
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-500 dark:text-slate-400">
+        <span id="board-set-label" class="font-medium">Aktif Set: Set 1 — Klasik 0–40 Seti (64 Karttan İlk 41 Kart)</span>
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-500"></span> Vaka</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-violet-500"></span> DSM-5</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Teorik</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span> Çıkmış</span>
+        </div>
       </div>
 
       <!-- 0-40 Grid -->
-      <div id="board-grid" class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-9 gap-2.5"></div>
+      <div id="board-grid" class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2.5"></div>
     </section>
 
-    <!-- ================= TAB 2: FLASHCARD ÇALIŞMA (64 KART) ================= -->
+    <!-- ================= TAB 2: FLASHCARD ÇALIŞMA ================= -->
     <section id="view-flashcard" class="hidden space-y-4">
+      <!-- Flashcard Set Switcher -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-1">Çalışma Seti:</span>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="setFcSource('set1')" id="fcsrc-set1" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-all">Set 1: 64'lü Master</button>
+          <button onclick="setFcSource('set2')" id="fcsrc-set2" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-all">Set 2: Sözlü Odaklı (32)</button>
+          <button onclick="setFcSource('both')" id="fcsrc-both" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-all">Set 1 + Set 2 Birleşik (96)</button>
+        </div>
+      </div>
+
       <!-- Filters -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-3 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -243,7 +272,67 @@
       </div>
     </section>
 
-    <!-- ================= TAB 3: KRİTİK TABLOLAR (HIZLI TEKRAR) ================= -->
+    <!-- ================= TAB 3: ÇIKMIŞ SÖZLÜ SORULARI (39 SORU) ================= -->
+    <section id="view-past" class="hidden space-y-4">
+      <!-- Mode Switcher & Controls -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+            <button id="past-mode-fc" onclick="setPastMode('flashcard')" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all">
+              Flashcard Modu
+            </button>
+            <button id="past-mode-list" onclick="setPastMode('list')" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all">
+              Soru-Cevap Listesi
+            </button>
+          </div>
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">PDF'deki 1–39 Tüm Çıkmışlar</span>
+        </div>
+
+        <!-- Flashcard Mode Controls -->
+        <div id="past-fc-controls" class="flex flex-wrap items-center gap-2">
+          <button onclick="drawRandomPast()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors">
+            Rastgele Çıkmış Çek (R)
+          </button>
+          <button onclick="togglePastShuffle()" class="px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+            Karıştır: <span id="past-shuffle-label">Kapalı</span>
+          </button>
+        </div>
+
+        <!-- List Mode Controls -->
+        <div id="past-list-controls" class="hidden flex flex-wrap items-center gap-2 flex-1 sm:flex-initial justify-end">
+          <input id="past-search" type="text" oninput="renderPastList()" placeholder="Çıkmış sorularda ara..." class="w-full sm:w-56 px-3.5 py-1.5 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <button onclick="toggleAllPastDetails(true)" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+            Hepsini Aç
+          </button>
+          <button onclick="toggleAllPastDetails(false)" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+            Hepsini Kapat
+          </button>
+        </div>
+      </div>
+
+      <!-- Past Flashcard Host -->
+      <div id="past-fc-wrap" class="space-y-4">
+        <div id="past-card-host"></div>
+        <div class="flex items-center justify-between gap-3">
+          <button onclick="prevPastCard()" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium text-sm transition-colors">
+            &larr; Önceki
+          </button>
+          <div class="hidden sm:flex items-center gap-3 text-xs text-slate-400 dark:text-slate-500">
+            <span><kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 font-mono">Space</kbd> Cevabı Aç</span>
+            <span><kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 font-mono">&larr; &rarr;</kbd> Gezin</span>
+            <span><kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 font-mono">1 2 3</kbd> Puanla</span>
+          </div>
+          <button onclick="nextPastCard()" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium text-sm transition-colors">
+            Sonraki &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- Past List Host -->
+      <div id="past-list-wrap" class="hidden space-y-2.5"></div>
+    </section>
+
+    <!-- ================= TAB 4: KRİTİK TABLOLAR (HIZLI TEKRAR) ================= -->
     <section id="view-tables" class="hidden space-y-6">
       <div class="grid grid-cols-1 gap-6">
 
@@ -431,19 +520,109 @@
           </div>
         </div>
 
+        <!-- 9. Konversiyon Fizik Muayene Testleri & SSRI Farmakokinetik -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800">
+              <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">9. Konversiyon Bozukluğu Fizik Muayene Testleri (7 Test)</h2>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+                  <tr><td class="py-2 px-4 font-semibold w-36">Anestezi</td><td class="py-2 px-4">Duyu kaybı dermatom alanlarına uymaz.</td></tr>
+                  <tr><td class="py-2 px-4 font-semibold">Hemianestezi</td><td class="py-2 px-4">Bedenin baştan aşağı tam bir yarısını tutar (orta hat testi).</td></tr>
+                  <tr><td class="py-2 px-4 font-semibold">Tünel Görüş</td><td class="py-2 px-4">Muayeneler arası değişken; pupilla refleksi ve uyarılmış potansiyeller normal.</td></tr>
+                  <tr><td class="py-2 px-4 font-semibold">Afoni / Mutizm</td><td class="py-2 px-4">Öksürmesi istendiğinde normal öksürme sesi duyulur.</td></tr>
+                  <tr><td class="py-2 px-4 font-semibold">Yutma Güçlüğü</td><td class="py-2 px-4">Katı ve sıvı gıdalarda aynı düzeydedir.</td></tr>
+                  <tr><td class="py-2 px-4 font-semibold">Astazi-Abazi</td><td class="py-2 px-4">Dikkat dağıtılınca denge düzelir; telkinle motor bulgular değişir.</td></tr>
+                  <tr><td class="py-2 px-4 font-semibold">Paralizi</td><td class="py-2 px-4">Felçli el hastanın yüzüne bırakıldığında el yüzün ilerisine düşer.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800">
+              <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">10. SSRI Farmakokinetik Özellikleri</h2>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                <thead class="bg-slate-50/70 dark:bg-slate-800/40 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2.5 px-4 font-semibold">SSRI</th>
+                    <th class="py-2.5 px-4 font-semibold">Yarı Ömür</th>
+                    <th class="py-2.5 px-4 font-semibold">Zirve Plazma</th>
+                    <th class="py-2.5 px-4 font-semibold">Protein %</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+                  <tr><td class="py-2 px-4 font-semibold">Fluoksetin</td><td class="py-2 px-4">24–72 sa</td><td class="py-2 px-4">6–8 sa</td><td class="py-2 px-4">%94</td></tr>
+                  <tr><td class="py-2 px-4 font-semibold">Fluvoksamin</td><td class="py-2 px-4">15 sa</td><td class="py-2 px-4">2–8 sa</td><td class="py-2 px-4">%77</td></tr>
+                  <tr><td class="py-2 px-4 font-semibold">Sertralin</td><td class="py-2 px-4">25 sa</td><td class="py-2 px-4">6–8 sa</td><td class="py-2 px-4">%95</td></tr>
+                  <tr><td class="py-2 px-4 font-semibold">Paroksetin</td><td class="py-2 px-4">&lt;20 sa</td><td class="py-2 px-4">2–8 sa</td><td class="py-2 px-4">%99</td></tr>
+                  <tr><td class="py-2 px-4 font-semibold">Sitalopram</td><td class="py-2 px-4">35 sa</td><td class="py-2 px-4">4–6 sa</td><td class="py-2 px-4">%91</td></tr>
+                  <tr><td class="py-2 px-4 font-semibold">Essitalopram</td><td class="py-2 px-4">32 sa</td><td class="py-2 px-4">5 sa</td><td class="py-2 px-4">%56</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11. Alkol Kan Düzeyi & Opiat İntoksikasyon/Yoksunluk + ASB vs Uyum & CİB vs Cinsel Sorun -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800">
+              <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">11. Alkol Kan Düzeyi &amp; Opiat İntoksikasyon vs Yoksunluk</h2>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+                  <tr><td class="py-2 px-4 font-semibold w-40">Alkol 50–100 mg</td><td class="py-2 px-4">Motor/konuşma bozulması, yargılama ve denge bozukluğu.</td></tr>
+                  <tr><td class="py-2 px-4 font-semibold">Alkol &gt;200 / &gt;300 / &gt;400</td><td class="py-2 px-4">&gt;200: Ataksi, peltek konuşma, ağır hipoglisemi; &gt;300: Stupor; &gt;400: Potansiyel öldürücü.</td></tr>
+                  <tr><td class="py-2 px-4 font-semibold text-sky-600 dark:text-sky-400">Opiat İntoksikasyonu</td><td class="py-2 px-4">Toplu iğne pupil (miyozis), solunum depresyonu, analjezi, kabızlık, soğuk-nemli deri, pruritus (Antidot: <strong>Nalokson</strong>).</td></tr>
+                  <tr><td class="py-2 px-4 font-semibold text-rose-600 dark:text-rose-400">Opiat Yoksunluğu</td><td class="py-2 px-4">Locus coeruleus rebound hiperaktivitesi: Grip benzeri, lakrimasyon, <strong>rinore</strong>, midriyazis, piloereksiyon, diyare, kramp (Tedavi: Buprenorfin+Nalokson, Klonidin).</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800">
+              <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">12. ASB vs Uyum Bozukluğu &amp; Yaş Dönemleri</h2>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+                  <tr><td class="py-2 px-4 font-semibold w-36">ASB vs Uyum</td><td class="py-2 px-4"><strong>ASB:</strong> Hayatı tehdit eden travma, 3 gün–1 ay (&gt;1 ay TSSB), flashback/dissosiyasyon. <strong>Uyum:</strong> Hayatı tehdit etmeyen stresör, ilk 3 ayda başlar, stresör bitince 6 ayda düzelir.</td></tr>
+                  <tr><td class="py-2 px-4 font-semibold">CİB vs Cinsel Sorun</td><td class="py-2 px-4"><strong>CİB:</strong> DSM-5 klinik tanı, ≥6 ay, %75–100 etkinlikte, belirgin sıkıntı/tedavi gerekir. <strong>Cinsel Sorun:</strong> Geçici, stres/bilgi eksikliği/iletişim kaynaklı.</td></tr>
+                  <tr><td class="py-2 px-4 font-semibold">Yaş Dönemleri</td><td class="py-2 px-4"><strong>Bebeklik (0–1):</strong> İç regülasyon, uyku, yeme; <strong>Erken Çocukluk (1–3):</strong> Gelişimsel, Otizm, DEHB; <strong>Okul (6–12):</strong> Anksiyete, Davranım, DEHB; <strong>Ergen (12–18):</strong> Anksiyete, Depresyon, Davranım; <strong>Erişkin:</strong> Anksiyete, Depresyon, Alkol-Madde.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
-    <!-- ================= TAB 4: ARŞİV & ARAMA ================= -->
+    <!-- ================= TAB 5: ARŞİV & ARAMA ================= -->
     <section id="view-archive" class="hidden space-y-4">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
-        <div class="relative flex-1 min-w-[240px]">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
-          </svg>
-          <input id="archive-search" type="text" oninput="renderArchive()" placeholder="Kart no, hastalık, belirti, DSM-5, ilaç veya TCK/TMK ara..." class="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-3 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="relative flex-1 min-w-[240px]">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <input id="archive-search" type="text" oninput="renderArchive()" placeholder="Tüm setlerde ara (hastalık, belirti, DSM-5, ilaç, çıkmış soru, TCK/TMK)..." class="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <span id="archive-count" class="text-xs font-medium text-slate-500 dark:text-slate-400">135 kart gösteriliyor</span>
         </div>
-        <span id="archive-count" class="text-xs font-medium text-slate-500 dark:text-slate-400">64 kart gösteriliyor</span>
+        <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <button onclick="setArchiveSet('all')" id="arc-all" class="px-3 py-1 rounded-xl text-xs font-semibold transition-colors">Tümü (135)</button>
+          <button onclick="setArchiveSet('set1')" id="arc-set1" class="px-3 py-1 rounded-xl text-xs font-semibold transition-colors">Set 1: 64'lü Master</button>
+          <button onclick="setArchiveSet('set2')" id="arc-set2" class="px-3 py-1 rounded-xl text-xs font-semibold transition-colors">Set 2: Sözlü Odaklı (32)</button>
+          <button onclick="setArchiveSet('past')" id="arc-past" class="px-3 py-1 rounded-xl text-xs font-semibold transition-colors">Çıkmış Sorular (39)</button>
+        </div>
       </div>
       <div id="archive-list" class="space-y-2.5"></div>
     </section>
@@ -471,7 +650,7 @@
     <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-sm w-full p-6 shadow-xl animate-reveal">
       <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">İlerlemeyi Sıfırla</h3>
       <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">
-        64 kartın tamamındaki puanlamalarınız (Tam Bildim, Eksik, Tekrar Et) temizlenecek. Emin misiniz?
+        Tüm setlerdeki (Set 1, Set 2 ve Çıkmış Sorular) puanlamalarınız temizlenecek. Emin misiniz?
       </p>
       <div class="flex items-center justify-end gap-2">
         <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
@@ -1069,6 +1248,521 @@
       }
     ];
 
+    /**
+     * SET 2: Sözlü Odaklı Yeni Set (32 Yüksek Verimli Kart - Yeni PDF & Çıkmış Mantığına Göre)
+     */
+    const SET2_CARDS = [
+      {
+        id: "s2_1", set: "set2", type: "teorik", category: "Psikotik",
+        title: "Şizofreni Anatomik & Nörotransmitter Değişiklikleri",
+        stage1: "Şizofrenide görülen temel anatomik değişiklikler ve nörotransmitter teorileri (özellikle Dopamin ve Glutamat/NMDA) nelerdir?",
+        stage2: "Anatomik Değişiklikler: Kortikal atrofi, lateral ve 3. ventriküllerde genişleme. Nörotransmitterler: 1) Dopamin etkinliğinde belirgin artış, 2) Glutamatın NMDA reseptörlerindeki hipofonksiyon teorisi (son yıllarda güçlenmiştir).",
+        stage3: "Klinik İpucu: Fensiklidin (PCP) ve Ketamin gibi NMDA reseptör blokerleri sağlıklı bireylerde hem pozitif hem negatif şizofreni benzeri belirtilere yol açabilir."
+      },
+      {
+        id: "s2_2", set: "set2", type: "teorik", category: "Farmakoloji",
+        title: "Tipik (1. Kuşak) Antipsikotikler Kısa Profiller",
+        stage1: "Tipik antipsikotiklerin (Haloperidol, Klorpromazin, Trifluoperazin, Tiyoridazin, Pimozid, Zuklopentiksol) öne çıkan klinik özelliklerini ve kritik yan etkilerini sayınız.",
+        stage2: "Haloperidol (5–30 mg): Potent, sedasyon düşük, EPS/geç diskinezi yüksek, prolaktin↑, gebelikte göreceli güvenli, tik/Tourette/manide etkin. Klorpromazin (200–800 mg; İM 25 mg): Sedasyon ve ortostatik hipotansiyon yüksek, epilepsi eşiğini düşürür, QT uzatır. Trifluoperazin (2–30 mg): EPS yüksek, antikolinerjik (BPH ve glokomda verilmez).",
+        stage3: "Tiyoridazin: >800 mg geri dönüşümsüz pigmenter retinopati ve en çok QT uzaması nedeniyle piyasadan kalktı. Pimozid (2–6 mg): Sedatif değil, patolojik kıskançlıkta önerilir, QT uzatır. Zuklopentiksol: Acuphase (50 mg) 72 saat sürer, 200 mg depo 2 haftada bir uygulanır."
+      },
+      {
+        id: "s2_3", set: "set2", type: "teorik", category: "Farmakoloji",
+        title: "Atipik (2. & 3. Kuşak) Antipsikotikler Kısa Profiller",
+        stage1: "Atipik 2. ve 3. kuşak antipsikotiklerin (Klozapin, Ketiyapin, Olanzapin, Risperidon, Sertindol, Ziprasidon, Aripiprazol, Amisülpirid, Sülpirid) ayırt edici özelliklerini sayınız.",
+        stage2: "Klozapin: En etkili AP, dirençli şizofreni/ağır EPS; agranülositoz (%1–2, idiyosenkratik), hipersalivasyon, taşikardi, doza bağlı nöbet; akut distoni/prolaktin yapmaz. Ketiyapin (300–1200 mg): >600 mg antipsikotik; çok sedatif, EPS/prolaktin yapmaz. Olanzapin: Çok sedatif, en yüksek metabolik/kilo riski. Risperidon: Pozitif belirtilere güçlü, çocukta kullanılır, doza bağlı EPS/hiperprolaktinemi.",
+        stage3: "Sertindol (12–20 mg): Sedasyon yapmaz, ejakülasyon bozukluğu, QT uzaması (EKG takibi zorunlu). Ziprasidon (max 160 mg): Yemekle alınır, QTc'yi en fazla uzatan AP. Aripiprazol (10–30 mg, D2 parsiyel agonisti): Sedasyon/EPS/prolaktin/kilo çok az. Amisülpirid/Sülpirid (3. nesil): Prolaktin↑ (Sülpirid antidepresan etkili)."
+      },
+      {
+        id: "s2_4", set: "set2", type: "teorik", category: "Semiyoloji",
+        title: "Koku Halüsinasyonu vs Hezeyan & Halüsinozis vs Halüsinasyon",
+        stage1: "Koku (olfaktör) halüsinasyonu ile hezeyan ayrımı nasıl yapılır? Halüsinozis ile halüsinasyon arasındaki temel fark nedir?",
+        stage2: "Koku Ayrımı: Hasta kötü kokuyu KENDİSİNİN duyduğunu söylüyorsa bu bir HALÜSİNASYON; sadece BAŞKALARININ kendisinden böyle bir koku duyduğuna inanıyorsa bu bir HEZEYANDIR. İşitme dışındaki halüsinasyonlarda öncelikle tıbbi/organik nedenler araştırılmalıdır.",
+        stage3: "Halüsinozis vs Halüsinasyon: Halüsinozis, kronik alkol kullanımında bilinç açıkken görülen genellikle işitsel halüsinasyonlardır; hasta yanlış algıladığının farkındadır (EGODİSTONİK). Klasik halüsinasyon ise EGOSİNTONİKTİR (hasta gerçek olduğuna inanır)."
+      },
+      {
+        id: "s2_5", set: "set2", type: "teorik", category: "Semiyoloji",
+        title: "Düşünce Yapısı Bozuklukları",
+        stage1: "Psikiyatrik semiyolojide tanımlanan 6 temel düşünce yapısı bozukluğunu (Birincil süreç, Otistik, Paleolojik, Somut, Büyüsel, Animistik) açıklayınız.",
+        stage2: "1) Birincil süreç düşünme: Yer ve zaman konusunda tutarsızlık, mantık öncesi düşünce. 2) Otistik düşünce: Kendi iç dünyasıyla uğraşıp durma, gerçekle bağsız doyum. 3) Paleolojik düşünce: Mantık kurallarına uymayan düşünce (a = a+b+c).",
+        stage3: "4) Somut düşünce: 6–7 yaşa kadar normal; erişkinde zeka geriliği/demansta genelleştirme ve kavramlaştırma eksikliği. 5) Büyüsel düşünce: Düşüncenin gücüyle olayları değiştireceğine inanma (Şizotipal KB, şizofreni, OKB). 6) Animistik düşünce: Cansız nesneleri canlı kabul edip ilişki kurma."
+      },
+      {
+        id: "s2_6", set: "set2", type: "dsm", category: "Kişilik",
+        title: "Şizoid ve Şizotipal Kişilik Bozukluğu (A Kümesi)",
+        stage1: "Şizoid KB ile Şizotipal KB arasındaki temel DSM-5 farkları ve ayırıcı tanıları nelerdir?",
+        stage2: "Şizoid KB (≥4/7): Sürekli toplumsal ilişkilerden kopma ve duygusal kısıtlılık (yakın ilişkiden zevk almama, tek etkinlik tercihi, cinselliğe ilgisizlik, sırdaş yokluğu, övgü/eleştiriye ilgisizlik, duygusal soğukluk). Ayırıcı Tanı: Otizm, OKB, çekingen KB.",
+        stage3: "Şizotipal KB (≥5/9): Toplumsal yetersizliğe ek olarak bilişsel/algısal çarpıklıklar (referans fikirler, büyüsel düşünce, bedensel yanılsamalar, acayip konuşma ve görünüm, kuşkuculuk, uygunsuz duygulanım, azalmayan paranoid sosyal anksiyete). Tedavi: Destekleyici psikoterapi + düşük doz AP."
+      },
+      {
+        id: "s2_7", set: "set2", type: "vaka", category: "Kişilik",
+        title: "B Kümesi Ayrımı: Borderline, Narsistik ve Histriyonik KB",
+        stage1: "Aynı klinikte başvuran 3 B kümesi hastasından biri ilgi odağı olmayınca rahatsız olup abartılı/ayartıcı davranıyor; diğeri empati yapamayıp kendini eşsiz görüyor; üçüncüsü terk edilme korkusu, boşluk hissi ve kendine zarar verme gösteriyor. Tanı ve kriter eşikleri nedir?",
+        stage2: "1. Hasta: Histriyonik KB (≥5/8: ilgi odağı, ayartıcı davranış, yüzeyel-hızlı değişen duygular, fiziksel görünümü kullanma, gösteriş, telkine yatkınlık). 2. Hasta: Narsistik KB (≥5/9: üstünlük, beğenilme gereksinimi, hak kazandığı duygusu, empati yokluğu, küstahlık). 3. Hasta: Borderline KB (≥5/9: terk edilmeden kaçınma, idealize/değersizleştirme, kimlik karmaşası, dürtüsellik, özkıyım, boşluk, öfke).",
+        stage3: "Tedavi: Psikoterapi temeldir — Dinamik psikoterapi (DDT), BDT-Şema terapisi + hedef belirtilere yönelik farmakoterapi (duygudurum düzenleyiciler, gerektiğinde SSRI/düşük doz AP)."
+      },
+      {
+        id: "s2_8", set: "set2", type: "dsm", category: "Kişilik",
+        title: "C Kümesi Kişilik Bozuklukları (Çekingen, Bağımlı, OKKB)",
+        stage1: "C Kümesi kişilik bozukluklarının (Çekingen, Bağımlı, OKKB) DSM-5 kriter eşikleri, ayırt edici özellikleri ve tedavisi nelerdir?",
+        stage2: "Çekingen KB (≥4/7): Eleştirilme/dışlanma korkusuyla sosyal ketlenme, sevildiğinden emin olmadan ilişkiye girmeme, kendini beceriksiz görme. Bağımlı KB (≥5/8): Uysal-yapışkan davranış, öğüt almadan karar verememe, tek kalınca çaresizlik, ilişki bitince hemen yenisini arama.",
+        stage3: "OKKB (≥4/8): Esneklik/verimlilik pahasına ayrıntı, kurallar, işin bitmesini zorlaştıran mükemmeliyetçilik, işe adanma, görev dağılımı yapamama, cimrilik, katılık. Tedavi: Dinamik/BDT-Şema psikoterapi + SSRI."
+      },
+      {
+        id: "s2_9", set: "set2", type: "dsm", category: "Anksiyete & OKB",
+        title: "Seçici Konuşmazlık (Mutizm) ve Agorafobi DSM-5 Kriterleri",
+        stage1: "Seçici Konuşmazlık (Mutizm) ve Agorafobi DSM-5 tanı kriterleri ile süre şartları nelerdir?",
+        stage2: "Seçici Konuşmazlık (DSM-5'te Kaygı Bozuklukları bölümünde): Başka durumlarda konuşabildiği halde konuşmasının beklendiği özgül toplumsal durumlarda (okul vb.) en az 1 ay sürekli konuşamama; eğitim/iletişimi bozar, otizm/psikoz/dili bilmeme ile açıklanmaz.",
+        stage3: "Agorafobi: 5 durumdan ≥2'sinde ≥6 ay korku/kaçınma (1. Toplu taşıma, 2. Açık yer, 3. Kapalı yer, 4. Sıra/kalabalık, 5. Tek başına ev dışı). Kaçmanın güç olacağı/yardım alamayacağı düşüncesi esastır. Panik Bozukluk olsun veya olmasın bağımsız tanı konur (ikisi varsa ikisi de konur)."
+      },
+      {
+        id: "s2_10", set: "set2", type: "teorik", category: "Anksiyete & OKB",
+        title: "Sosyal Fobi ve Özgül Fobi Tedavi Yaklaşımı",
+        stage1: "Toplumsal Kaygı Bozukluğu (Sosyal Fobi) performans tipi ile yaygın tipinin tedavisi ve Özgül Fobi yaklaşımı nasıldır?",
+        stage2: "Sosyal Fobi (≥6 ay): Özgül performans tipinde (sunum/sahne vb.) Beta-bloker — Propranolol 10–40 mg performanstan 30 dk (veya 1–2 saat) önce kullanılır. Yaygın tipte ise SSRI / SNRI + BDT ilk tercihtir.",
+        stage3: "Özgül Fobi (5 tip: hayvan, doğal çevre, kan-iğne-yaralanma, durumsal, diğer): Temel yaklaşım BDT — hatalı kognisyonların düzeltilmesi, kaçınma yerine dereceli maruz bırakma (duyarsızlaştırma) ve gevşeme egzersizleridir. Panik/komorbid depresyon varsa ilaç eklenir."
+      },
+      {
+        id: "s2_11", set: "set2", type: "teorik", category: "Anksiyete & OKB",
+        title: "OKB Nörobiyolojisi (CSTC, Serotonin, Glutamat, Dopamin) ve Tedavi",
+        stage1: "OKB'nin nöroanatomik devresi, nörotransmitter (serotonin, glutamat, dopamin) rolleri ve birinci basamak tedavisi nedir?",
+        stage2: "Nöroanatomi: Kortiko-striato-talamo-kortikal (CSTC) devrelerde işlevsel düzensizlik. Serotonin: SSRI'lar etkilidir ancak depresyondan DAHA YÜKSEK DOZ gerekir ve yanıt daha uzun sürede çıkar. Glutamat: Orbitofrontal korteks-striatum-talamus-ACC bağlantılarında düzensizlik. Dopamin: Kompulsiyonların pekişmesinde rol oynar (dopamini artıranlar kötüleştirir; tik eşlikli/dirençli OKB'de AP güçlendirme faydalıdır).",
+        stage3: "Tedavi: İlk sıra yüksek doz SSRI veya Klomipramin (TSA) + BDT (Maruz Bırakma ve Tepki Engelleme [ERP])."
+      },
+      {
+        id: "s2_12", set: "set2", type: "dsm", category: "Yeme & Uyku",
+        title: "Anoreksiya Nervoza vs Bulimiya Nervoza DSM-5 & Farmakoterapi",
+        stage1: "Anoreksiya Nervoza ve Bulimiya Nervoza alt tipleri, süre/sıklık kriterleri ve spesifik farmakoterapi seçenekleri nelerdir?",
+        stage2: "Anoreksiya Nervoza: Enerji kısıtlaması -> düşük ağırlık + kilo alma korkusu + beden algısı bozukluğu. 2 alt tip (son 3 aya göre): Kısıtlayıcı tip vs Tıkınırcasına yeme/çıkarma tipi. Bulimiya Nervoza: Tıkınırcasına yeme (kontrol kaybı) + telafi davranışı (kusma, laksatif, diüretik, aşırı egzersiz) -> 3 ay boyunca ortalama haftada ≥1 kez.",
+        stage3: "Tedavi: BDT (AN'deki egosintonik yapının ve yanlış inançların çalışılması, amacın 'kilo aldırmak' değil fiziksel/ruhsal iyilik olduğunun vurgulanması) + diyet/aile katılımı. AN İlaç: Depresyon/relaps için SSRI, Mirtazapin, TSA; dirençte Olanzapin/Risperidon. BN İlaç: Fluoksetin + Topiramat."
+      },
+      {
+        id: "s2_13", set: "set2", type: "dsm", category: "Yeme & Uyku",
+        title: "Huzursuz Bacak Sendromu & Sirkadiyen Ritim Bozuklukları",
+        stage1: "Huzursuz Bacak Sendromunun tanı kriterleri, sekonder nedenleri, tedavisi ve Sirkadiyen Ritim uyku bozukluğu tipleri nelerdir?",
+        stage2: "Huzursuz Bacak Sendromu: Uykuya dalmaya çalışırken bacakları hareket ettirme yönünde dayanılmaz ihtiyaç; hareket etmek/gezinmek sıkıntıyı azaltır. Süre/Sıklık: Haftada ≥3 kez, ≥3 aydır vardır. Sekonder nedenler: Anemi (demir eksikliği), gebelik, renal yetmezlik.",
+        stage3: "Tedavi: Benzodiazepinler ve dopaminerjik ajanlar (+ altta yatan aneminin/nedenin tedavisi). Sirkadiyen Ritim Tipleri: Gecikmeli uyku evresi tipi, Jet lag sendromu (uzun uçuş sonrası), değişen mesai saatleri tipi."
+      },
+      {
+        id: "s2_14", set: "set2", type: "teorik", category: "Bedensel & Dissosiyatif",
+        title: "Dissosiyatif Amnezi vs Dissosiyatif Füg Farkları",
+        stage1: "En sık görülen dissosiyatif bozukluk hangisidir? Dissosiyatif Amnezi ile Dissosiyatif Füg (Kaçış) arasındaki farkındalık ve klinik farklar nelerdir?",
+        stage2: "Dissosiyatif Amnezi: En sık görülen dissosiyatif bozukluktur; travmatik/stresli önemli otobiyografik bilgileri anımsayamama vardır ve hasta BELLEĞİNİ KAYBETTİĞİNİN FARKINDADIR.",
+        stage3: "Dissosiyatif Füg (Kaçış): Evden/işten beklenmedik şekilde uzaklaşma, amaçlı gibi görünen seyahat ve yeni kimlik/iş edinme vardır. Hasta durumun FARKINDA DEĞİLDİR; füg sırasında geçmişi hatırlamaz, iyileşince de füg sırasında olanları hatırlamaz."
+      },
+      {
+        id: "s2_15", set: "set2", type: "teorik", category: "Farmakoloji",
+        title: "Lityum Tedavi Öncesi Testler, Kan Düzeyi ve Yan Etkiler",
+        stage1: "Lityum başlamadan önce hangi tetkikler istenir, kan düzeyi ne zaman bakılır ve hedef aralığı ile başlıca yan etkileri nelerdir?",
+        stage2: "Ön Tetkikler: Böbrek fonksiyon testleri (BFT), tiroid fonksiyon testleri (TFT), hemogram, EKG, gebelik testi. ÖNEMLİ: Tamamen böbrekten atıldığı için KCFT takibi GEREKMEZ! Kan Düzeyi: 7. günde bakılır, hedef 0.8–1.0 mEq/L (terapötik indeks dar).",
+        stage3: "Yan Etkiler: GİS (bulantı, kusma, diyare), Tremor (tedavisinde Propranolol), Poliüri/nefrojenik DI (ADH antagonizması), benign reversibl guatr/hipotiroidi, aritmi, teratojen/süte geçer, akne vulgaris ve psöriazisi alevlendirir. Agresyonu ve intihar düşüncesini azaltır."
+      },
+      {
+        id: "s2_16", set: "set2", type: "teorik", category: "Farmakoloji",
+        title: "Valproat, Lamotrijin ve Karbamazepin Klinik Özellikleri",
+        stage1: "Valproat, Lamotrijin ve Karbamazepin için terapötik düzey, endikasyon ve kritik yan etkileri sayınız.",
+        stage2: "Valproat (VPA): Hedef kan düzeyi 80–100 mg/dL. Yan etkiler: Bulantı, sedasyon, tremor, kilo alımı, PCOS, fatal hepatit, Stevens-Johnson Sendromu (SJS). Lamotrijin: Hem depresif hem manik epizotta, özellikle depresif epizodun baskın olduğu bipolarda ilk sıralarda; en kritik yan etki Stevens-Johnson Sendromu (SJS).",
+        stage3: "Karbamazepin: Akut mani, hızlı döngülü, lityuma yanıtsız olgular; yan etkiler: Lökopeni (kemik iliği baskılanması), GİS, döküntü, diplopi, sedasyon, ataksi."
+      },
+      {
+        id: "s2_17", set: "set2", type: "teorik", category: "Farmakoloji",
+        title: "Duygudurum Düzenleyicileri: 7 Kritik Doğru/Yanlış Maddesi",
+        stage1: "Sözlüde sık sorulan Duygudurum Düzenleyicileri hızlı kontrol maddelerini (kan düzeyleri, tremor, SJS, PCOS, etki başlangıcı, antiepileptik olmayan) sayınız.",
+        stage2: "1) Lityum kan düzeyi: 0.8–1 mEq/L. 2) Valproik asit kan düzeyi: 80–100 mg/dL. 3) Titreme (tremor) yapanlar: Lityum ve Valproat. 4) Stevens-Johnson Sendromu (SJS) yapanlar: Lamotrijin ve Valproat.",
+        stage3: "5) PCOS yapan: Valproat (VPA). 6) Etkisi 6–8 saat sonra başlayan: Lityum. 7) Antiepileptik OLMAYAN duygudurum dengeleyici: Lityum (hatta toksisitede epileptik nöbet yapar!)."
+      },
+      {
+        id: "s2_18", set: "set2", type: "teorik", category: "Alkol & Madde",
+        title: "Alkol İntoksikasyonu Kan Düzeyleri ve Klinik Tablo",
+        stage1: "Alkol intoksikasyonunda kan alkol düzeylerine (50–100, >200, >300, >400 mg/dL) göre gelişen klinik bulgular ve tedavi ilkeleri nelerdir?",
+        stage2: "50–100 mg: Motor aktivite ve konuşmada bozulma, yargılama ve denge bozukluğu. >200 mg: İntoksikasyon — ataksi, peltek konuşma, reflekslerde bozulma, ağır hipoglisemi. >300 mg: Stupor. >400 mg: Potansiyel öldürücü.",
+        stage3: "Tedavi: Tıbbi acildir; solunum depresyonu/aspirasyonu önle (ventilasyon), 2 saatten sonra kömür/lavaj etkisiz, İV sıvı + %10 dekstroz, Tiamin + polivitamin/folat, hipoglisemi/hipomagnezemiyi düzelt, ajitasyonda Haloperidol, ağır olguda diyaliz."
+      },
+      {
+        id: "s2_19", set: "set2", type: "vaka", category: "Alkol & Madde",
+        title: "Opiat İntoksikasyonu vs Yoksunluğu ve Bağımlılık Tedavisi",
+        stage1: "Opiat intoksikasyonu ile opiat yoksunluğu arasındaki temel otonomik/klinik farklar, yoksunluğun patofizyolojisi ve bağımlılık ilaçları nelerdir?",
+        stage2: "İntoksikasyon: Analjezi, solunum depresyonu, kabızlık (diyare olmaz), toplu iğne başı pupil (miyozis), soğuk-nemli deri, pruritus, ortostatik hipotansiyon (Antidot: İV Nalokson). Yoksunluk: Locus coeruleus noradrenerjik nöronlarının rebound hiperaktivitesine bağlı grip benzeri tablo — lakrimasyon, RİNORE (alkol yoksunluğunda olmaz!), midriyazis, piloereksiyon, diyare, abdominal kramp, esneme.",
+        stage3: "Bağımlılık Tedavisi: Buprenorfin + Nalokson (Suboxone — sublingual parsiyel agonist; nalokson İV kötüye kullanımı önler, TR'de özel izinli AMATEM'lerde), Metadon (24 sa etkili sentetik opiat; LAAM aritmi nedeniyle kalktı), Klonidin (otonom belirtileri baskılar)."
+      },
+      {
+        id: "s2_20", set: "set2", type: "vaka", category: "Alkol & Madde",
+        title: "Wernicke Ensefalopatisi & Korsakoff Sendromu Detaylı Protokol",
+        stage1: "Wernicke ensefalopatisi klasik üçlüsü, tam tiamin doz protokolü ve Korsakoff sendromunun geri dönüş/görüntüleme özellikleri nelerdir?",
+        stage2: "Wernicke Ensefalopatisi (Akut, tedaviyle tamamen geri dönüşümlü): Klasik üçlü = Ensefalopati (konfüzyon) + Okülomotor disfonksiyon (horizontal nistagmus, oftalmopleji) + Ataksi. Labda spesifik bulgu yok, şüphe esastır.",
+        stage3: "Tiamin Protokolü: İlk 2 gün 500 mg (günde 3'e bölünerek yarım saat infüzyon), sonraki 5 gün 250 mg İV/İM (+ diğer B vitaminleri); GLİKOZLU SIVIDAN ÖNCE başlanmalıdır! Korsakoff: Kronik amnestik bozukluk (%20 iyileşir), anterograd/retrograd amnezi + konfabulasyon + polinörit; ilk ve en çok etkilenen bölge CORPUS MAMİLLARE (bilateral atrofi)."
+      },
+      {
+        id: "s2_21", set: "set2", type: "vaka", category: "Alkol & Madde",
+        title: "Deliryum Tremens Klinik Zamanlama ve Beslenme Püf Noktası",
+        stage1: "Deliryum tremens alkol kesilmesinden en sık kaç saat sonra gelişir, tedavisinde karaciğer hastasında hangi ilaç seçilir ve beslenmede neden bol karbonhidrattan kaçınılır?",
+        stage2: "Zamanlama & Mortalite: En sık alkol kesilmesinden 48–72 saat sonra gelişir; tedavi edilmezse mortalitesi yüksektir (%10–30). Otonom hiperaktivite (tremor, terleme, taşikardi) + deliryum tablosu vardır.",
+        stage3: "Tedavi: Yoğun bakım, az uyaranlı ortam, sıvı-elektrolit, ilk 5 gün 100 mg İM Tiamin, Diazepam 40–120 mg/gün (KC enzim yüksekliği/siroz varsa LORAZEPAM tercih edilir), ağır ajitasyonda Haloperidol. Beslenme Püf Noktası: Bol karbonhidratlı diyet tiamin eksikliğini ağırlaştırabileceği için kaçınılmalıdır!"
+      },
+      {
+        id: "s2_22", set: "set2", type: "teorik", category: "Duygudurum",
+        title: "Bipolar Bozukluk Yordayıcıları ve Manik Tetikleyiciler",
+        stage1: "Depresyonla başvuran bir hastada Bipolar Bozukluğu (BAB) düşündüren yordayıcılar ve manik dönemi tetikleyen faktörler nelerdir?",
+        stage2: "Bipolar Yordayıcıları: 25 yaş öncesi psikotik depresyon, postpartum depresyon, 3 aydan kısa süren depresif ataklar, sık tekrarlayan depresyon (>5 dönem), ailede BAB öyküsü, siklotimi, hipertimik mizaç, antidepresanlara bağlı hipomani, ilk yanıt sonrası antidepresan etkinliğin kaybı.",
+        stage3: "Mani Tetikleyicileri: Uyku (uykusuzluk), stres, antidepresanlar/steroidler/uyarıcılar, ilaçların kesilmesi, gebelik, alkol/madde, mevsimsel duygudurum dalgalanmaları."
+      },
+      {
+        id: "s2_23", set: "set2", type: "dsm", category: "Duygudurum",
+        title: "Distimik Bozukluk (Kronik Depresyon) DSM-5 Kriterleri",
+        stage1: "Distimik Bozukluk (Persistan Depresif Bozukluk) DSM-5 tanı ölçütleri (A'dan H'ye) nelerdir?",
+        stage2: "A) En az 2 yıl boyunca günün çoğunda depresif duygudurum (çocuk/ergende 1 yıl). B) Depresif iken ≥2/6 belirti: 1. İştah azlığı/aşırı yeme, 2. Uykusuzluk/aşırı uyuma, 3. Enerji azlığı/fazlalığı, 4. Düşük özsaygı, 5. Konsantrasyon bozukluğu, 6. Ümitsizlik hissi.",
+        stage3: "C) 2 aydan uzun belirtisiz dönem olmamıştır. D) MDB ölçütleri 2 yıldır sürekli mevcut olabilir (Çifte Depresyon). E) Manik/hipomanik dönem hiç olmamıştır. F-H) Psikoz/madde dışlanır, işlevsellik bozulur."
+      },
+      {
+        id: "s2_24", set: "set2", type: "teorik", category: "Travma & Stres",
+        title: "Travmanın Nörofizyolojisi ve TSSB–ASB Süre Farkı",
+        stage1: "Travmatik bir olay beyinde hangi nörofizyolojik zinciri başlatır? TSSB ile Akut Stres Bozukluğu arasındaki temel süre farkı nedir?",
+        stage2: "Nörofizyoloji: Zorlayıcı travma -> Sempatik aktivasyon + Amigdalanın aşırı uyarılması -> Prefrontal korteksin (yürütücü işlevler) tehdit ipuçlarını değerlendirme kapasitesini kaybetmesi -> Tehlikesiz uyaranların tehdit algılanması -> Sürekli korku, aşırı uyarılma, uykusuzluk ve irkilme.",
+        stage3: "Süre Farkı: Akut Stres Bozukluğu travmadan sonra 3 gün – 1 ay arası sürer (5 kümeden ≥9 belirti). TSSB tanısı için travmanın üzerinden en az 30 gün (>1 ay) geçmesi gerekir ve belirtilerin belirli bir sürede başlama şartı yoktur (gecikmeli başlayabilir)."
+      },
+      {
+        id: "s2_25", set: "set2", type: "teorik", category: "Farmakoloji",
+        title: "SSRI Kesilme Sendromu & Serotonin Sendromu Şiddet Basamakları",
+        stage1: "SSRI Kesilme Sendromu belirtileri nelerdir? Serotonin Sendromunun hafif, orta ve ağır basamak bulguları ile MAOİ geçiş süresi nedir?",
+        stage2: "SSRI Kesilme Sendromu: Baş dönmesi/dengesizlik (vertigo), baş/ekstremitede 'elektrik çarpması' hissi, grip benzeri belirtiler, irritabilite, kabus, bulantı (özellikle kısa yarı ömürlü paroksetinde sık -> yavaş azaltarak kes!).",
+        stage3: "Serotonin Sendromu (SSRI ile MAOİ arasında en az 15 gün ara olmalı!): Hafif -> Taşikardi, HT, hiperrefleksi, diyare. Orta -> Ajitasyon, miyoklonus, tremor, midriyazis, aşırı terleme. Ağır -> Hipertermi, otonom düzensizlik, rijidite, nöbet, deliryum, koma, ölüm."
+      },
+      {
+        id: "s2_26", set: "set2", type: "teorik", category: "Farmakoloji",
+        title: "Diğer Antidepresanlar: Klinik İnciler ve Kontrendikasyonlar",
+        stage1: "TSA aşırı dozu, Vortioksetin, Bupropion, Agomelatin, Mirtazapin ve Trazodon için sözlüde sorulabilecek en kritik klinik inciler nelerdir?",
+        stage2: "TSA Aşırı Doz: Ölümcül aritmi riski (QT uzaması, T düzleşmesi, ST çökmesi) nedeniyle 3–4 gün yoğun bakımda izlenir. Vortioksetin (5–20 mg): Multimodal serotoninerjik, bilişsel işlevlere olumlu, en sık bulantı. Bupropion (NDRI): Nöbet riski nedeniyle YEME BOZUKLUKLARINDA, alkol/BZD kullanımında ve epilepside KONTRENDİKEDİR!",
+        stage3: "Agomelatin (MT1/MT2 agonisti): Kilo/cinsel yan etki yapmaz, KC yetmezliğinde kontrendike (KCFT takibi!). Mirtazapin (NaSSA): Belirgin sedasyon ve iştah artışı, cinsel/antikolinerjik yan etki yok, nadir nötropeni. Trazodon: Sedasyon, ortostatik hipotansiyon, PRİAPİZM riski."
+      },
+      {
+        id: "s2_27", set: "set2", type: "teorik", category: "Farmakoloji",
+        title: "Benzodiazepinler: KC Yetmezliği Seçimi & Yavaş Kesme Protokolü",
+        stage1: "Benzodiazepinlerin önerilmediği durumlar, karaciğer yetmezliğinde tercih edilen ajan ve güvenli azaltarak kesme protokolü nedir?",
+        stage2: "Klinik Kurallar: PTSD ve fobilerde önerilmez; SSRI başlangıç ajitasyonunu kontrol edebilir. Yaşlıda düşme/deliryum, çocuk/nörolojik sekelde disinhibisyon riski vardır. KC Yetmezliği: LORAZEPAM konjügasyonla yıkıldığı için karaciğer yetmezliğinde güvenle tercih edilir.",
+        stage3: "Kesme Protokolü: Hızlı kesilmez! Düşük riskli hastada 2–4 haftada bir %25, yüksek riskli/uzun süreli kullananlarda 2–4 haftada bir %5–10 azaltılarak inilir. Buspiron (5-HT1A parsiyel agonisti, 3x5 mg, max 60 mg) bağımlılık ve cinsel yan etki yapmaz."
+      },
+      {
+        id: "s2_28", set: "set2", type: "dsm", category: "Bedensel & Dissosiyatif",
+        title: "Bedensel Belirti, Hastalık Kaygısı ve Konversiyon Bozukluğu",
+        stage1: "Bedensel Belirti Bozukluğu, Hastalık Kaygısı Bozukluğu ve Konversiyon Bozukluğunda primer/sekonder kazanç ile süre ayrımları nelerdir?",
+        stage2: "Bedensel Belirti Bozukluğu: ≥1 sıkıntı verici bedensel belirti + orantısız düşünce/yüksek kaygı/aşırı zaman harcama + ≥6 ay. Hastalık Kaygısı Bozukluğu: Bedensel belirti YOK veya hafif, ağır hastalık kaygısı + vücut tarama veya doktordan kaçınma + ≥6 ay.",
+        stage3: "Konversiyon Bozukluğu: Organik neden olmadan istemli motor/duyusal işlev kaybı; akut dönem <6 ay, sürekli ≥6 ay. Primer kazanç: İçsel çatışmayı/anksiyeteyi bilinçdışı yolla azaltma. Sekonder kazanç: Hastalık rolüyle elde edilen dışsal ilgi, sorumluluktan kaçma vb."
+      },
+      {
+        id: "s2_29", set: "set2", type: "teorik", category: "Acil Psikiyatri",
+        title: "Konversiyon Bozukluğu: Fizik Muayenede 7 Ayırt Edici Test",
+        stage1: "Acilde konversiyon bozukluğunu organik nörolojik hastalıktan ayırmada kullanılan 7 fizik muayene bulgusunu sayınız.",
+        stage2: "1) Anestezi: Dermatom alanlarına uymaz. 2) Hemianestezi: Bedenin tam yarısını orta hattan keskin biçimde tutar (orta hat testi). 3) Tünel görüş: Muayeneler arası farklılık gösterir, pupilla refleksi normal. 4) Afoni/Mutizm: Öksürmesi istendiğinde normal öksürme sesi duyulur.",
+        stage3: "5) Yutma güçlüğü: Katı ve sıvı gıdalarda aynı düzeydedir. 6) Astazi-abazi (denge): Dikkat dağıtılınca denge düzelir, telkinle değişir. 7) Paralizi: Felçli el hastanın yüzüne doğru bırakıldığında el yüzün ilerisine (yanına) düşer. Yaklaşım: Organik dışla, gerçek değil DEME, izole et, telkinle akut belirtiyi gider."
+      },
+      {
+        id: "s2_30", set: "set2", type: "dsm", category: "Nörokognitif",
+        title: "Majör vs Hafif NKB (SD Kriteri) & Olası vs Olabilir Alzheimer",
+        stage1: "Majör NKB ile Hafif (Mild) NKB arasındaki standart sapma (SD) ve işlevsellik farkı ile Olası (Probable) ve Olabilir (Possible) Alzheimer ayrımı nedir?",
+        stage2: "Majör NKB: Normlara göre ≥2 SD (≤3. persantil) bozulma + günlük yaşam etkinliklerinde bağımsızlık BOZULUR. Hafif (Mild) NKB: 1–2 SD (3–16. persantil) bozulma + bağımsızlık KORUNUR (fatura ödeme, ilaç yönetimi gibi enstrümantal işler daha fazla çabayla sürdürülür).",
+        stage3: "Alzheimer Hastalığı (ortalama 8–10 yılda ölüm): Ağır NKB'de (1) genetik mutasyon/aile öyküsü VEYA (2) bellek/öğrenme + başka ≥1 alanda açık gerileme + süreğen ilerleme + diğer nedenlerin dışlanması tamamsa OLASI (Probable) AH; eksikse OLABİLİR (Possible) AH."
+      },
+      {
+        id: "s2_31", set: "set2", type: "teorik", category: "Nörokognitif",
+        title: "Lewy Cisimcikli Demans & Frontotemporal Demans (Pick)",
+        stage1: "Lewy Cisimcikli Demansın 3 temel + 2 destekleyici belirtisi ve Frontotemporal Demansın (Pick) klinik formları ile tedavi özelliği nedir?",
+        stage2: "Lewy Cisimcikli Demans: 3 Temel -> (1) Dalgalı bilişsel yıkım, (2) Yineleyici görme varsanıları, (3) Parkinsonizm. 2 Destekleyici -> (1) NÖROLEPTİK HASSASİYETİ (D2 blokajı ciddi yan etki yapar!), (2) REM uyku davranış bozukluğu.",
+        stage3: "Frontotemporal Demans (Pick): Erken başlangıçlı; (1) Davranışsal form (denetimsiz davranış/maniyle karışır, hiperoralite, stereotipi, apati, empati yoksunluğu) ve (2) Dil formu. Tedavi: Asetilkolinesteraz inhibitörleri FAYDALI DEĞİLDİR; davranış kontrolü için SSRI veya antipsikotikler."
+      },
+      {
+        id: "s2_32", set: "set2", type: "teorik", category: "Nörokognitif",
+        title: "Geriatrik Depresyon (Psödodemans) 3 Etyolojik Grubu & Demans Ayrımı",
+        stage1: "Yaşlılık depresyonunun 3 etyolojik grubu nedir? Geriatrik depresyon (psödodemans) ile demans arasındaki 'bilmiyorum' yanıtı ve içgörü farkı nasıldır?",
+        stage2: "Yaşlılık Depresyonu 3 Grup: 1) Erken yaşta başlayıp ileri yaşta süren, 2) Ağır strese yanıt olarak ileri yaşta ilk kez çıkan, 3) Vasküler risk faktörlü, belirgin yaşam olayı olmayan geç başlangıçlı depresyon (demansın öncülü olabilir, yürütücü işlev bozukluğuyla seyreder).",
+        stage3: "Klinik Fark: Psödodemansta hasta kayıplarının farkındadır, yakınır, sorularda 'bilmiyorum' yanıtı klasiktir, test performansı günlük işlevinden kötüdür. Demansta içgörüsüzlük, gizleme/inkar, konfabulasyon ve işbirlikçi/istekli tutum ön plandadır."
+      }
+    ];
+
+    /**
+     * ÇIKMIŞ SÖZLÜ SORULARI (PDF'deki 1'den 39'a kadar TÜM sorular)
+     */
+    const PAST_QUESTIONS = [
+      {
+        id: "p_1", num: 1, category: "Çocuk Psikiyatrisi",
+        title: "Otizm tanı kriterleri",
+        stage1: "Çıkmış Soru #1: Otizm Spektrum Bozukluğu DSM-5 tanı kriterleri nelerdir?",
+        stage2: "A) Sosyal-iletişimsel yetersizlik (3'ü de olmalı): 1. Toplumsal-duygusal karşılıkta yetersizlik, 2. Sözel olmayan iletişimde yetersizlik, 3. İlişki kurma ve sürdürmede yetersizlik. B) Tekrarlayıcı davranış ve ilgi alanları (≥2): 1. Basmakalıp hareketler ve konuşma, 2. Aynılıkta ısrar/rutine bağlılık, 3. Sınırlı ve yoğun ilgi alanı, 4. Duyusal hipo/hipersensitivite.",
+        stage3: "C) Belirtiler erken gelişim dönemlerinden itibaren başlamıştır. D) Belirtiler işlevsellik kaybına sebep olur. E) Başka bir nörogelişimsel veya psikiyatrik bozuklukla daha iyi açıklanamaz."
+      },
+      {
+        id: "p_2", num: 2, category: "Psikotik",
+        title: "Şizofreni tanı kriterleri",
+        stage1: "Çıkmış Soru #2: Şizofreni DSM-5 tanı kriterleri nelerdir?",
+        stage2: "A) 1 aylık dönem boyunca (tedavi edilmişse daha kısa) ≥2 belirti, en az biri 1-2-3 olmalı: 1. Sanrılar, 2. Varsanılar, 3. Dezorganize konuşma, 4. İleri derecede dezorganize veya katatonik davranış, 5. Negatif belirtiler (affekt kısıtlılığı, avolüsyon).",
+        stage3: "B) İşlevsellik başlangıç öncesinin belirgin altındadır. C) Süregiden bulgular en az 6 ay sürer. D) Şizoafektif/duygudurum dışlanır. E) Madde/tıbbi duruma bağlı değildir. F) Otizm öyküsü varsa en az 1 ay belirgin pozitif belirti (sanrı/varsanı) yeterlidir."
+      },
+      {
+        id: "p_3", num: 3, category: "Duygudurum",
+        title: "Majör depresyon tanı kriterleri",
+        stage1: "Çıkmış Soru #3: Majör Depresif Bozukluk DSM-5 tanı kriterleri nelerdir?",
+        stage2: "A) Ardışık 2 hafta boyunca neredeyse her gün, günün büyük kısmında ≥5 belirti (en az biri depresif duygudurum veya ilgi/zevk kaybı [anhedoni] olmalı): 1. Depresif ruh hali, 2. Anhedoni, 3. Uykusuzluk/aşırı uyuma, 4. İştah/kilo değişikliği, 5. Psikomotor retardasyon/ajitasyon, 6. Düşük enerji, 7. Konsantrasyon bozukluğu, 8. Değersizlik/suçluluk, 9. Tekrarlayan ölüm/intihar düşünceleri.",
+        stage3: "B) İşlevsellikte düşüş. C) Madde veya sağlık durumuna bağlanamaz. D) Başka ruhsal bozuklukla daha iyi açıklanamaz. E) Hiçbir zaman mani veya hipomani dönemi geçirilmemiştir."
+      },
+      {
+        id: "p_4", num: 4, category: "Semiyoloji",
+        title: "Düşünce içeriği ve süreci 5'er tane örnek",
+        stage1: "Çıkmış Soru #4: Düşünce içeriği bozukluklarına ve düşünce süreci (akışı) bozukluklarına 5'er tane örnek veriniz.",
+        stage2: "Düşünce İçeriği Bozuklukları: 1. Düşünce içeriği yoksulluğu, 2. Düşünce içeriğinde artma, 3. Hezeyan (sanrı: bizar, erotomanik, grandiyöz, perseküsyon, referans, somatik, sistemli), 4. Yüklü düşünce, 5. Fobi, 6. Obsesyon.",
+        stage3: "Düşünce Süreci (Akışı) Bozuklukları: 1. Fikir uçuşması, 2. Logore (söz ishali), 3. Blokaj, 4. Mutizm, 5. Neolojizm, 6. Perseverasyon, 7. Enkoherans (sözcük salatası), 8. Çevresel/teğet konuşma."
+      },
+      {
+        id: "p_5", num: 5, category: "Yeme & Uyku",
+        title: "Hipersomnia tanı kriterleri",
+        stage1: "Çıkmış Soru #5: Aşırı Uykululuk Bozukluğu (Hipersomnia) DSM-5 tanı kriterleri nelerdir?",
+        stage2: "A) Ana uyku evresi en az 7 saat sürmesine karşın aşağıdakilerden en az biriyle giden aşırı uykululuk: 1. Aynı gün içinde yinelenen uyku evreleri veya birden uyuma, 2. Günde >9 saat dinlendirici olmayan uyku, 3. Birden uyandıktan sonra tam uyanık olamama.",
+        stage3: "B) En az 3 aydır, haftada en az 3 kez olur. C) İşlevselliği bozar. D) Başka bir uyku bozukluğu, tıbbi durum veya maddeyle açıklanamaz."
+      },
+      {
+        id: "p_6", num: 6, category: "Bedensel & Dissosiyatif",
+        title: "Dissosiyatif bozukluklar nelerdir?",
+        stage1: "Çıkmış Soru #6: DSM-5'e göre Dissosiyatif Bozukluklar nelerdir?",
+        stage2: "1. Kimlik çözülmesi bozukluğu (Dissosiyatif kimlik bozukluğu), 2. Unutkanlık çözülmesi bozukluğu (Dissosiyatif amnezi — füg ile birlikte olabilir), 3. Kendine yabancılaşma / Gerçekdışılık çözülmesi (Depersonalizasyon / Derealizasyon bozukluğu).",
+        stage3: "4. Tanımlanmış diğer bir çözülme bozukluğu (BTA Dissosiyatif bozukluk), 5. Tanımlanmamış çözülme bozukluğu."
+      },
+      {
+        id: "p_7", num: 7, category: "Alkol & Madde",
+        title: "Alkol yoksunluğu tedavisi ve relaps önleyici ilaçlar",
+        stage1: "Çıkmış Soru #7: Alkol yoksunluğu (arındırma) tedavisi nasıl yapılır ve relaps önleyici ilaçlar nelerdir?",
+        stage2: "Arındırma Tedavisi (5–7 gün): Alkolle çapraz toleransı olan benzodiazepinler (Diazepam ve Lorazepam), günlük 3000–5000 cc oral/İV sıvı desteği (klinik duruma göre), günde 100 mg Tiamin (Vit B1) tedavisi.",
+        stage3: "Relaps Önleyici İlaçlar: 1) Naltrekson (opioid reseptör antagonisti), 2) Akamprosat (NMDA antagonisti / GABA-A aktivatörü), 3) Disülfiram (aldehit dehidrogenaz inhibitörü), (+ Nalmefen)."
+      },
+      {
+        id: "p_8", num: 8, category: "Duygudurum",
+        title: "Mani dönemini artıran (tetikleyen) sebepler",
+        stage1: "Çıkmış Soru #8: Bipolar bozuklukta mani dönemini artıran/tetikleyen sebepler nelerdir?",
+        stage2: "1. Uyku (uykusuzluk/uyku düzensizliği), 2. Stres, 3. İlaçlar (Antidepresanlar, steroidler, uyarıcılar), 4. Koruyucu ilaçların kesilmesi.",
+        stage3: "5. Gebelik / postpartum dönem, 6. Alkol ve madde kullanımı, 7. Mevsimsel duygudurum dalgalanmaları."
+      },
+      {
+        id: "p_9", num: 9, category: "Çocuk Psikiyatrisi",
+        title: "DEHB dikkat eksikliği, hiperaktivite ve dürtüsellik belirtileri",
+        stage1: "Çıkmış Soru #9: DEHB'de dikkat eksikliği (ve hiperaktivite/dürtüsellik) belirtileri nelerdir?",
+        stage2: "Dikkat Eksikliği (≥6/9; >17 yaş ≥5): Ayrıntılara dikkat etmeme, dikkati sürdürme güçlüğü, söylenenleri duymama, yönergeleri takip edememe/bitirememe, düzenleme güçlüğü, uzun zihinsel çabadan kaçınma, eşya kaybetme, kolay dikkat dağılması, günlük unutkanlık.",
+        stage3: "Hiperaktivite: Kıpır kıpır olma, yerinden kalkma, koşuşturma/huzursuzluk, sessiz oynayamama, motor takılı gibi hareket, çok konuşma. Dürtüsellik: Soru bitmeden yanıt verme, sıra bekleyememe, başkalarının sözünü/oyununu bölme. (<12 yaş başlangıç, ≥6 ay, ≥2 ortam)."
+      },
+      {
+        id: "p_10", num: 10, category: "Farmakoloji",
+        title: "SSRI isimleri, etki başlama zamanı ve farmakokinetiği",
+        stage1: "Çıkmış Soru #10: SSRI ilaçlarının isimleri, etki başlama zamanı ve temel farmakokinetik özellikleri nelerdir?",
+        stage2: "İsimler (6 temel ajan): Fluoksetin, Fluvoksamin, Sertralin, Paroksetin, Sitalopram, Essitalopram. Etki Başlama Zamanı: Klinik yanıt genelde 2–4 haftada gözlenir (8 haftaya kadar uzayabilir); semptomlar düzelince en az 6 ay–1 yıl aynı dozda devam edilir.",
+        stage3: "Farmakokinetik: En uzun yarı ömür -> Fluoksetin (24–72 sa); En kısa yarı ömür -> Fluvoksamin (15 sa) ve Paroksetin (<20 sa, en yüksek protein bağlanma %99); En düşük protein bağlanma -> Essitalopram (%56, yarı ömür 32 sa)."
+      },
+      {
+        id: "p_11", num: 11, category: "Nörokognitif",
+        title: "Hafif nörokognitif bozukluk ve demans ayrımı",
+        stage1: "Çıkmış Soru #11: Hafif Nörokognitif Bozukluk ile Demans (Majör NKB) arasındaki temel farklar nelerdir?",
+        stage2: "Hafif NKB: Bilişsel alanlarda gözle görülür (1–2 SD) bozulma vardır ancak GÜNLÜK YAŞAM AKTİVİTELERİNDE BAĞIMSIZLIK BÜYÜK ÖLÇÜDE KORUNMUŞTUR. Kişi genelde unutkanlığının farkındadır; demansa dönüşme riski vardır ama herkes ilerlemez.",
+        stage3: "Demans (Majör NKB): Bilişsel bozulma daha belirgin/yaygındır (≥2 SD), günlük yaşam aktivitelerinde (yemek, giyinme, para, ilaç takibi) BAĞIMSIZLIK BOZULMUŞTUR, anosognozi (farkındalık yokluğu) yaygındır ve ilerleyici seyir gösterir."
+      },
+      {
+        id: "p_12", num: 12, category: "Psikotik",
+        title: "Şizofrenide gidişi olumsuz ve olumlu etkileyen faktörler",
+        stage1: "Çıkmış Soru #12: Şizofrenide gidişi olumsuz (kötü prognoz) ve olumlu (iyi prognoz) etkileyen faktörler nelerdir?",
+        stage2: "Olumsuz (Kötü Prognoz): Erken yaşta başlangıç, şizoid/şizotipal premorbid kişilik, sinsi-yavaş başlangıç, sık ve uzun yatışlar, negatif belirti baskınlığı, dezorganize konuşma/davranış, komorbidite, yüksek genetik yük, ailede yüksek duygu dışavurumu (EE) ve yüksek beklenti.",
+        stage3: "Olumlu (İyi Prognoz): Kadın cinsiyet, aile öyküsü yokluğu, geç ve ani başlangıç, iyi premorbid uyum, evli olma, yüksek zeka, pozitif belirti baskınlığı, kısa/az alevlenme, katatonik/paranoid tip, kırsal yaşam, erken ve düzenli tedavi, iyi aile/sosyal destek."
+      },
+      {
+        id: "p_13", num: 13, category: "Nörokognitif",
+        title: "Deliryum tedavisi (ajanlar, dozlar, yan etkiler)",
+        stage1: "Çıkmış Soru #13: Deliryum tedavisinde kullanılan farmakolojik ajanlar, dozları ve kritik yan etkileri nelerdir?",
+        stage2: "Haloperidol: 0.5–1 mg oral 2x1 (gerekirse 4–6 saatte bir, İM uygulanabilir; yan etki: EPS, QT uzaması). Risperidon: 0.5–1 mg/gün (EPS). Olanzapin: 5–10 mg/gün (metabolik sendrom; DEMANSLI HASTADA YÜKSEK MORTALİTE!). Ketiyapin: 25–150 mg/gün (yüksek sedasyon).",
+        stage3: "Benzodiazepin (Lorazepam): 0.5–3 mg/gün (solunum depresyonu, paradoksal ajitasyon; alkol/BZD yoksunluk deliryumunda etkili, diğer deliryum tablolarında KÖTÜLEŞME yapabilir!). Temel ilke: Altta yatan nedeni bulup tedavi et + güvenliği sağla."
+      },
+      {
+        id: "p_14", num: 14, category: "Çocuk Psikiyatrisi",
+        title: "Özgül öğrenme bozukluğunu tanımlayın, alt tiplerini sayın",
+        stage1: "Çıkmış Soru #14: Özgül Öğrenme Bozukluğunu (ÖÖB) tanımlayınız ve alt tiplerini sayınız.",
+        stage2: "Tanım: Normal veya normalin üstünde zeka düzeyine sahip bireylerde, okuma, yazma veya matematik alanlarında beklenenden düşük akademik performans ile karakterize nörogelişimsel bozukluklardır (yapısal sorun vardır).",
+        stage3: "Alt Tipleri: 1) Okuma Bozukluğu (Disleksi — %4), 2) Matematik Bozukluğu (Diskalküli — %1), 3) Yazılı İfade Bozukluğu (Disgrafi — %4). Beraberinde %30 DEHB görülür."
+      },
+      {
+        id: "p_15", num: 15, category: "Anksiyete & OKB",
+        title: "Yaygın anksiyete bozukluğu tanı kriterleri",
+        stage1: "Çıkmış Soru #15: Yaygın Anksiyete Bozukluğu (YAB) DSM-5 tanı kriterleri nelerdir?",
+        stage2: "A) En az 6 aylık sürenin çoğu gününde birçok olay/etkinlik hakkında aşırı kaygı ve kuruntu. B) Kuruntuları denetim altına almakta güçlük. C) ≥3/6 belirti (Çocuklarda YALNIZCA 1 belirti yeterli!): 1. Huzursuzluk/diken üstünde olma, 2. Kolay yorulma, 3. Odaklanma güçlüğü, 4. Kolay kızma, 5. Kas gerginliği, 6. Uyku bozukluğu.",
+        stage3: "D) İşlevsellikte düşme/belirgin sıkıntı. E) Madde veya hipertiroidi gibi sağlık durumuna bağlanamaz. F) Başka ruhsal bozuklukla daha iyi açıklanamaz."
+      },
+      {
+        id: "p_16", num: 16, category: "Kişilik",
+        title: "Kişilik bozukluklarını kümelere göre sayınız",
+        stage1: "Çıkmış Soru #16: DSM-5'e göre Kişilik Bozukluklarını kümelerine ayırarak sayınız.",
+        stage2: "A Kümesi (Tuhaf/Eksantrik): Paranoid, Şizoid, Şizotipal KB. B Kümesi (Dramatik/Dürtüsel): Antisosyal, Narsistik, Histriyonik, Borderline KB.",
+        stage3: "C Kümesi (Kaygılı/Korkulu): Çekingen, Bağımlı, Obsesif-Kompulsif KB. (Toplam 10 kişilik bozukluğu)."
+      },
+      {
+        id: "p_17", num: 17, category: "Acil Psikiyatri",
+        title: "Konversiyon nöbeti ve epileptik nöbet farkı",
+        stage1: "Çıkmış Soru #17: Konversiyon nöbeti (PEON) ile Epileptik nöbet arasındaki temel farklar nelerdir?",
+        stage2: "Epilepsi: Aura var, beklenmedik anda/uykuda olabilir, yaralanma/dil ısırma/idrar-gaita kaçırma var, ritmik tonik-klonik, tam bilinç kaybı, Babinski+, 1–2 dk sürer, post-iktal bilinç sislenmesi, EEG bozuk, post-iktal prolaktin/laktat↑.",
+        stage3: "Konversiyon Nöbeti: Aura yok, stresle tetiklenir, yaralanma/dil ısırma/inkontinans yok, düzensiz sıçramalar, tam bilinç kaybı yok (konuşulanı duyar), patolojik refleks yok/kornea normal, 10–15 dk veya saatler sürer, ağlayarak/hıçkırarak uyanır, EEG normal."
+      },
+      {
+        id: "p_18", num: 18, category: "Farmakoloji",
+        title: "D/Y Sorusu (Duygudurum Düzenleyicileri Zenginleştirilmiş)",
+        stage1: "Çıkmış Soru #18: Kaynak notta 'D/Y sorusu' başlığı yer almaktadır. Notun 6. sayfasındaki 7 kritik Duygudurum Düzenleyicileri Doğru/Yanlış maddesini yanıtlayınız.",
+        stage2: "1) Lityum hedef kan düzeyi: 0.8–1 mEq/L. 2) Valproik asit kan düzeyi: 80–100 mg/dL. 3) Titreme yapanlar: Lityum ve Valproat. 4) Stevens-Johnson Sendromu yapanlar: Lamotrijin ve Valproat.",
+        stage3: "5) PCOS yapan: Valproat (VPA). 6) Etkisi 6–8 saat sonra başlayan: Lityum. 7) Antiepileptik olmayan: Lityum (epileptik nöbet yapar). (Not: PDF'de 18. soru başlığı altında metin boş olduğundan 6. sayfadaki D/Y bölümüyle zenginleştirilmiştir)."
+      },
+      {
+        id: "p_19", num: 19, category: "Adli & Etik",
+        title: "Ceza sorumluluğu değerlendirmesinde en önemli 2 şey",
+        stage1: "Çıkmış Soru #19: Adli psikiyatride ceza sorumluluğunun değerlendirilmesinde en önemli 2 yetenek nedir?",
+        stage2: "1) Algılama yeteneği (fiilin hukuki anlam ve sonuçlarını algılama), 2) Davranışlarını yönlendirme (İrade) yeteneği.",
+        stage3: "İlgili Kanun: TCK 32. madde (akıl hastalığı nedeniyle bu iki yetenek tam bozuksa ceza verilmez [32/1], önemli ölçüde azalmışsa ceza indirilir [32/2])."
+      },
+      {
+        id: "p_20", num: 20, category: "Adli & Etik",
+        title: "Cinsel işlev bozukluğu ve cinsel sorun farkı",
+        stage1: "Çıkmış Soru #20: Cinsel İşlev Bozukluğu (CİB) ile Cinsel Sorun arasındaki farklar nelerdir?",
+        stage2: "Cinsel İşlev Bozukluğu (CİB): DSM-5'te yer alan klinik tanıdır; istek, uyarılma, orgazm veya ağrı süreçlerinde ≥6 ay süren (etkinliklerin %75–100'ünde) sürekli/belirgin işlev kaybı ve sıkıntı vardır; tıbbi/psikoterapötik uzman müdahalesi gerekir (örn. ED, vajinismus, erken boşalma).",
+        stage3: "Cinsel Sorun: Daha genel bir terimdir, mutlaka klinik tanı gerektirmez; geçici olabilir (stres, yorgunluk, performans kaygısı, iletişim sorunu, bilgi eksikliği) ve eğitim/danışmanlık/yaşam tarzı değişikliğiyle çözülebilir."
+      },
+      {
+        id: "p_21", num: 21, category: "Alkol & Madde",
+        title: "Alkol intoksikasyonu tedavisi",
+        stage1: "Çıkmış Soru #21: Akut alkol intoksikasyonunda acil değerlendirme ve tedavi yaklaşımı nedir?",
+        stage2: "Tıbbi acildir! Kafa/diğer travmalar, vital bulgular, bilinç düzeyi, kan alkol düzeyi ve ek madde kullanımı araştırılır; nörolojik/enfeksiyöz/metabolik tablolar dışlanır. Solunum depresyonu ve aspirasyon önlenir (ventilasyon).",
+        stage3: "Tedavi: İV sıvı replasmanı + %10 dekstroz çözeltisi + ek TİAMİN desteği + polivitamin/folat + hipoglisemi ve hipomagnezeminin düzeltilmesi. Ajitasyonda Haloperidol; 2 saatten sonra kömür/lavaj etkisizdir; ağır olguda diyaliz gerekebilir."
+      },
+      {
+        id: "p_22", num: 22, category: "Anksiyete & OKB",
+        title: "Panik bozukluk tanı, ayırıcı tanı ve hayatı nasıl etkiler?",
+        stage1: "Çıkmış Soru #22: Panik Bozukluk DSM-5 tanı kriterleri, ayırıcı tanısı ve hastanın hayatını nasıl etkilediği nedir?",
+        stage2: "A) Yineleyen beklenmedik panik atakları (dakikalar içinde doruğa ulaşan ≥4/13 belirti: çarpıntı, terleme, titreme, nefes darlığı, tıkanma, göğüs ağrısı, bulantı, baş dönmesi, üşüme/ateş, uyuşma, gerçekdışılık, çıldırma korkusu, ölüm korkusu). B) En az 1 ataktan sonra ≥1 ay yeni atak kaygısı veya uyum bozucu kaçınma.",
+        stage3: "Ayırıcı Tanı: Tıbbi nedenler (hipertiroidi, kalp hastalıkları), alkol/madde/ilaçlar, depresyon ve diğer anksiyete bozuklukları. Hayata Etkisi: Beklenti anksiyetesi nedeniyle spordan/yalnız çıkmaktan kaçınma, agorafobi gelişimi, iş/sosyal işlevsellikte ciddi düşüş ve sık acil başvuruları."
+      },
+      {
+        id: "p_23", num: 23, category: "Psikotik",
+        title: "Psikoz tanımı ve özellikleri",
+        stage1: "Çıkmış Soru #23: Psikoz nedir, nasıl tanımlanır ve başlıca klinik özellikleri nelerdir?",
+        stage2: "Tanım: Farklı nedenlerle (psikiyatrik, nörolojik, intoksikasyon, metabolik vb.) GERÇEĞİ DEĞERLENDİRME YETİSİNİN BOZULDUĞU / KAYBOLDUĞU klinik tablodur.",
+        stage3: "Özellikleri: Sanrı (hezeyan), varsanı (halüsinasyon), dağınık (dezorganize) düşünce/konuşma, dezorganize davranış ve katatoni gibi belirtilerle seyredebilir."
+      },
+      {
+        id: "p_24", num: 24, category: "Travma & Stres",
+        title: "Akut stres bozukluğu ve uyum bozukluğu farkı ve tedavisi",
+        stage1: "Çıkmış Soru #24: Akut Stres Bozukluğu ile Uyum Bozukluğu arasındaki farklar ve tedavileri nelerdir?",
+        stage2: "Farklar: ASB'de olay travmatik/hayatı tehdit edicidir, travmadan 3 gün–1 ay arasında sürer (>1 ay -> TSSB), flashback/dissosiyasyon/korku ön plandadır ve klinik daha ağırdır. Uyum Bozukluğunda olay hayatı tehdit etmeyen stresördür, ilk 3 ayda başlar, kaygı/depresif duygudurum görülür ve stresör bitince 6 ayda düzelir.",
+        stage3: "Tedavi: ASB -> Travma odaklı psikoterapi ilk seçenek (BDT, EMDR, destekleyici), gerekirse kısa süreli SSRI/anksiyolitik. Uyum Bozukluğu -> Psikoterapi temel tedavidir (BDT, problem çözme, destekleyici), gerekirse kısa süreli SSRI/anksiyolitik."
+      },
+      {
+        id: "p_25", num: 25, category: "Kişilik",
+        title: "Paranoid kişilik bozukluğu tanı kriterleri ve ayırıcı tanı",
+        stage1: "Çıkmış Soru #25: Paranoid Kişilik Bozukluğu tanı kriterleri (N≥4) ve ayırıcı tanısı nelerdir?",
+        stage2: "Başkalarının davranışlarını kötü niyetli yorumlayıp sürekli güvensizlik/kuşkuculuk (≥4/7): 1. Sömürüldüğü/aldatıldığı/zarar gördüğü kuşkusu, 2. Dost/iş arkadaşlarının bağlılığından yersiz kuşku, 3. Sır vermeme, 4. Sıradan sözlerden aşağılanma/gözdağı çıkarma, 5. Sürekli kin besleme, 6. İtibarına saldırıldığı yargısıyla öfkeli karşı saldırı, 7. Eşinin sadakatsizliğinden haksız kuşku.",
+        stage3: "Ayırıcı Tanı: Narsistik KB, Şizoid KB, Şizotipal KB, Sanrısal Bozukluk (perseküsyon tipi) ve Paranoid Şizofreni."
+      },
+      {
+        id: "p_26", num: 26, category: "Çocuk Psikiyatrisi",
+        title: "Bebeklik ve erken çocuklukta sık görülen psikiyatrik hastalıklar",
+        stage1: "Çıkmış Soru #26: Bebeklik, erken çocukluk ve diğer yaş dönemlerinde en sık görülen psikiyatrik hastalıklar nelerdir?",
+        stage2: "Bebeklik (0–1 yaş): İç regülasyon sorunları, uyku bozuklukları, yeme-yedirme bozuklukları. Erken Çocukluk (1–3 yaş): Gelişimsel sorunlar, Otizm Spektrum Bozukluğu, DEHB.",
+        stage3: "Diğer Dönemler: Okul dönemi (6–12) -> Anksiyete boz., Davranım boz., DEHB. Ergen (12–18) -> Anksiyete boz., Depresyon, Davranım boz. Erişkin -> Anksiyete boz., Depresyon, Alkol-Madde."
+      },
+      {
+        id: "p_27", num: 27, category: "Nörokognitif",
+        title: "Deliryum belirtileri ve DSM-5 tanı kriterleri",
+        stage1: "Çıkmış Soru #27: Deliryumun klinik belirtileri ve DSM-5 tanı kriterleri (A–E) nelerdir?",
+        stage2: "Belirtiler: Bilinç bozukluğu, oryantasyon kaybı, algı bozukluğu (görsel varsanı), bellek bozukluğu, düşünce/konuşma bozukluğu, gün içinde dalgalanma. DSM-5: A) Dikkat (yönlendirme/odaklama/sürdürme) ve farkındalık bozukluğu. B) Saatler–birkaç gün içinde gelişir ve gün içinde dalgalanır.",
+        stage3: "C) Bilişte ek bozukluk (bellek, yönelim, dil, görsel-uzamsal, algı). D) Önceden var olan nörobilişsel bozuklukla/komayla açıklanamaz. E) Tıbbi durum, madde intoksikasyonu/yoksunluğu veya toksine bağlı olduğuna dair kanıt vardır."
+      },
+      {
+        id: "p_28", num: 28, category: "Çocuk Psikiyatrisi",
+        title: "Mental retardasyon genetik etiyolojisi",
+        stage1: "Çıkmış Soru #28: Mental Retardasyonun (Zihinsel Yetersizlik) genetik etiyolojisinde hangi hastalıklar vardır?",
+        stage2: "Temel Genetik Sendromlar: Down sendromu (Trizomi 21), Frajil X sendromu, Klinefelter sendromu (47,XXY), Turner sendromu (45,X); ayrıca Edwards (Trizomi 18), Patau (Trizomi 13), Rett, Angelman, Prader-Willi sendromları ve metabolik hastalıklar (Fenilketonüri, MPS, Lesch-Nyhan, Niemann-Pick).",
+        stage3: "Gebelik/Prenatal Nedenler: Fetal Alkol Spektrum Bozukluğu, TORCH/Rubella enfeksiyonları, kurşun ve cıva maruziyeti."
+      },
+      {
+        id: "p_29", num: 29, category: "Çocuk Psikiyatrisi",
+        title: "Zeka seviyesi sınıflandırması ve yaşamları nasıl olur?",
+        stage1: "Çıkmış Soru #29: Zeka seviyesi (IQ) sınıflandırmasını yapınız ve Hafif MR bireylerin yaşamları nasıl olur?",
+        stage2: "Sınıflandırma: Normal IQ ~100; Hafif MR: IQ 55–70 (eğitilebilir, %85); Orta MR: IQ 40–55 (öğretilebilir, %10); Ağır MR: IQ 25–40 (bazıları öğretilebilir); İleri derecede ağır MR: IQ <25 (bakım gerekli).",
+        stage3: "Hafif MR Yaşamı: Eğitimle ~6. sınıf seviyesine gelebilirler ancak sosyal ilişkileri zayıftır, yaşıtlarıyla arkadaşlık kurmada zorlanırlar, dil/iletişimleri yaşına göre geri kalabilir, duygu/davranış kontrolünde zorlanırlar ve başkaları tarafından suistimale açıktırlar."
+      },
+      {
+        id: "p_30", num: 30, category: "Farmakoloji",
+        title: "Duygudurum düzenleyici ilaçlar ve özellikleri",
+        stage1: "Çıkmış Soru #30: Duygudurum düzenleyici ilaçlar nelerdir ve temel özellikleri nedir?",
+        stage2: "İlaçlar: Lityum, Valproat (Valproik asit), Karbamazepin, Lamotrijin, Okskarbazepin, Gabapentin, Topiramat (son ikisinin kanıtı zayıf).",
+        stage3: "Özet: Lityum (0.8–1 mEq, böbrekten atılır, intiharı azaltır, nefrojenik DI/tiroid/Ebstein), Valproat (80–100 mg/dL, PCOS/fatal hepatit/SJS), Karbamazepin (lökopeni, ilaç etkileşimi), Lamotrijin (bipolar depresyon, SJS)."
+      },
+      {
+        id: "p_31", num: 31, category: "Anksiyete & OKB",
+        title: "Anksiyete bozuklukları nelerdir?",
+        stage1: "Çıkmış Soru #31: DSM-5'e göre Anksiyete Bozuklukları başlığı altındaki bozuklukları sayınız.",
+        stage2: "1. Ayrılma kaygısı bozukluğu, 2. Seçici konuşmazlık (mutizm), 3. Özgül fobi, 4. Toplumsal kaygı bozukluğu (sosyal fobi), 5. Panik bozukluğu, 6. Agorafobi, 7. Yaygın kaygı (anksiyete) bozukluğu.",
+        stage3: "8. Maddenin/ilacın yol açtığı kaygı bozukluğu, 9. Başka bir sağlık durumuna bağlı kaygı bozukluğu, 10. Tanımlanmış diğer kaygı bozukluğu, 11. Tanımlanmamış kaygı bozukluğu."
+      },
+      {
+        id: "p_32", num: 32, category: "Semiyoloji",
+        title: "Sanrı nedir? 5 alt tipini söyleyip örneklendiriniz",
+        stage1: "Çıkmış Soru #32: Sanrı (hezeyan) nedir, tanımlayınız ve 5 alt tipini örneklendirerek sayınız.",
+        stage2: "Tanım: Başka hemen herkesin inancına bakılmaksızın sürdürülen, tersine dair açık kanıtlar olmasına rağmen değiştirilemeyen, dış gerçeklikten yanlış anlamlar çıkarmaya dayalı yanlış inançtır (düşünce içeriği bozukluğudur).",
+        stage3: "5 Alt Tip: 1) Erotomanik (yüksek konumdaki birinin kendine aşık olduğu), 2) Grandiyöz (çok güçlü/kutsal/ünlü kişiyle özel ilişkisi olduğu), 3) Perseküsyon (takip edildiği, komplo kurulduğu, aldatıldığı), 4) Referans (çevredeki olayların/TV'nin kendine özel mesaj verdiği), 5) Somatik (vücudunun görünümü veya işleviyle ilgili: 'midem çürüdü')."
+      },
+      {
+        id: "p_33", num: 33, category: "Anksiyete & OKB",
+        title: "OKB vakası: tanı, obsesyon/kompulsiyon tipleri ve tedavisi",
+        stage1: "Çıkmış Soru #33: OKB tanı kriterleri, obsesyon ve kompulsiyon tipleri ile tedavisi nedir?",
+        stage2: "Tanı: Obsesyonlar (istemsiz, sıkıntı veren yineleyici düşünce/itki/imgeler; kişi baskılamaya çalışır) ve/veya Kompulsiyonlar (sıkıntıyı azaltmak için yapılan yineleyici davranış veya zihinsel eylemler) -> günde >1 saat alır veya işlevselliği bozar. Tipler: Bulaşma/yıkama, kuşku/kontrol, simetri/düzen, agresif/cinsel/dinsel, sayma/dua etme.",
+        stage3: "Tedavi: İlk sıra Farmakoterapi -> Yüksek doz SSRI ve Klomipramin (TSA); Psikoterapi -> Bilişsel Davranışçı Terapi (Maruz Bırakma ve Tepki Engelleme [ERP]), destekleyici terapi ve dirençli olgularda ilaç dışı biyolojik uygulamalar."
+      },
+      {
+        id: "p_34", num: 34, category: "Alkol & Madde",
+        title: "Madde kullanım bozukluğu kriterlerinden 5 tane sayınız",
+        stage1: "Çıkmış Soru #34: DSM-5 Madde Kullanım Bozukluğu tanı kriterlerinden en az 5 tanesini (4 ana başlığıyla) sayınız.",
+        stage2: "12 ayda ≥2/11 kriter. Kontrol Kaybı: (1) İstendiğinden fazla/uzun alma, (2) Bırakma çabalarının sonuçsuz kalması, (3) Elde etme/kullanmaya çok zaman harcama, (4) Şiddetli istek (craving). Sosyal Sorunlar: (5) İş/okul/ev yükümlülüklerini aksatma, (6) Kişilerarası sorunlara rağmen sürdürme, (7) Etkinlikleri bırakma.",
+        stage3: "Riskli Kullanım: (8) Tehlikeli durumlarda kullanma, (9) Bedensel/ruhsal soruna rağmen sürdürme. Farmakolojik Kriterler: (10) Tolerans gelişimi, (11) Yoksunluk gelişimi."
+      },
+      {
+        id: "p_35", num: 35, category: "Farmakoloji",
+        title: "Antipsikotiklerin endikasyonları nelerdir?",
+        stage1: "Çıkmış Soru #35: Antipsikotik ilaçların klinik endikasyonları nelerdir?",
+        stage2: "Psikotik & Affektif: Şizofreni, şizofreniform bozukluk, kısa reaktif psikoz, paranoid/sanrısal bozukluk, psikotik belirti gösteren affektif bozukluklar, manik atak, dirençli anksiyete ve depresyon.",
+        stage3: "Diğer Endikasyonlar: Tik bozuklukları ve Tourette sendromu, deliryum, demans (davranışsal belirtiler), mental retardasyon (ajitasyon), dürtü kontrol bozuklukları, bulantı-kusma-hıçkırık."
+      },
+      {
+        id: "p_36", num: 36, category: "Farmakoloji",
+        title: "Lityum intoksikasyon belirtileri nelerdir?",
+        stage1: "Çıkmış Soru #36: Lityum intoksikasyonunun başlangıç, ileri dönem ve son dönem belirtileri nelerdir?",
+        stage2: "Başlangıç Belirtileri: Konuşma bozukluğu (dizartri/geveleme), ataksi (serebellar), tremor, kusma, ishal.",
+        stage3: "Zaman İçinde: Bilinç bulanıklığı, nöromüsküler irritabilite (fasikülasyonlar, miyoklonus), distoni, DTR'lerde ve kas tonusunda artma, epileptik nöbetler. Sonuç: Koma ve ölüm. (Tedavi: Lityumu kes, İV NaCl, gerekirse hemodiyaliz)."
+      },
+      {
+        id: "p_37", num: 37, category: "Yeme & Uyku",
+        title: "İnsomnia tanı kriterleri nelerdir?",
+        stage1: "Çıkmış Soru #37: Uykusuzluk Bozukluğu (İnsomnia) DSM-5 tanı kriterleri nelerdir?",
+        stage2: "A) Başlıca yakınma olarak aşağıdakilerden en az biri: 1. Uykuyu başlatmakta güçlük, 2. Uykuyu sürdürmede güçlük, 3. Sabah erken uyanma ve sonrası uyuyamama.",
+        stage3: "B) İşlevselliği bozar. C) Haftada en az 3 gece olur. D) En az 3 aydır vardır. E) Başka bir uyku bozukluğu, tıbbi durum veya maddeyle açıklanamaz."
+      },
+      {
+        id: "p_38", num: 38, category: "Çocuk Psikiyatrisi",
+        title: "Tourette sendromu tanısı, tedavisi ve ayırıcı tanısı",
+        stage1: "Çıkmış Soru #38: Tourette Sendromunun tanı kriterleri, tedavisi ve ayırıcı tanısı nedir?",
+        stage2: "Tanı: Hem motor hem vokal tiklerin varlığı, tiklerin 1 yıldan uzun süredir var olması ve 18 yaşından önce başlaması.",
+        stage3: "Tedavi: Davranışçı terapiler + ilaç tedavileri (özellikle antipsikotikler). Ayırıcı Tanı: Gelip geçici tik bozukluğu (<12 ay), Kronik motor veya kronik vokal tik bozukluğu (>12 ay, tek tip)."
+      },
+      {
+        id: "p_39", num: 39, category: "Çocuk Psikiyatrisi",
+        title: "Erikson'un psikososyal gelişim evreleri ve yaş aralıkları",
+        stage1: "Çıkmış Soru #39: Erikson'un 8 psikososyal gelişim evresini, yaş aralıklarını ve temel güçlerini sayınız.",
+        stage2: "1) 0–1.5 yaş: Temel Güven – Güvensizlik (Umut). 2) 1.5–3 yaş: Özerklik – Utanç ve Şüphe (İrade). 3) 3–5 yaş: Girişim – Suçluluk (Amaç). 4) 6–12 yaş: Üreticilik – Aşağılık Duygusu (Yeterlilik).",
+        stage3: "5) 12–20 yaş: Kimlik – Kimlik Karmaşası (Sadakat). 6) 20–40 yaş: Yakınlık – Yalnızlık (Sevgi). 7) 40–60 yaş: Üretkenlik – Durgunluk (Bakım). 8) 60+ yaş: Benlik Bütünlüğü – Umutsuzluk (Bilgelik)."
+      }
+    ];
+
+    // Tag Set 1 cards with set: 'set1' without modifying original array items' content
+    CARDS.forEach((c) => { c.set = "set1"; });
+    PAST_QUESTIONS.forEach((p) => { p.set = "past"; p.type = "past"; });
+
+    const ALL_POOL = [...CARDS, ...SET2_CARDS, ...PAST_QUESTIONS];
+
     const TYPES = [
       { id: "all", label: "Tüm Tipler" },
       { id: "vaka", label: "Klinik Vaka" },
@@ -1106,18 +1800,20 @@
     const THEME_KEY = "psikiyatri_sozlu_64_theme";
 
     let state = {
-      tab: "board", // 'board' | 'flashcard' | 'tables' | 'archive'
+      tab: "board", // 'board' | 'flashcard' | 'past' | 'tables' | 'archive'
       surpriseMode: false,
       ratings: loadRatings(),
-      // Board 0-40 mapping (array of 41 card IDs)
+      // Board state
+      boardSource: "set1", // 'set1' | 'set2' | 'past' | 'all'
       boardCardIds: CARDS.slice(0, 41).map((c) => c.id),
       isClassicSet: true,
       // Board modal card state
-      modalSlotIndex: null, // 0..40
+      modalSlotIndex: null,
       modalCardId: null,
       modalStage: 1,
       isDrawing: false,
       // Filtered flashcard state
+      fcSource: "set1", // 'set1' | 'set2' | 'both'
       filterType: "all",
       filterCategory: "Tümü",
       filterStatus: "all",
@@ -1125,6 +1821,14 @@
       filteredDeck: [],
       fcIndex: 0,
       fcStage: 1,
+      // Past questions tab state
+      pastMode: "flashcard", // 'flashcard' | 'list'
+      pastShuffle: false,
+      pastDeck: [...PAST_QUESTIONS],
+      pastIndex: 0,
+      pastStage: 1,
+      // Archive filter
+      archiveSet: "all",
       // Stopwatch
       timerSeconds: 0,
       timerInterval: null
@@ -1166,10 +1870,22 @@
 
     // ================= HELPERS =================
     function getCardById(id) {
-      return CARDS.find((c) => c.id === id);
+      return ALL_POOL.find((c) => c.id === id);
     }
 
     function getTypeMeta(type) {
+      if (type === "past") {
+        return {
+          badge: "bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300",
+          short: "ÇIKMIŞ",
+          label: "Çıkmış Sözlü Sorusu",
+          s1Title: "Çıkmış Sözlü Sorusu",
+          s2Title: "Temel Cevap / Tanı Kriterleri",
+          s3Title: "Detay, Tedavi & Püf Noktalar",
+          btn1: "Temel Cevabı Göster",
+          btn2: "Detay & Tedaviyi Göster"
+        };
+      }
       if (type === "vaka") {
         return {
           badge: "bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300",
@@ -1218,39 +1934,59 @@
       state.tab = tab;
       closeCardModal();
 
-      ["board", "flashcard", "tables", "archive"].forEach((t) => {
+      ["board", "flashcard", "past", "tables", "archive"].forEach((t) => {
         const btn = document.getElementById(`tab-${t}`);
         const view = document.getElementById(`view-${t}`);
+        if (!btn || !view) return;
         if (t === tab) {
-          btn.className = "px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition-all";
+          btn.className = "px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition-all";
           view.classList.remove("hidden");
         } else {
-          btn.className = "px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all";
+          btn.className = "px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all";
           view.classList.add("hidden");
         }
       });
 
-      if (tab === "board") renderBoard();
-      if (tab === "flashcard") rebuildFilteredDeck(false);
-      if (tab === "archive") renderArchive();
+      renderStats();
+      if (tab === "board") { updateBoardSourcePills(); renderBoard(); }
+      if (tab === "flashcard") { updateFcSourcePills(); rebuildFilteredDeck(false); }
+      if (tab === "past") { renderPastTab(); }
+      if (tab === "archive") { updateArchivePills(); renderArchive(); }
     }
 
     // ================= STATS =================
+    function getActiveStatsPool() {
+      if (state.tab === "past") return { list: PAST_QUESTIONS, label: "Çıkmış Sorular: 39 Kart" };
+      if (state.tab === "board") {
+        if (state.boardSource === "set1") return { list: CARDS, label: "Set 1 (Master): 64 Kart" };
+        if (state.boardSource === "set2") return { list: SET2_CARDS, label: "Set 2 (Sözlü Odaklı): 32 Kart" };
+        if (state.boardSource === "past") return { list: PAST_QUESTIONS, label: "Çıkmış Sorular: 39 Kart" };
+      }
+      if (state.tab === "flashcard") {
+        if (state.fcSource === "set1") return { list: CARDS, label: "Set 1 (Master): 64 Kart" };
+        if (state.fcSource === "set2") return { list: SET2_CARDS, label: "Set 2 (Sözlü Odaklı): 32 Kart" };
+        return { list: [...CARDS, ...SET2_CARDS], label: "Set 1 + Set 2: 96 Kart" };
+      }
+      return { list: ALL_POOL, label: `Toplam Havuz: ${ALL_POOL.length} Kart` };
+    }
+
     function renderStats() {
+      const { list, label } = getActiveStatsPool();
       let mastered = 0, partial = 0, review = 0;
-      CARDS.forEach((c) => {
+      list.forEach((c) => {
         const r = state.ratings[c.id];
         if (r === "mastered") mastered++;
         else if (r === "partial") partial++;
         else if (r === "review") review++;
       });
-      const total = CARDS.length;
-      const remaining = total - mastered - partial - review;
+      const total = list.length || 1;
+      const remaining = list.length - mastered - partial - review;
 
       document.getElementById("stat-mastered").textContent = mastered;
       document.getElementById("stat-partial").textContent = partial;
       document.getElementById("stat-review").textContent = review;
       document.getElementById("stat-remaining").textContent = remaining;
+      document.getElementById("stat-scope-label").textContent = label;
 
       document.getElementById("bar-mastered").style.width = `${(mastered / total) * 100}%`;
       document.getElementById("bar-partial").style.width = `${(partial / total) * 100}%`;
@@ -1258,29 +1994,63 @@
     }
 
     // ================= BOARD (0-40) =================
+    function updateBoardSourcePills() {
+      ["set1", "set2", "past", "all"].forEach((s) => {
+        const el = document.getElementById(`bsrc-${s}`);
+        if (!el) return;
+        el.className = state.boardSource === s
+          ? "px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm transition-all"
+          : "px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all";
+      });
+    }
+
+    function setBoardSource(src) {
+      state.boardSource = src;
+      updateBoardSourcePills();
+      if (src === "set1") {
+        state.boardCardIds = CARDS.slice(0, 41).map((c) => c.id);
+        document.getElementById("board-set-label").textContent = "Aktif Set: Set 1 — Klasik 0–40 Seti (64 Karttan İlk 41 Kart)";
+      } else if (src === "set2") {
+        state.boardCardIds = SET2_CARDS.map((c) => c.id);
+        document.getElementById("board-set-label").textContent = "Aktif Set: Set 2 — Sözlü Odaklı Yeni Set (32 Kart: 0–31)";
+      } else if (src === "past") {
+        state.boardCardIds = PAST_QUESTIONS.map((c) => c.id);
+        document.getElementById("board-set-label").textContent = "Aktif Set: Çıkmış Sözlü Soruları (1–39 Arası 39 Soru)";
+      } else {
+        state.boardCardIds = [...ALL_POOL].sort(() => Math.random() - 0.5).slice(0, 41).map((c) => c.id);
+        document.getElementById("board-set-label").textContent = "Aktif Set: Tüm Setler Karışık (135 Karttan Rastgele 41 Kart)";
+      }
+      renderStats();
+      renderBoard();
+    }
+
     function toggleSurpriseMode() {
       state.surpriseMode = document.getElementById("toggle-surprise").checked;
       renderBoard();
     }
 
     function shuffleBoardSet() {
-      const shuffled = [...CARDS].sort(() => Math.random() - 0.5).slice(0, 41);
-      state.boardCardIds = shuffled.map((c) => c.id);
-      state.isClassicSet = false;
-      document.getElementById("board-set-label").textContent = "Aktif Set: Karışık 0–40 Seti (64 Karttan Rastgele 41 Kart)";
+      let pool = CARDS;
+      let count = 41;
+      let desc = "Set 1 Karışık (64 Karttan 41 Kart)";
+      if (state.boardSource === "set2") { pool = SET2_CARDS; count = SET2_CARDS.length; desc = "Set 2 Karışık (32 Kart)"; }
+      else if (state.boardSource === "past") { pool = PAST_QUESTIONS; count = PAST_QUESTIONS.length; desc = "Çıkmış Sorular Karışık (39 Soru)"; }
+      else if (state.boardSource === "all") { pool = ALL_POOL; count = 41; desc = "Tüm Setler Karışık (135 Karttan 41 Kart)"; }
+
+      state.boardCardIds = [...pool].sort(() => Math.random() - 0.5).slice(0, count).map((c) => c.id);
+      document.getElementById("board-set-label").textContent = `Aktif Set: ${desc}`;
       renderBoard();
     }
 
     function setClassicBoardSet() {
-      state.boardCardIds = CARDS.slice(0, 41).map((c) => c.id);
-      state.isClassicSet = true;
-      document.getElementById("board-set-label").textContent = "Aktif Set: Klasik 0–40 Seti (İlk 41 Kart)";
-      renderBoard();
+      setBoardSource("set1");
     }
 
     function renderBoard() {
       const grid = document.getElementById("board-grid");
-      grid.innerHTML = state.boardCardIds.map((cardId, slotNum) => {
+      const isPastBoard = state.boardSource === "past";
+      grid.innerHTML = state.boardCardIds.map((cardId, idx) => {
+        const displayNum = isPastBoard ? idx + 1 : idx;
         const c = getCardById(cardId);
         const r = state.ratings[c.id];
         const meta = getTypeMeta(c.type);
@@ -1303,8 +2073,8 @@
           : `<span class="mt-1 px-1.5 py-0.5 rounded text-[10px] font-bold leading-none ${meta.badge}">${meta.short}</span>`;
 
         return `
-          <button id="tile-${slotNum}" onclick="openCardModal(${slotNum})" class="relative flex flex-col items-center justify-center py-3.5 px-2 rounded-2xl border transition-all duration-150 cursor-pointer shadow-sm ${tileStyle}">
-            <span class="text-xl sm:text-2xl font-extrabold tracking-tight ${numColor}">${slotNum}</span>
+          <button id="tile-${idx}" onclick="openCardModal(${idx})" class="relative flex flex-col items-center justify-center py-3.5 px-2 rounded-2xl border transition-all duration-150 cursor-pointer shadow-sm ${tileStyle}">
+            <span class="text-xl sm:text-2xl font-extrabold tracking-tight ${numColor}">${displayNum}</span>
             ${typePill}
           </button>
         `;
@@ -1316,12 +2086,12 @@
       closeCardModal();
       if (state.tab !== "board") setTab("board");
 
-      // Prefer unseen slots on current 0-40 board; fallback to all 41
+      const len = state.boardCardIds.length;
       const unseenSlots = [];
       state.boardCardIds.forEach((cid, idx) => {
         if (!state.ratings[cid]) unseenSlots.push(idx);
       });
-      const pool = unseenSlots.length > 0 ? unseenSlots : Array.from({ length: 41 }, (_, i) => i);
+      const pool = unseenSlots.length > 0 ? unseenSlots : Array.from({ length: len }, (_, i) => i);
       const targetSlot = pool[Math.floor(Math.random() * pool.length)];
 
       state.isDrawing = true;
@@ -1335,7 +2105,7 @@
           if (prevEl) prevEl.classList.remove("slot-active");
         }
 
-        const pickSlot = steps === totalSteps ? targetSlot : Math.floor(Math.random() * 41);
+        const pickSlot = steps === totalSteps ? targetSlot : Math.floor(Math.random() * len);
         const el = document.getElementById(`tile-${pickSlot}`);
         if (el) el.classList.add("slot-active");
         prevSlot = pickSlot;
@@ -1352,12 +2122,13 @@
       }, 60);
     }
 
-    // ================= CARD RENDERER (SHARED FOR MODAL & FLASHCARD) =================
+    // ================= CARD RENDERER (SHARED FOR MODAL, FLASHCARD & PAST) =================
     function buildCardHTML(card, stage, context, badgeNumber, counterText) {
       const meta = getTypeMeta(card.type);
       const rBadge = getRatingBadge(state.ratings[card.id]);
-      const advanceFn = context === "modal" ? "advanceModalStage()" : "advanceFcStage()";
-      const rateFn = context === "modal" ? "rateModalCard" : "rateFcCard";
+      const advanceFn = context === "modal" ? "advanceModalStage()" : context === "past" ? "advancePastStage()" : "advanceFcStage()";
+      const rateFn = context === "modal" ? "rateModalCard" : context === "past" ? "ratePastCard" : "rateFcCard";
+      const setLabel = card.set === "set1" ? "Set 1" : card.set === "set2" ? "Set 2" : "Çıkmış";
 
       return `
         <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
@@ -1366,6 +2137,9 @@
             <div class="flex flex-wrap items-center gap-2">
               <span class="min-w-[2rem] h-8 px-2 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shadow-sm">
                 ${badgeNumber}
+              </span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">
+                ${setLabel}
               </span>
               <span class="px-2.5 py-1 rounded-full text-xs font-bold ${meta.badge}">
                 ${meta.label}
@@ -1471,12 +2245,13 @@
       if (state.modalCardId === null) return;
       const card = getCardById(state.modalCardId);
       if (!card) return;
+      const dispNum = state.boardSource === "past" ? state.modalSlotIndex + 1 : state.modalSlotIndex;
       document.getElementById("modal-card-host").innerHTML = buildCardHTML(
         card,
         state.modalStage,
         "modal",
-        state.modalSlotIndex,
-        `Tahta #${state.modalSlotIndex} (Kart ${card.id})`
+        dispNum,
+        `Tahta #${dispNum}`
       );
     }
 
@@ -1497,6 +2272,23 @@
     }
 
     // ================= FILTERED FLASHCARD LOGIC =================
+    function updateFcSourcePills() {
+      ["set1", "set2", "both"].forEach((s) => {
+        const el = document.getElementById(`fcsrc-${s}`);
+        if (!el) return;
+        el.className = state.fcSource === s
+          ? "px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm transition-all"
+          : "px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all";
+      });
+    }
+
+    function setFcSource(src) {
+      state.fcSource = src;
+      updateFcSourcePills();
+      renderStats();
+      rebuildFilteredDeck(true);
+    }
+
     function renderFilterControls() {
       document.getElementById("filter-types").innerHTML = TYPES.map((t) => {
         const active = state.filterType === t.id;
@@ -1524,7 +2316,8 @@
     }
 
     function rebuildFilteredDeck(resetIdx = true) {
-      let list = CARDS.filter((c) => {
+      const basePool = state.fcSource === "set1" ? CARDS : state.fcSource === "set2" ? SET2_CARDS : [...CARDS, ...SET2_CARDS];
+      let list = basePool.filter((c) => {
         if (state.filterType !== "all" && c.type !== state.filterType) return false;
         if (state.filterCategory !== "Tümü" && c.category !== state.filterCategory) return false;
         const r = state.ratings[c.id];
@@ -1560,7 +2353,8 @@
       empty.classList.add("hidden");
       nav.classList.remove("hidden");
       const card = state.filteredDeck[state.fcIndex];
-      host.innerHTML = buildCardHTML(card, state.fcStage, "fc", `#${card.id}`, `${state.fcIndex + 1} / ${state.filteredDeck.length}`);
+      const badge = card.set === "set2" ? card.id.replace("s2_", "S2-") : `#${card.id}`;
+      host.innerHTML = buildCardHTML(card, state.fcStage, "fc", badge, `${state.fcIndex + 1} / ${state.filteredDeck.length}`);
     }
 
     function setFilterType(t) { state.filterType = t; rebuildFilteredDeck(true); }
@@ -1615,13 +2409,182 @@
       renderFilteredCard();
     }
 
-    // ================= ARCHIVE VIEW =================
-    function renderArchive() {
-      const q = (document.getElementById("archive-search")?.value || "").toLowerCase().trim();
-      const items = CARDS.filter((c) => {
+    // ================= PAST QUESTIONS TAB LOGIC (39 QUESTIONS) =================
+    function setPastMode(mode) {
+      state.pastMode = mode;
+      renderPastTab();
+    }
+
+    function renderPastTab() {
+      const btnFc = document.getElementById("past-mode-fc");
+      const btnList = document.getElementById("past-mode-list");
+      const fcControls = document.getElementById("past-fc-controls");
+      const listControls = document.getElementById("past-list-controls");
+      const fcWrap = document.getElementById("past-fc-wrap");
+      const listWrap = document.getElementById("past-list-wrap");
+
+      if (state.pastMode === "flashcard") {
+        btnFc.className = "px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition-all";
+        btnList.className = "px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all";
+        fcControls.classList.remove("hidden");
+        listControls.classList.add("hidden");
+        fcWrap.classList.remove("hidden");
+        listWrap.classList.add("hidden");
+        renderPastCard();
+      } else {
+        btnList.className = "px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition-all";
+        btnFc.className = "px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all";
+        fcControls.classList.add("hidden");
+        listControls.classList.remove("hidden");
+        fcWrap.classList.add("hidden");
+        listWrap.classList.remove("hidden");
+        renderPastList();
+      }
+    }
+
+    function renderPastCard() {
+      const card = state.pastDeck[state.pastIndex];
+      if (!card) return;
+      document.getElementById("past-card-host").innerHTML = buildCardHTML(
+        card,
+        state.pastStage,
+        "past",
+        `#${card.num}`,
+        `${state.pastIndex + 1} / ${state.pastDeck.length}`
+      );
+    }
+
+    function advancePastStage() {
+      if (state.pastStage < 3) {
+        state.pastStage++;
+        renderPastCard();
+      }
+    }
+
+    function ratePastCard(rating) {
+      const card = state.pastDeck[state.pastIndex];
+      if (!card) return;
+      state.ratings[card.id] = rating;
+      saveRatings();
+      renderStats();
+      state.pastIndex = (state.pastIndex + 1) % state.pastDeck.length;
+      state.pastStage = 1;
+      renderPastCard();
+    }
+
+    function nextPastCard() {
+      state.pastIndex = (state.pastIndex + 1) % state.pastDeck.length;
+      state.pastStage = 1;
+      renderPastCard();
+    }
+
+    function prevPastCard() {
+      state.pastIndex = (state.pastIndex - 1 + state.pastDeck.length) % state.pastDeck.length;
+      state.pastStage = 1;
+      renderPastCard();
+    }
+
+    function drawRandomPast() {
+      state.pastIndex = Math.floor(Math.random() * state.pastDeck.length);
+      state.pastStage = 1;
+      renderPastCard();
+    }
+
+    function togglePastShuffle() {
+      state.pastShuffle = !state.pastShuffle;
+      document.getElementById("past-shuffle-label").textContent = state.pastShuffle ? "Açık" : "Kapalı";
+      state.pastDeck = state.pastShuffle ? [...PAST_QUESTIONS].sort(() => Math.random() - 0.5) : [...PAST_QUESTIONS];
+      state.pastIndex = 0;
+      state.pastStage = 1;
+      renderPastCard();
+    }
+
+    function renderPastList() {
+      const q = (document.getElementById("past-search")?.value || "").toLowerCase().trim();
+      const items = PAST_QUESTIONS.filter((c) => {
         if (!q) return true;
         return (
-          String(c.id) === q ||
+          String(c.num) === q ||
+          c.title.toLowerCase().includes(q) ||
+          c.category.toLowerCase().includes(q) ||
+          c.stage1.toLowerCase().includes(q) ||
+          c.stage2.toLowerCase().includes(q) ||
+          c.stage3.toLowerCase().includes(q)
+        );
+      });
+
+      const wrap = document.getElementById("past-list-wrap");
+      if (!items.length) {
+        wrap.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500">Aramanıza uygun çıkmış soru bulunamadı.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = items.map((c) => {
+        const rBadge = getRatingBadge(state.ratings[c.id]);
+        return `
+          <details class="past-detail group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <summary class="cursor-pointer list-none px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+              <div class="flex items-center gap-2.5 flex-1 min-w-0">
+                <span class="w-7 h-7 rounded-lg bg-amber-500 text-white font-bold text-xs flex items-center justify-center shrink-0">${c.num}</span>
+                <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">${c.title}</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="hidden sm:inline text-[11px] text-slate-400">${c.category}</span>
+                ${rBadge ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${rBadge.cls}">${rBadge.text}</span>` : ""}
+                <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </div>
+            </summary>
+            <div class="px-5 pb-5 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3 text-xs sm:text-sm">
+              <div class="bg-indigo-50/60 dark:bg-indigo-950/30 p-3.5 rounded-xl">
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">Temel Cevap / Tanı Kriterleri</span>
+                <p class="text-slate-700 dark:text-slate-300 leading-relaxed">${c.stage2}</p>
+              </div>
+              <div class="bg-emerald-50/60 dark:bg-emerald-950/25 p-3.5 rounded-xl">
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1">Detay, Tedavi &amp; Püf Noktalar</span>
+                <p class="text-slate-700 dark:text-slate-300 leading-relaxed">${c.stage3}</p>
+              </div>
+            </div>
+          </details>
+        `;
+      }).join("");
+    }
+
+    function toggleAllPastDetails(open) {
+      document.querySelectorAll(".past-detail").forEach((el) => {
+        el.open = open;
+      });
+    }
+
+    // ================= ARCHIVE VIEW =================
+    function updateArchivePills() {
+      ["all", "set1", "set2", "past"].forEach((s) => {
+        const el = document.getElementById(`arc-${s}`);
+        if (!el) return;
+        el.className = state.archiveSet === s
+          ? "px-3 py-1 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition-colors"
+          : "px-3 py-1 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors";
+      });
+    }
+
+    function setArchiveSet(s) {
+      state.archiveSet = s;
+      updateArchivePills();
+      renderArchive();
+    }
+
+    function renderArchive() {
+      const q = (document.getElementById("archive-search")?.value || "").toLowerCase().trim();
+      const base = state.archiveSet === "all" ? ALL_POOL
+        : state.archiveSet === "set1" ? CARDS
+        : state.archiveSet === "set2" ? SET2_CARDS
+        : PAST_QUESTIONS;
+
+      const items = base.filter((c) => {
+        if (!q) return true;
+        return (
+          String(c.id).toLowerCase() === q ||
           c.title.toLowerCase().includes(q) ||
           c.type.toLowerCase().includes(q) ||
           c.category.toLowerCase().includes(q) ||
@@ -1642,11 +2605,13 @@
       container.innerHTML = items.map((c) => {
         const meta = getTypeMeta(c.type);
         const rBadge = getRatingBadge(state.ratings[c.id]);
+        const badgeText = c.set === "set1" ? c.id : c.set === "set2" ? c.id.replace("s2_", "S2-") : `Ç${c.num}`;
+        const badgeBg = c.set === "set1" ? "bg-indigo-600" : c.set === "set2" ? "bg-teal-600" : "bg-amber-500";
         return `
           <details class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
             <summary class="cursor-pointer list-none px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
               <div class="flex items-center gap-2.5 flex-1 min-w-0">
-                <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center shrink-0">${c.id}</span>
+                <span class="min-w-[1.85rem] h-7 px-1.5 rounded-lg ${badgeBg} text-white font-bold text-xs flex items-center justify-center shrink-0">${badgeText}</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${meta.badge}">${meta.short}</span>
                 <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">${c.title}</span>
               </div>
@@ -1721,6 +2686,7 @@
       renderStats();
       if (state.tab === "board") renderBoard();
       if (state.tab === "flashcard") rebuildFilteredDeck(true);
+      if (state.tab === "past") renderPastTab();
       if (state.tab === "archive") renderArchive();
     }
 
@@ -1758,6 +2724,20 @@
           if (e.key === "1") rateFcCard("mastered");
           else if (e.key === "2") rateFcCard("partial");
           else if (e.key === "3") rateFcCard("review");
+        }
+        return;
+      }
+
+      // Past Questions Flashcard view
+      if (state.tab === "past" && state.pastMode === "flashcard") {
+        if (e.code === "Space") { e.preventDefault(); advancePastStage(); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); nextPastCard(); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); prevPastCard(); }
+        else if (e.key.toLowerCase() === "r") { e.preventDefault(); drawRandomPast(); }
+        else if (state.pastStage === 3) {
+          if (e.key === "1") ratePastCard("mastered");
+          else if (e.key === "2") ratePastCard("partial");
+          else if (e.key === "3") ratePastCard("review");
         }
       }
     });
